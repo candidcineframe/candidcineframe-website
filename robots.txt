@@ -20,3 +20,6 @@ User-Agent: CCBot
 Allow: /
 
 Sitemap: https://www.candidcineframe.com/sitemap.xml
+
+User-Agent: *
+Disallow: /projects/

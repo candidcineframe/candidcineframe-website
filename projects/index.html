@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Projects">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<title>My Projects</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#111113);--card:light-dark(#fff,#1c1c1f);--ink:light-dark(#1d1d1f,#f2f2f4);--mute:light-dark(#5f5f66,#a4a4ad);--line:light-dark(#e3e3e8,#323238);--gold:light-dark(#9a7406,#e7b416);--maroon:light-dark(#7a1f2b,#e07a88);--blue:light-dark(#1d5fd1,#7fa8ff);--green:light-dark(#1b7f3b,#5fd38a);--amber:light-dark(#a15c00,#f0b252);--grey:light-dark(#6b6b72,#9a9aa3);--soft:light-dark(#f2f2f5,#26262a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.sub{color:var(--mute);margin:6px 0 0}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:34px;line-height:1}.stat span{color:var(--mute);font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:20px}
+.panel h2{margin:0 0 10px;font-size:20px}
+.bigbtns{display:flex;flex-wrap:wrap;gap:10px}
+.wait{border:2px solid var(--gold)}
+.wait ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));column-gap:28px;row-gap:8px}
+.wait li b{display:inline-block;min-width:2.2em;color:var(--gold)}.wait li em{font-style:normal;color:var(--mute);font-size:13px}
+textarea{font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:48px;resize:vertical}
+button{font:600 15px inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.ok{background:var(--green)!important;color:#fff!important;border-color:var(--green)!important}
+.hint{color:var(--mute);font-size:13px;margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{border-radius:999px;font-size:14px;min-height:40px}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px;align-items:start}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.col h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h4{margin:0;font-size:17px;line-height:1.25}
+.num{display:inline-block;font-size:13px;font-weight:800;background:var(--soft);border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:2px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pill{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;border:1px solid currentColor}
+.live{color:var(--green)}.build{color:var(--amber)}.plan{color:var(--blue)}.idea{color:var(--grey)}.soon{color:var(--maroon)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:10px 0 8px;overflow:hidden}.bar i{display:block;height:100%}
+.card p{margin:4px 0 0;font-size:14px}.k{font-weight:700;font-size:12px;color:var(--mute);margin-right:4px}.you{color:var(--gold);font-weight:600}
+details.ho{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.ho summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue);min-height:36px;display:flex;align-items:center}
+.htxt{font-size:13px;line-height:1.55;white-space:pre-wrap;margin-top:4px}
+.copy{min-height:38px;font-size:13px;margin-top:8px}
+.nb{margin-top:10px;min-height:40px;font-size:14px;width:100%}
+.notes{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.notes li{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:14px}
+.notes .meta{display:block;color:var(--mute);font-size:12px}
+.notes .x{float:right;min-height:28px;padding:0 8px;font-size:12px}
+.rules{white-space:pre-wrap;font-size:14px;background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.foot{color:var(--mute);font-size:13px;margin-top:20px}
+.login{max-width:380px;margin:12vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.login h1{font-size:30px}.login input{width:100%;font:16px inherit;font-family:inherit;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);margin-top:10px}
+.login button{width:100%;margin-top:14px}
+.err{color:#d70015;font-size:14px;margin-top:10px}
+.notes .reply{display:block;margin-top:4px;color:var(--green);font-weight:600}
+.new{color:var(--amber);font-weight:700}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mic[aria-pressed=true]{background:#d70015;color:#fff;border-color:#d70015}
+</style></head><body>
+<div id="loginView" class="band" hidden>
+ <form class="login" id="loginForm">
+  <h1>My projects</h1>
+  <p class="sub">Private. Sign in with your GLO Studio owner account.</p>
+  <input id="em" type="email" autocomplete="username" placeholder="Email" value="vasanthan@msn.com" required>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Password" required>
+  <button class="primary" type="submit">Sign in</button>
+  <p class="err" id="lerr"></p>
+ </form>
+</div>
+
+<div id="app" class="band" hidden><div class="wrap">
+<div class="topbar"><div><h1>My projects</h1>
+<p class="sub">Live board · updates by itself · say "check my board" in any Claude chat</p></div>
+<button id="out">Sign out</button></div>
+<div class="sum" id="sum"></div>
+
+<section class="panel">
+<h2>Tell Claude</h2>
+<textarea id="gtext" placeholder="Start with a number to link it to a project, e.g. 7 is done."></textarea>
+<div class="bigbtns" style="margin-top:8px"><button class="primary" id="gsave">Save note</button><button class="mic" id="gmic" aria-pressed="false" hidden>🎙 Speak</button><button id="copyall">Copy whole board</button></div>
+<p class="hint" id="ghint">Saved notes show as New until Claude handles them.</p>
+<details><summary style="cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center">Rules for every session</summary><div class="rules" id="rules"></div></details>
+</section>
+
+<section class="panel wait"><h2>Waiting on you</h2><ol id="wait"></ol></section>
+<div class="chips" id="chips"></div>
+<p class="hint" id="state">Loading…</p>
+<div class="cols" id="cols"></div>
+<p class="foot">Green = in use, amber = being built, blue = planned, grey = idea. Claude marks a note "Handled" with a short reply once it is done.</p>
+</div></div>
+
+<script src="supabase.js?v=2.120.0"></script>
+<script>
+const SB=supabase.createClient('https://ajwmbvwpyaojattengty.supabase.co','sb_publishable_Xh-OR3qS7L5ebuQOkIDHVw_vcOD1E3g');
+const RULES=`• Ask the owner one question at a time.
+• Write to him in plain English, short and visual. Simple Tamil only for crew messages.
+• Never mix GLO DIGITAL and Candid Cine Frame: messages, rules, salary and notices for one company go only to that company's staff.
+• Salary, payroll and staff (HR): discuss and agree with him first; change nothing and send nothing until he approves.
+• No paid actions, credits, public posts or destructive changes without his OK.
+• In his apps, status must show by colour: green = done.
+• Every app keeps a handover note, change log and backup of the old version inside its project.
+• Do as much as possible without needing him; staff handle routine customer messages.`;
+const CO={glo:{n:'GLO DIGITAL',c:'var(--gold)'},ccf:{n:'Candid Cine Frame',c:'var(--maroon)'},me:{n:'Personal & new',c:'var(--blue)'}};
+const ST={live:'In use',build:'Building',plan:'Planned',idea:'Idea',soon:'Coming up'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nothing=s=>!s||/^Nothing/.test(s);
+let items=[],notes=[],cur='all',open=null,chan=null;
+try{cur=localStorage.getItem('pb-co')||'all'}catch(e){}
+$('rules').textContent=RULES;
+const when=t=>{const d=new Date(t);return d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+' '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
+
+function handover(p){return `Handover from "My Projects Board" (G. Vasanthagopal)\n\nRULES FOR EVERY SESSION\n${RULES}\n\nPROJECT ${p.n}: ${p.t}\nStatus: ${ST[p.s]}, about ${p.pct}% done\nDone: ${p.done}\nNext: ${p.next}\nWaiting on owner: ${p.you}\n\nHANDOVER\n${p.h}\n\nWhen you finish, write a short update (Done / Next / Waiting on owner / Handover) so it can go back on the board.`}
+function whole(){return `My Projects Board (G. Vasanthagopal)\n\nRULES FOR EVERY SESSION\n${RULES}\n\n`+items.map(p=>`=== ${p.n}. ${p.t} (${CO[p.co].n}) — ${ST[p.s]}, ${p.pct}% ===\nDone: ${p.done}\nNext: ${p.next}\nWaiting on owner: ${p.you}\nHandover:\n${p.h}`).join('\n\n')}
+function copy(txt,b,label){const ok=()=>{b.textContent='Copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent=label;b.classList.remove('ok')},2500)};
+ const fb=()=>{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()};
+ try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}}
+
+function draw(){
+ const c=k=>items.filter(p=>p.s===k).length;
+ const pend=notes.filter(n=>n.status!=='done').length;
+ $('sum').innerHTML=[['Projects',items.length],['In use',c('live')],['Building',c('build')],['Planned',c('plan')+c('soon')],['Notes for Claude',pend]].map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+ $('wait').innerHTML=items.filter(p=>!nothing(p.you)).map(p=>`<li><b>${p.n}</b>${esc(p.you)} <em>${esc(p.t)}</em></li>`).join('')||'<li>Nothing waiting on you.</li>';
+ $('chips').innerHTML=[['all','All'],...Object.entries(CO).map(([k,v])=>[k,v.n])].map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${esc(n)}</button>`).join('');
+ $('cols').innerHTML=Object.entries(CO).filter(([k])=>cur==='all'||cur===k).map(([k,v])=>`<div class="col"><h3><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</h3>${items.filter(p=>p.co===k).map(p=>card(p,v.c)).join('')}</div>`).join('');
+}
+function card(p,c){const mine=notes.filter(n=>n.item===p.n).slice(0,3);
+ return `<article class="card"><div class="top"><h4><span class="num">${p.n}</span>${esc(p.t)}</h4><span class="pill ${esc(p.s)}">${esc(ST[p.s]||p.s)}</span></div>
+ <div class="bar"><i style="width:${+p.pct||0}%;background:${c}"></i></div>
+ <p><span class="k">Done</span>${esc(p.done)}</p><p><span class="k">Next</span>${esc(p.next)}</p>
+ <p><span class="k">You</span><span class="${nothing(p.you)?'':'you'}">${esc(p.you)}</span></p>
+ ${p.h?`<details class="ho"><summary>Handover for any session</summary><div class="htxt">${esc(p.h)}</div><button class="copy" data-copy="${p.n}">Copy handover</button></details>`:''}
+ ${mine.length?`<ul class="notes">${mine.map(n=>`<li>${esc(n.text)}<span class="meta">${n.status==='done'?'Handled':'<span class="new">New</span>'} · ${when(n.at)}</span>${n.reply?`<span class="reply">Claude: ${esc(n.reply)}</span>`:''}</li>`).join('')}</ul>`:''}
+ <button class="nb" data-open="${p.n}">Tell Claude about ${p.n}</button>
+ <div ${open===p.n?'':'hidden'} style="margin-top:8px"><textarea id="t${p.n}" placeholder="e.g. done, or waiting on Sarath…"></textarea><button class="primary" style="margin-top:6px" data-save="${p.n}">Save</button></div>
+ </article>`}
+
+async function load(){
+ const [a,b]=await Promise.all([SB.from('board_items').select('*').order('n'),SB.from('board_notes').select('*').order('at',{ascending:false}).limit(80)]);
+ if(a.error){$('state').textContent='Could not load: '+a.error.message;return}
+ items=a.data;notes=b.data||[];$('state').textContent=items.length?'':'Nothing here. This account may not be the owner account.';draw();
+}
+async function save(item,ta){const text=ta.value.trim();if(!text)return;let num=item;
+ if(!num){const m=text.match(/^\s*(\d{1,2})\b/);if(m&&items.some(p=>p.n===+m[1]))num=+m[1]}
+ ta.disabled=true;const {error}=await SB.from('board_notes').insert({item:num||null,text});ta.disabled=false;
+ if(error){$('ghint').textContent='Could not save: '+error.message;return}
+ ta.value='';open=null;$('ghint').textContent='Saved. Say "check my board" to Claude when you are ready.';load()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('chip')){cur=b.dataset.k;try{localStorage.setItem('pb-co',cur)}catch(x){}draw();return}
+ if(b.dataset.copy){copy(handover(items.find(x=>x.n===+b.dataset.copy)),b,'Copy handover');return}
+ if(b.dataset.open){const n=+b.dataset.open;open=open===n?null:n;draw();if(open)$('t'+n)?.focus();return}
+ if(b.dataset.save){save(+b.dataset.save,$('t'+b.dataset.save));return}
+ if(b.id==='gsave'){save(0,$('gtext'));return}
+ if(b.id==='copyall'){copy(whole(),b,'Copy whole board');return}
+ if(b.id==='out'){SB.auth.signOut();return}
+});
+
+// Voice typing where the browser supports it (Safari on iPhone uses the keyboard mic instead)
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){const r=new SR();r.lang='en-GB';r.interimResults=false;let on=false;$('gmic').hidden=false;
+ r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join(' ');$('gtext').value=($('gtext').value+' '+t).trim()};
+ r.onend=()=>{on=false;$('gmic').setAttribute('aria-pressed','false')};
+ $('gmic').onclick=()=>{if(on){r.stop();return}on=true;$('gmic').setAttribute('aria-pressed','true');try{r.start()}catch(x){}}}
+
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('lerr').textContent='';
+ const {error}=await SB.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
+ if(error)$('lerr').textContent=error.message==='Invalid login credentials'?'Wrong email or password.':error.message});
+
+function show(session){
+ $('loginView').hidden=!!session;$('app').hidden=!session;
+ if(session){load();if(!chan)chan=SB.channel('board').on('postgres_changes',{event:'*',schema:'public',table:'board_items'},load).on('postgres_changes',{event:'*',schema:'public',table:'board_notes'},load).subscribe()}
+ else{items=[];notes=[];if(chan){SB.removeChannel(chan);chan=null}}
+}
+SB.auth.getSession().then(({data})=>show(data.session));
+SB.auth.onAuthStateChange((_e,s)=>show(s));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('app').hidden)load()});
+</script></body></html>
