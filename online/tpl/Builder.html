@@ -1,0 +1,629 @@
+<div style="width:100%; box-sizing:border-box; font-family:'Plus Jakarta Sans',system-ui,sans-serif; color:{{ink}}; background:#FFFFFF; border:1px solid #EEF0F4; border-radius:28px; overflow:hidden">
+
+  <div role="tablist" aria-label="What would you like to order" style="display:flex; gap:6px; padding:14px; background:{{tint}}; margin-bottom:14px; border-bottom:1px solid #E5E7EB; box-shadow:0 6px 14px -10px rgba(14,26,43,0.25)">
+    <button type="button" role="tab" aria-selected="{{isFrame}}" onClick="{{toFrame}}" style="flex:1; border:0; border-radius:14px; padding:14px; font:inherit; font-weight:800; font-size:16px; cursor:pointer; background:{{tabA}}; color:{{tabAfg}}">Frame</button>
+    <button type="button" role="tab" aria-selected="{{isPrints}}" onClick="{{toPrints}}" style="flex:1; border:0; border-radius:14px; padding:14px; font:inherit; font-weight:800; font-size:16px; cursor:pointer; background:{{tabB}}; color:{{tabBfg}}">Print</button>
+    <button type="button" role="tab" aria-selected="{{isDesign}}" onClick="{{toDesign}}" style="flex:1; border:0; border-radius:14px; padding:14px; font:inherit; font-weight:800; font-size:16px; cursor:pointer; background:{{tabC}}; color:{{tabCfg}}">Design</button>
+    <button type="button" role="tab" aria-selected="{{isGift}}" onClick="{{toGift}}" style="flex:1; border:0; border-radius:14px; padding:14px; font:inherit; font-weight:800; font-size:16px; cursor:pointer; background:{{tabD}}; color:{{tabDfg}}">Gift</button>
+  </div>
+
+  <!-- FRAME MODE -->
+  <sc-if value="{{isFrame}}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex; flex-wrap:wrap">
+      <div style="flex:999 1 620px; min-width:0; display:flex; flex-direction:column; background:{{wall}}">
+        
+        <div class="fprev" style="display:flex; gap:14px; padding:14px; height:600px; box-sizing:border-box">
+          <sc-if value="{{isGlass}}" hint-placeholder-val="{{ true }}">
+            <div role="group" aria-label="Border number" style="flex:none; width:92px; height:100%; overflow-y:auto; background:#FFFFFF; border-radius:16px; box-shadow:0 6px 20px rgba(14,26,43,0.10); padding:8px; box-sizing:border-box; display:flex; flex-direction:column; gap:8px">
+              <span style="font-size:10px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; opacity:0.6; text-align:center">Border</span>
+              <sc-for list="{{borders}}" as="b" hint-placeholder-count="8">
+                <button type="button" onClick="{{b.pick}}" aria-pressed="{{b.on}}" aria-label="Border number {{b.no}}" style="flex:none; border:2px solid {{b.ring}}; background:#FFFFFF; border-radius:10px; padding:5px; cursor:pointer; font:inherit">
+                  <span style="display:block; width:100%; height:18px; background:url({{b.strip}}) left center / auto 100% repeat-x; box-shadow:0 2px 3px rgba(14,26,43,0.25)"></span>
+                  <span style="display:block; font-size:12px; font-weight:800; margin-top:4px">{{b.no}}</span><span style="display:block; font-size:10px; opacity:0.6">{{b.wl}}</span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <div onDragOver="{{over}}" onDrop="{{dropOne}}" style="flex:1; min-width:0; height:100%; display:flex; justify-content:center; align-items:{{fAlign}}; position:relative; padding:{{fPad}}; box-sizing:border-box">
+            <div data-frame="1" style="{{fDim}} aspect-ratio:{{ratio}}; box-sizing:border-box; position:relative; box-shadow:{{frameShadow}}; background:#FFFFFF; padding:{{fpadPx}}; --bw:{{bwPx}}">
+          <div style="width:100%; height:100%; background:{{soft}}; overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow:{{glassShine}}; position:relative">
+            <sc-if value="{{hasImg}}" hint-placeholder-val="{{ false }}">
+              <img src="{{img}}" alt="Your photo" style="width:100%; height:100%; object-fit:{{fFit}}; display:block; filter:{{fFilter}}; transform:{{fTransform}}">
+              <sc-if value="{{hasBgMock}}" hint-placeholder-val="{{ false }}"><div style="position:absolute; inset:0; background:{{bgOverlay}}; pointer-events:none"></div><span style="position:absolute; left:8px; top:8px; font-size:10px; font-weight:800; background:rgba(255,255,255,0.9); padding:3px 7px; border-radius:999px">Background preview</span></sc-if>
+            </sc-if>
+            <sc-if value="{{showCert}}" hint-placeholder-val="{{ false }}">
+              <div style="width:100%; height:100%; background:#FFFDF6; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:14%; box-sizing:border-box; text-align:center">
+                <span style="font-size:11px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; opacity:0.7">Certificate</span>
+                <span style="width:70%; height:6px; background:{{ink}}; opacity:0.75; border-radius:3px"></span>
+                <span style="width:85%; height:4px; background:{{ink}}; opacity:0.25; border-radius:2px"></span>
+                <span style="width:60%; height:4px; background:{{ink}}; opacity:0.25; border-radius:2px"></span>
+                <span style="width:26px; height:26px; border-radius:50%; background:{{accent}}; margin-top:8px"></span>
+              </div>
+            </sc-if>
+            <sc-if value="{{showEmpty}}" hint-placeholder-val="{{ false }}">
+              <span style="font-size:13px; font-weight:700; opacity:0.6">Frame only — bring a certificate or anything you want framed</span>
+            </sc-if>
+            <sc-if value="{{showDrop}}" hint-placeholder-val="{{ true }}">
+              <label style="text-align:center; padding:16px; cursor:pointer; font-size:14px; font-weight:700; line-height:1.5">
+                <span style="display:block; font-size:28px; line-height:1">＋</span>Drop your photo here<br><span style="font-weight:500; opacity:0.7">or tap to choose</span>
+                <input type="file" accept="image/*" onChange="{{pickOne}}" style="display:none">
+              </label>
+            </sc-if>
+          </div>
+          <sc-if value="{{isGlass}}" hint-placeholder-val="{{ true }}">
+            <div aria-hidden="true" style="position:absolute; inset:0; container-type:size; pointer-events:none">
+              <span style="position:absolute; left:0; top:0; width:100cqw; height:var(--bw); background:url({{bstrip}}) left top / auto 100% repeat-x; clip-path:polygon(0 0, 100% 0, calc(100% - var(--bw)) 100%, var(--bw) 100%)"></span>
+              <span style="position:absolute; left:0; top:0; width:100cqh; height:var(--bw); background:url({{bstrip}}) left top / auto 100% repeat-x; clip-path:polygon(0 0, 100% 0, calc(100% - var(--bw)) 100%, var(--bw) 100%); transform-origin:0 0; transform:translateY(100cqh) rotate(-90deg); filter:brightness(0.92)"></span>
+              <span style="position:absolute; left:0; top:0; width:100cqh; height:var(--bw); background:url({{bstrip}}) left top / auto 100% repeat-x; clip-path:polygon(0 0, 100% 0, calc(100% - var(--bw)) 100%, var(--bw) 100%); transform-origin:0 0; transform:translateX(100cqw) rotate(90deg); filter:brightness(1.06)"></span>
+              <span style="position:absolute; left:0; top:0; width:100cqw; height:var(--bw); background:url({{bstrip}}) left top / auto 100% repeat-x; clip-path:polygon(0 0, 100% 0, calc(100% - var(--bw)) 100%, var(--bw) 100%); transform-origin:0 0; transform:translate(100cqw, 100cqh) rotate(180deg); filter:brightness(0.85)"></span>
+            </div>
+          </sc-if>
+        </div>
+            <sc-if value="{{showPopCorner}}" hint-placeholder-val="{{ false }}">
+              <div role="status" data-key="{{popKey}}" style="position:absolute; right:10px; top:10px; z-index:2; animation:gloPop 2.6s ease forwards">
+                <div style="width:180px; background:#FFFFFF; border-radius:16px; box-shadow:0 10px 28px rgba(14,26,43,0.18); padding:10px; box-sizing:border-box">
+              <span style="display:block; font-size:10px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; opacity:0.6">Corner close-up · no. {{bno}}</span>
+              <div style="margin-top:8px; height:140px; background:#FFFFFF; border-radius:8px; overflow:hidden; position:relative">
+                <img src="{{bcorner}}" alt="Corner of border {{bno}}" style="width:100%; height:100%; object-fit:contain; display:block">
+              </div>
+              <span style="display:block; font-size:11px; line-height:1.4; margin-top:6px; opacity:0.7">{{bdesc}}</span>
+            </div>
+              </div>
+            </sc-if>
+            <span style="position:absolute; left:6px; bottom:0; font-size:12px; font-weight:700; background:rgba(255,255,255,0.85); padding:6px 10px; border-radius:999px">Preview · {{size}} · {{kindNo}}</span>
+          </div>
+          
+        </div>
+        <div style="background:#FFFFFF; border-top:1px solid #EEF0F4; padding:18px 24px; display:flex; flex-direction:column; gap:16px">
+        <sc-if value="{{hasImg}}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center">
+              <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Adjust your photo</p>
+              <button type="button" onClick="{{fReset}}" style="border:0; background:none; font:inherit; font-size:13px; font-weight:700; text-decoration:underline; cursor:pointer; color:{{ink}}">Reset</button>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px 18px; margin-top:10px">
+              <label style="font-size:13px; font-weight:700">Brightness<input type="range" min="60" max="140" step="5" value="{{fBri}}" onInput="{{setBri}}" onChange="{{setBri}}" style="width:100%; accent-color:{{ink}}"></label>
+              <label style="font-size:13px; font-weight:700">Contrast<input type="range" min="60" max="140" step="5" value="{{fCon}}" onInput="{{setCon}}" onChange="{{setCon}}" style="width:100%; accent-color:{{ink}}"></label>
+              <label style="font-size:13px; font-weight:700">Zoom<input type="range" min="100" max="250" step="5" value="{{fZoom}}" onInput="{{setZoom}}" onChange="{{setZoom}}" style="width:100%; accent-color:{{ink}}"></label>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px">
+              <button type="button" onClick="{{toggleBW}}" aria-pressed="{{fBW}}" style="border:1.5px solid {{bwRing}}; background:{{bwBg}}; color:{{bwFg}}; border-radius:999px; padding:7px 13px; font:inherit; font-size:13px; font-weight:700; cursor:pointer">Black &amp; white</button>
+              <span style="font-size:13px; font-weight:700; margin-left:6px">Move</span>
+              <button type="button" onClick="{{mvL}}" aria-label="Move left" style="width:34px; height:34px; border-radius:50%; border:1.5px solid #D5D9E0; background:#FFFFFF; cursor:pointer; font-size:14px">←</button>
+              <button type="button" onClick="{{mvR}}" aria-label="Move right" style="width:34px; height:34px; border-radius:50%; border:1.5px solid #D5D9E0; background:#FFFFFF; cursor:pointer; font-size:14px">→</button>
+              <button type="button" onClick="{{mvU}}" aria-label="Move up" style="width:34px; height:34px; border-radius:50%; border:1.5px solid #D5D9E0; background:#FFFFFF; cursor:pointer; font-size:14px">↑</button>
+              <button type="button" onClick="{{mvD}}" aria-label="Move down" style="width:34px; height:34px; border-radius:50%; border:1.5px solid #D5D9E0; background:#FFFFFF; cursor:pointer; font-size:14px">↓</button>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px 18px; margin-top:12px; align-items:end">
+              <label style="font-size:13px; font-weight:700">Straighten<input type="range" min="-15" max="15" step="1" value="{{fStr}}" onInput="{{setStr}}" onChange="{{setStr}}" style="width:100%; accent-color:{{ink}}"></label>
+              <div style="display:flex; gap:6px; align-items:center"><span style="font-size:13px; font-weight:700">Rotate</span>
+                <button type="button" onClick="{{rotL}}" aria-label="Rotate left" style="width:34px; height:34px; border-radius:50%; border:1.5px solid #D5D9E0; background:#FFFFFF; cursor:pointer; font-size:15px">↺</button>
+                <button type="button" onClick="{{rotR}}" aria-label="Rotate right" style="width:34px; height:34px; border-radius:50%; border:1.5px solid #D5D9E0; background:#FFFFFF; cursor:pointer; font-size:15px">↻</button></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:12px">
+              <span style="font-size:13px; font-weight:700; margin-right:4px">Crop</span>
+              <sc-for list="{{cropOpts}}" as="o" hint-placeholder-count="2">
+                <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="border:1.5px solid {{o.ring}}; background:{{o.bg}}; color:{{o.fg}}; border-radius:999px; padding:7px 13px; font:inherit; font-size:13px; font-weight:700; cursor:pointer">{{o.label}}</button>
+              </sc-for>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:12px">
+              <span style="font-size:13px; font-weight:700; margin-right:4px">Background</span>
+              <sc-for list="{{bgOpts}}" as="o" hint-placeholder-count="5">
+                <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" aria-label="Background {{o.label}}" style="display:flex; align-items:center; gap:6px; border:1.5px solid {{o.ring}}; background:#FFFFFF; color:{{ink}}; border-radius:999px; padding:5px 11px 5px 5px; font:inherit; font-size:13px; font-weight:700; cursor:pointer"><span style="width:18px; height:18px; border-radius:50%; background:{{o.sw}}; border:1px solid #D5D9E0"></span>{{o.label}}</button>
+              </sc-for>
+            </div>
+            <p style="margin:8px 0 0; font-size:12px; opacity:0.65">Background change is a rough preview — we do it properly and can send a proof before printing.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{isDuro}}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0; background:{{tint}}; border-radius:12px; padding:12px 14px; font-size:14px; line-height:1.5">Duro is mounted on a board with a clean edge — no border to choose.</p>
+        </sc-if>
+        <sc-if value="{{noTools}}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:13px; opacity:0.65">Add a photo to brighten, zoom or move it inside the frame.</p></sc-if>
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Your notes for us</p>
+          <textarea rows="3" value="{{fNote}}" onInput="{{setNote}}" placeholder="Anything we should know — fix the colour, remove a mark, a name to add…" aria-label="Your notes for us" style="width:100%; box-sizing:border-box; margin-top:10px; font:inherit; font-size:14px; border:1.5px solid #D5D9E0; border-radius:12px; padding:12px; resize:vertical"></textarea>
+        </div>
+        </div>
+      </div>
+      <div class="bpanel" style="flex:1 1 360px; min-width:300px; padding:28px; box-sizing:border-box; display:flex; flex-direction:column; gap:22px">
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 1 · What's going in?</p>
+          <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+            <sc-for list="{{fills}}" as="f" hint-placeholder-count="3">
+              <button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{f.bg}}; color:{{ink}}">{{f.label}}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{needsUpload}}" hint-placeholder-val="{{ true }}">
+            <label style="margin-top:10px; display:flex; align-items:center; justify-content:center; gap:8px; border:2px dashed #D5D9E0; border-radius:14px; padding:14px; font-size:14px; font-weight:700; cursor:pointer">
+              <span>{{uploadLabel}}</span>
+              <input type="file" accept="image/*" onChange="{{pickOne}}" style="display:none">
+            </label>
+          </sc-if>
+          <sc-if value="{{hasQ}}" hint-placeholder-val="{{ false }}">
+            <p style="margin:10px 0 0; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; background:{{qBg}}; border-radius:10px; padding:9px 12px"><span style="width:9px; height:9px; border-radius:50%; background:{{qDot}}; flex:none"></span>{{qMsg}}</p>
+          </sc-if>
+          <p style="margin:8px 0 0; font-size:12px; opacity:0.65">We receive your original file at full quality — nothing is compressed.</p>
+        </div>
+        <div role="group" aria-label="Portrait or landscape" style="display:flex; gap:4px; background:{{tint}}; padding:5px; border-radius:12px">
+          <button type="button" onClick="{{portrait}}" aria-pressed="{{isPort}}" style="border:0; border-radius:9px; flex:1; justify-content:center; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{pBg}}; color:{{pFg}}; display:flex; align-items:center; gap:6px"><span style="width:10px; height:14px; border:2px solid currentColor; border-radius:2px"></span>Portrait</button>
+          <button type="button" onClick="{{landscape}}" aria-pressed="{{isLand}}" style="border:0; border-radius:9px; flex:1; justify-content:center; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{lBg}}; color:{{lFg}}; display:flex; align-items:center; gap:6px"><span style="width:14px; height:10px; border:2px solid currentColor; border-radius:2px"></span>Landscape</button>
+        </div>
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 2 · Glass or Duro</p>
+          <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+            <button type="button" onClick="{{glass}}" style="flex:1; border:0; border-radius:9px; padding:10px; font:inherit; font-size:14px; font-weight:800; cursor:pointer; background:{{gBg}}; color:{{gFg}}">Glass frame</button>
+            <button type="button" onClick="{{duro}}" style="flex:1; border:0; border-radius:9px; padding:10px; font:inherit; font-size:14px; font-weight:800; cursor:pointer; background:{{dBg}}; color:{{dFg}}">Duro</button>
+          </div>
+        </div>
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 3 · Size</p>
+          <div style="margin-top:10px"><div style="display:flex; gap:4px; background:{{tint}}; padding:4px; border-radius:12px">
+              <sc-for list="{{sGroups}}" as="g" hint-placeholder-count="3">
+                <button type="button" onClick="{{g.pick}}" aria-pressed="{{g.on}}" title="{{g.range}}" style="border:0; border-radius:9px; flex:1; padding:9px 8px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{g.bg}}; color:{{ink}}">{{g.label}}</button>
+              </sc-for>
+            </div></div>
+          <div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; margin-top:8px">
+            <sc-for list="{{sizes}}" as="s" hint-placeholder-count="5">
+              <button type="button" onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="border:1.5px solid {{s.ring}}; background:{{s.bg}}; color:{{s.fg}}; border-radius:999px; padding:8px 0; text-align:center; font:inherit; font-size:13px; font-weight:700; cursor:pointer">{{s.label}}</button>
+            </sc-for>
+            <button type="button" onClick="{{customFrame}}" aria-pressed="{{fCustom}}" style="border:1.5px dashed {{fcRing}}; background:{{fcBg}}; color:{{fcFg}}; border-radius:999px; padding:8px 0; font:inherit; font-size:13px; font-weight:800; cursor:pointer">Custom</button>
+          </div>
+          <sc-if value="{{fCustom}}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13px; font-weight:700">
+              <input type="number" min="3" max="60" value="{{cw}}" onChange="{{setCw}}" aria-label="Custom width in inches" style="width:70px; font:inherit; border:1.5px solid #D5D9E0; border-radius:10px; padding:8px">×
+              <input type="number" min="3" max="60" value="{{chh}}" onChange="{{setCh}}" aria-label="Custom height in inches" style="width:70px; font:inherit; border:1.5px solid #D5D9E0; border-radius:10px; padding:8px">inches
+            </div>
+            <p style="margin:6px 0 0; font-size:12px; opacity:0.7">Any size you like — we confirm the price on WhatsApp.</p>
+          </sc-if>
+                </div>
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 4 · White border inside</p>
+          <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+            <sc-for list="{{matOpts}}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{o.bg}}; color:{{ink}}">{{o.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        
+
+
+
+
+
+
+        
+        <div style="border-top:1px solid #EEF0F4; padding-top:16px">
+          <p style="margin:0; font-size:13px; opacity:0.75">Ready from <b>{{readyBy}}</b> · {{kind}} {{size}}"</p>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; flex-wrap:wrap">
+            <p style="margin:0; font-size:26px; font-weight:800; letter-spacing:-0.02em">{{price}}</p>
+            <button type="button" onClick="{{addBasket}}" style="border:0; background:{{accent}}; color:{{ink}}; border-radius:999px; padding:15px 26px; font:inherit; font-size:15px; font-weight:800; cursor:pointer">Add to basket</button>
+          </div>
+          <sc-if value="{{hasAddErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:8px 0 0; font-size:13px; font-weight:700; color:#B42318">{{addErr}}</p></sc-if><sc-if value="{{justAdded}}" hint-placeholder-val="{{ false }}"><p style="margin:8px 0 0; font-size:13px; font-weight:700">Added. Drop the next photo and choose its frame.</p></sc-if>
+        </div>
+        
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- PRINTS MODE -->
+  <sc-if value="{{isPrints}}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-wrap:wrap">
+      <div class="bwall" onDragOver="{{over}}" onDrop="{{dropMany}}" style="flex:999 1 520px; min-width:0; min-height:620px; background:{{wall}}; padding:28px; box-sizing:border-box">
+        <label style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; border:2px dashed rgba(14,26,43,0.25); border-radius:18px; padding:26px; background:rgba(255,255,255,0.6); cursor:pointer; text-align:center">
+          <span style="font-size:28px; line-height:1">＋</span>
+          <span style="font-size:16px; font-weight:800">Drop your photos here</span>
+          <span style="font-size:13px; opacity:0.7">or tap to choose — add as many as you like</span>
+          <input type="file" accept="image/*" multiple onChange="{{pickMany}}" style="display:none">
+        </label>
+        <div class="pgrid" style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; margin-top:18px">
+          <sc-for list="{{photos}}" as="p" hint-placeholder-count="4">
+            <div style="background:#FFFFFF; border-radius:14px; padding:8px; box-shadow:0 6px 16px rgba(14,26,43,0.12)">
+              <div style="aspect-ratio:2/3; border-radius:4px; overflow:hidden; background:{{pbCol}}; padding:{{pPad}}; box-sizing:border-box; box-shadow:{{pSheen}}">
+                <div style="width:100%; height:100%; background:{{soft}}; overflow:hidden"><sc-if value="{{p.has}}" hint-placeholder-val="{{ false }}"><img src="{{p.src}}" alt="Photo {{p.n}}" style="width:100%; height:100%; object-fit:{{pFitCss}}; display:block; background:#FFFFFF"></sc-if></div>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px">
+                <button type="button" onClick="{{p.minus}}" aria-label="One fewer" style="width:30px; height:30px; border-radius:50%; border:1.5px solid #D5D9E0; background:#FFFFFF; font:inherit; font-weight:800; cursor:pointer">−</button>
+                <span style="font-size:14px; font-weight:800">× {{p.qty}}</span>
+                <button type="button" onClick="{{p.plus}}" aria-label="One more" style="width:30px; height:30px; border-radius:50%; border:1.5px solid #D5D9E0; background:#FFFFFF; font:inherit; font-weight:800; cursor:pointer">+</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div class="bpanel" style="flex:1 1 360px; min-width:300px; padding:28px; box-sizing:border-box; display:flex; flex-direction:column; gap:22px">
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 2 · Size</p>
+          <div style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; margin-top:10px">
+            <sc-for list="{{psizes}}" as="s" hint-placeholder-count="10">
+              <button type="button" onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="border:1.5px solid {{s.ring}}; background:{{s.bg}}; color:{{s.fg}}; border-radius:999px; padding:8px 0; text-align:center; font:inherit; font-size:13px; font-weight:700; cursor:pointer">{{s.label}}</button>
+            </sc-for>
+            <button type="button" onClick="{{customPrint}}" aria-pressed="{{pCustom}}" style="border:1.5px dashed {{pcRing}}; background:{{pcBg}}; color:{{pcFg}}; border-radius:999px; padding:8px 0; font:inherit; font-size:13px; font-weight:800; cursor:pointer">Custom</button>
+          </div>
+        </div>
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 3 · Paper</p>
+          <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+            <sc-for list="{{pFinishes}}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{o.bg}}; color:{{ink}}">{{o.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 4 · White border · {{pbLabel}}</p>
+          <input type="range" min="0" max="12" step="1" value="{{pbw}}" onInput="{{setPbw}}" onChange="{{setPbw}}" aria-label="Border width" style="width:100%; margin-top:10px; accent-color:{{ink}}">
+          <div style="display:flex; gap:6px; margin-top:8px; background:{{tint}}; padding:5px; border-radius:12px">
+            <sc-for list="{{pbColors}}" as="o" hint-placeholder-count="2">
+              <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex:1; border:0; border-radius:9px; padding:9px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{o.bg}}; color:{{ink}}">{{o.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 5 · Crop</p>
+          <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+            <sc-for list="{{pFits}}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{o.bg}}; color:{{ink}}">{{o.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background:{{tint}}; border-radius:14px; padding:16px; font-size:14px; line-height:1.6">
+          <p style="margin:0"><b>{{pcount}}</b> prints from <b>{{pphotos}}</b> photos</p>
+          <p style="margin:0; opacity:0.75">{{bulkNote}}</p>
+        </div>
+        
+        <div style="border-top:1px solid #EEF0F4; padding-top:16px">
+          <p style="margin:0; font-size:13px; opacity:0.75">Ready from <b>{{readyBy}}</b> · {{pcount}} prints · {{psize}}"</p>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; flex-wrap:wrap">
+            <p style="margin:0; font-size:26px; font-weight:800; letter-spacing:-0.02em">{{ptotal}}</p>
+            <button type="button" onClick="{{addBasket}}" style="border:0; background:{{accent}}; color:{{ink}}; border-radius:999px; padding:15px 26px; font:inherit; font-size:15px; font-weight:800; cursor:pointer">Add to basket</button>
+          </div>
+          <sc-if value="{{hasAddErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:8px 0 0; font-size:13px; font-weight:700; color:#B42318">{{addErr}}</p></sc-if><sc-if value="{{justAdded}}" hint-placeholder-val="{{ false }}"><p style="margin:8px 0 0; font-size:13px; font-weight:700">Added to your basket below.</p></sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <!-- DESIGN MODE -->
+  <sc-if value="{{isDesign}}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-wrap:wrap">
+      <div class="bwall" onDragOver="{{over}}" onDrop="{{dDrop}}" style="flex:999 1 520px; min-width:0; min-height:620px; background:{{wall}}; display:flex; align-items:center; justify-content:center; padding:40px; box-sizing:border-box">
+        <sc-if value="{{dSingle}}" hint-placeholder-val="{{ true }}">
+        <div style="width:360px; max-width:100%; aspect-ratio:{{dRatio}}; border-radius:18px; overflow:hidden; background:#FFFFFF; box-shadow:0 24px 48px rgba(14,26,43,0.22); display:flex; align-items:center; justify-content:center; position:relative"><sc-if value="{{hasOver}}" hint-placeholder-val="{{ false }}"><span style="position:absolute; left:7%; right:7%; top:{{oTop}}; bottom:{{oBot}}; text-align:center; font-family:{{oFont}}; font-weight:{{oWeight}}; font-size:{{oSize}}; letter-spacing:{{oTrack}}; color:{{oColor}}; text-shadow:{{oShadow}}; line-height:1.15; white-space:pre-line; pointer-events:none">{{oText}}</span></sc-if>
+          <sc-if value="{{hasImg}}" hint-placeholder-val="{{ false }}">
+            <img src="{{img}}" alt="Your photo" style="width:100%; height:100%; object-fit:cover; display:block">
+          </sc-if>
+          <sc-if value="{{noImg}}" hint-placeholder-val="{{ true }}">
+            <label style="text-align:center; padding:16px; cursor:pointer; font-size:14px; font-weight:700; line-height:1.5">
+              <span style="display:block; font-size:28px; line-height:1">＋</span>Drop the photo to work on<br><span style="font-weight:500; opacity:0.7">old, torn or faded is fine</span>
+              <input type="file" accept="image/*" onChange="{{pickOne}}" style="display:none">
+            </label>
+          </sc-if>
+        </div>
+        </sc-if>
+        <sc-if value="{{dCollage}}" hint-placeholder-val="{{ false }}">
+          <div style="width:400px; max-width:100%; aspect-ratio:{{dRatio}}; background:#FFFFFF; box-sizing:border-box; box-shadow:0 24px 48px rgba(14,26,43,0.22); display:grid; grid-template-columns:{{cCols}}; gap:{{cgapPx}}; padding:{{cgapPx}}; position:relative">
+            <sc-for list="{{cCells}}" as="c" hint-placeholder-count="4">
+              <div style="background:{{soft}}; overflow:hidden; grid-row:{{c.row}}; display:flex; align-items:center; justify-content:center; min-height:0">
+                <sc-if value="{{c.has}}" hint-placeholder-val="{{ false }}"><img src="{{c.src}}" alt="Collage photo {{c.n}}" style="width:100%; height:100%; object-fit:cover; display:block"></sc-if>
+                <sc-if value="{{c.empty}}" hint-placeholder-val="{{ true }}"><span style="font-size:12px; font-weight:700; opacity:0.55">Photo {{c.n}}</span></sc-if>
+              </div>
+            </sc-for>
+            <sc-if value="{{hasOver}}" hint-placeholder-val="{{ false }}"><span style="position:absolute; left:7%; right:7%; bottom:5%; text-align:center; font-family:{{oFont}}; font-weight:{{oWeight}}; font-size:{{oSize}}; letter-spacing:{{oTrack}}; color:#FFFFFF; text-shadow:0 1px 8px rgba(0,0,0,0.6); white-space:pre-line; pointer-events:none">{{oText}}</span></sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{dAlbum}}" hint-placeholder-val="{{ false }}">
+          <div style="width:100%; max-width:620px; display:flex; flex-direction:column; align-items:center; gap:16px">
+            <div style="width:100%; aspect-ratio:{{albRatio}}; display:flex; background:#FFFFFF; box-shadow:0 24px 48px rgba(14,26,43,0.22); border-radius:6px; overflow:hidden; position:relative">
+              <sc-for list="{{albPages}}" as="pg" hint-placeholder-count="2">
+                <div style="flex:1; padding:5%; box-sizing:border-box; display:grid; grid-template-columns:{{pg.cols}}; gap:6px; background:#FFFFFF">
+                  <sc-for list="{{pg.cells}}" as="c" hint-placeholder-count="2">
+                    <div style="background:{{soft}}; overflow:hidden; display:flex; align-items:center; justify-content:center; min-height:0; border-radius:2px">
+                      <sc-if value="{{c.has}}" hint-placeholder-val="{{ false }}"><img src="{{c.src}}" alt="Album photo" style="width:100%; height:100%; object-fit:cover; display:block"></sc-if>
+                      <sc-if value="{{c.empty}}" hint-placeholder-val="{{ true }}"><span style="font-size:11px; font-weight:700; opacity:0.5">Photo</span></sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-for>
+              <span style="position:absolute; left:50%; top:0; bottom:0; width:14px; margin-left:-7px; background:linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,0.16), rgba(0,0,0,0))"></span>
+              <sc-if value="{{albCover}}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute; inset:0; background:{{ink}}; color:#FFFFFF; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center">
+                  <span style="font-size:11px; font-weight:800; letter-spacing:0.24em; text-transform:uppercase; opacity:0.7">Our album</span>
+                  <span style="font-family:Georgia,'Times New Roman',serif; font-size:32px">{{albTitle}}</span>
+                  <span style="font-size:13px; opacity:0.75">{{albSub}}</span>
+                </div>
+              </sc-if>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px">
+              <button type="button" onClick="{{albPrev}}" aria-label="Previous page" style="width:40px; height:40px; border-radius:50%; border:1.5px solid #D5D9E0; background:#FFFFFF; cursor:pointer; font-size:16px">←</button>
+              <span style="font-size:13px; font-weight:800; min-width:110px; text-align:center">{{albLabel}}</span>
+              <button type="button" onClick="{{albNext}}" aria-label="Next page" style="width:40px; height:40px; border-radius:50%; border:1.5px solid #D5D9E0; background:#FFFFFF; cursor:pointer; font-size:16px">→</button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{dMemorial}}" hint-placeholder-val="{{ false }}">
+          <div style="width:360px; max-width:100%; aspect-ratio:{{dRatio}}; background:#F7F3EA; box-shadow:0 24px 48px rgba(14,26,43,0.22); padding:9% 10% 7%; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; gap:10px; border:10px solid #FFFFFF; outline:1px solid #E4DCC8; outline-offset:-18px">
+            <div style="width:78%; flex:1; min-height:0; border-radius:50% / 42%; overflow:hidden; background:#E7DFCD; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 6px #FFFFFF, 0 0 0 7px #D9CDAE">
+              <sc-if value="{{hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{img}}" alt="Memorial portrait" style="width:100%; height:100%; object-fit:cover; filter:{{memFilter}}"></sc-if>
+              <sc-if value="{{noImg}}" hint-placeholder-val="{{ true }}"><label style="text-align:center; font-size:13px; font-weight:700; cursor:pointer; padding:10px">＋ Add the portrait<input type="file" accept="image/*" onChange="{{pickOne}}" style="display:none"></label></sc-if>
+            </div>
+            <span style="font-family:Georgia,'Times New Roman',serif; font-size:13px; letter-spacing:0.2em; text-transform:uppercase; color:#8A7B57">In loving memory</span>
+            <span style="font-family:Georgia,'Times New Roman',serif; font-size:24px; font-weight:700; color:#2A2620; text-align:center; line-height:1.15">{{memName}}</span>
+            <span style="font-family:Georgia,'Times New Roman',serif; font-size:14px; color:#5E5543">{{memDates}}</span>
+          </div>
+        </sc-if>
+      </div>
+      <div class="bpanel" style="flex:1 1 360px; min-width:300px; padding:28px; box-sizing:border-box; display:flex; flex-direction:column; gap:22px">
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 1 · What do you need?</p>
+          <div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; margin-top:10px">
+            <sc-for list="{{services}}" as="v" hint-placeholder-count="5">
+              <button type="button" onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="border:1.5px solid {{v.ring}}; background:{{v.bg}}; color:{{v.fg}}; border-radius:12px; padding:12px 6px; text-align:center; line-height:1.25; font:inherit; font-size:13px; font-weight:700; cursor:pointer">{{v.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <sc-if value="{{dAlbum}}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex; flex-direction:column; gap:14px">
+            <p style="margin:0; background:{{soft}}; border-radius:12px; padding:11px 14px; font-size:13px; line-height:1.5"><b>Easy:</b> send your photos, pick a size and pages. Our designer lays it out and sends you a proof on WhatsApp.</p>
+            <div>
+              <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Album size</p>
+              <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+                <sc-for list="{{albSizes}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{o.bg}}; color:{{ink}}">{{o.label}}</button></sc-for>
+              </div>
+            </div>
+            <div>
+              <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Pages</p>
+              <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+                <sc-for list="{{albPgOpts}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{o.bg}}; color:{{ink}}">{{o.label}}</button></sc-for>
+              </div>
+            </div>
+            <label style="display:flex; align-items:center; justify-content:center; border:2px dashed #D5D9E0; border-radius:14px; padding:12px; font-size:14px; font-weight:700; cursor:pointer">Upload your photos ({{albCount}} added)<input type="file" accept="image/*" multiple onChange="{{cPick}}" style="display:none"></label>
+            <label style="display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:700">Lots of photos? Paste a Google Drive link
+              <input type="url" value="{{drive}}" onInput="{{setDrive}}" placeholder="https://drive.google.com/…" style="font:inherit; font-size:14px; font-weight:500; border:1.5px solid #D5D9E0; border-radius:12px; padding:11px 12px"></label>
+          </div>
+        </sc-if>
+        <sc-if value="{{dCollage}}" hint-placeholder-val="{{ false }}">
+          <div>
+            <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Layout</p>
+            <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+              <sc-for list="{{cLayouts}}" as="o" hint-placeholder-count="4">
+                <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{o.bg}}; color:{{ink}}">{{o.label}}</button>
+              </sc-for>
+            </div>
+            <p style="margin:12px 0 0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Border between photos</p>
+            <input type="range" min="0" max="24" step="2" value="{{cgap}}" onInput="{{setCgap}}" onChange="{{setCgap}}" aria-label="Collage border" style="width:100%; margin-top:8px; accent-color:{{ink}}">
+            <label style="margin-top:10px; display:flex; align-items:center; justify-content:center; border:2px dashed #D5D9E0; border-radius:14px; padding:12px; font-size:14px; font-weight:700; cursor:pointer">Add photos ({{cCount}} added)<input type="file" accept="image/*" multiple onChange="{{cPick}}" style="display:none"></label>
+          </div>
+        </sc-if>
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 2 · Style</p>
+          <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+            <sc-for list="{{dStyles}}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{o.bg}}; color:{{ink}}">{{o.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <sc-if value="{{dNotAlbum}}" hint-placeholder-val="{{ true }}"><div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 3 · Size</p>
+          <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+            <sc-for list="{{dSizes}}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{o.bg}}; color:{{ink}}">{{o.label}}</button>
+            </sc-for>
+          </div>
+        </div></sc-if>
+        <div style="display:flex; flex-direction:column; gap:8px">
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 4 · Words on it</p>
+          <input type="text" value="{{dt1}}" onInput="{{setDt1}}" placeholder="Main line — e.g. Kavin &amp; Nila" aria-label="Main line" style="font:inherit; font-size:14px; border:1.5px solid #D5D9E0; border-radius:12px; padding:11px 12px">
+          <input type="text" value="{{dt2}}" onInput="{{setDt2}}" placeholder="Second line — e.g. 14 February 2027" aria-label="Second line" style="font:inherit; font-size:14px; border:1.5px solid #D5D9E0; border-radius:12px; padding:11px 12px">
+        </div>
+        <label style="display:flex; flex-direction:column; gap:8px">
+          <span style="font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Anything else</span>
+          <textarea rows="4" value="{{dnote}}" onInput="{{setDnote}}" placeholder="Names, dates, colours, anything we should know" style="font:inherit; font-size:14px; border:1.5px solid #D5D9E0; border-radius:12px; padding:12px; resize:vertical"></textarea>
+        </label>
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 5 · When it's ready</p>
+          <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+            <sc-for list="{{outs}}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{o.pick}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{o.bg}}; color:{{ink}}">{{o.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        
+        <div style="border-top:1px solid #EEF0F4; padding-top:16px">
+          <p style="margin:0; font-size:13px; opacity:0.75">Ready from <b>{{readyBy}}</b> · {{service}} · {{out}}</p>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; flex-wrap:wrap">
+            <p style="margin:0; font-size:20px; font-weight:800; letter-spacing:-0.02em">Priced after we see it</p>
+            <button type="button" onClick="{{addBasket}}" style="border:0; background:{{accent}}; color:{{ink}}; border-radius:999px; padding:15px 26px; font:inherit; font-size:15px; font-weight:800; cursor:pointer">Add to basket</button>
+          </div>
+          <sc-if value="{{hasAddErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:8px 0 0; font-size:13px; font-weight:700; color:#B42318">{{addErr}}</p></sc-if><sc-if value="{{justAdded}}" hint-placeholder-val="{{ false }}"><p style="margin:8px 0 0; font-size:13px; font-weight:700">Added to your basket below.</p></sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <!-- GIFT MODE -->
+  <sc-if value="{{isGift}}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-wrap:wrap">
+      <div class="bwall" onDragOver="{{over}}" onDrop="{{dropOne}}" style="flex:999 1 520px; min-width:0; min-height:660px; background:{{wall}}; display:flex; align-items:center; justify-content:center; padding:40px; box-sizing:border-box">
+        <sc-if value="{{gShirt}}" hint-placeholder-val="{{ true }}">
+          <div style="position:relative; width:420px; max-width:100%; aspect-ratio:1/1">
+            <svg viewBox="0 0 400 400" style="position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 20px 30px rgba(14,26,43,0.22))" aria-hidden="true"><path d="M140 40 L80 62 L20 120 L62 170 L98 146 L98 372 L302 372 L302 146 L338 170 L380 120 L320 62 L260 40 C250 70 228 84 200 84 C172 84 150 70 140 40 Z" fill="{{prodColor}}" stroke="rgba(0,0,0,0.08)" stroke-width="2"></path></svg>
+            <div style="position:absolute; left:33%; top:30%; width:34%; height:40%"><div style="width:100%; height:100%; border-radius:{{gR}}; overflow:hidden; background:{{soft}}; display:flex; align-items:center; justify-content:center; position:relative"><sc-if value="{{hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{img}}" alt="Your photo on the gift" style="width:100%; height:100%; object-fit:cover"></sc-if><sc-if value="{{showGHint}}" hint-placeholder-val="{{ true }}"><span style="font-size:13px; font-weight:700; opacity:0.6">Your photo</span></sc-if><sc-if value="{{hasOver}}" hint-placeholder-val="{{ false }}"><span style="position:absolute; left:7%; right:7%; top:{{oTop}}; bottom:{{oBot}}; text-align:center; font-family:{{oFont}}; font-weight:{{oWeight}}; font-size:{{oSize}}; letter-spacing:{{oTrack}}; color:{{oColor}}; text-shadow:{{oShadow}}; line-height:1.15; white-space:pre-line; pointer-events:none">{{oText}}</span></sc-if></div></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{gMug}}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex; align-items:center">
+            <div style="width:300px; height:330px; background:{{prodColor}}; border-radius:18px 18px 40px 40px; box-shadow:0 24px 48px rgba(14,26,43,0.22); padding:34px 28px; box-sizing:border-box"><div style="width:100%; height:100%; border-radius:{{gR}}; overflow:hidden; background:{{soft}}; display:flex; align-items:center; justify-content:center; position:relative"><sc-if value="{{hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{img}}" alt="Your photo on the gift" style="width:100%; height:100%; object-fit:cover"></sc-if><sc-if value="{{showGHint}}" hint-placeholder-val="{{ true }}"><span style="font-size:13px; font-weight:700; opacity:0.6">Your photo</span></sc-if><sc-if value="{{hasOver}}" hint-placeholder-val="{{ false }}"><span style="position:absolute; left:7%; right:7%; top:{{oTop}}; bottom:{{oBot}}; text-align:center; font-family:{{oFont}}; font-weight:{{oWeight}}; font-size:{{oSize}}; letter-spacing:{{oTrack}}; color:{{oColor}}; text-shadow:{{oShadow}}; line-height:1.15; white-space:pre-line; pointer-events:none">{{oText}}</span></sc-if></div></div>
+            <div style="width:70px; height:150px; border:22px solid {{prodColor}}; border-left:0; border-radius:0 70px 70px 0; box-sizing:border-box; margin-left:-4px"></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{gCal}}" hint-placeholder-val="{{ false }}">
+          <div style="width:340px; background:#FFFFFF; border-radius:12px; box-shadow:0 24px 48px rgba(14,26,43,0.22); padding:18px; box-sizing:border-box">
+            <div style="aspect-ratio:4/3"><div style="width:100%; height:100%; border-radius:{{gR}}; overflow:hidden; background:{{soft}}; display:flex; align-items:center; justify-content:center; position:relative"><sc-if value="{{hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{img}}" alt="Your photo on the gift" style="width:100%; height:100%; object-fit:cover"></sc-if><sc-if value="{{showGHint}}" hint-placeholder-val="{{ true }}"><span style="font-size:13px; font-weight:700; opacity:0.6">Your photo</span></sc-if><sc-if value="{{hasOver}}" hint-placeholder-val="{{ false }}"><span style="position:absolute; left:7%; right:7%; top:{{oTop}}; bottom:{{oBot}}; text-align:center; font-family:{{oFont}}; font-weight:{{oWeight}}; font-size:{{oSize}}; letter-spacing:{{oTrack}}; color:{{oColor}}; text-shadow:{{oShadow}}; line-height:1.15; white-space:pre-line; pointer-events:none">{{oText}}</span></sc-if></div></div>
+            <p style="margin:14px 0 8px; font-weight:800; font-size:18px">January 2027</p>
+            <div style="display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:4px">
+              <sc-for list="{{calDays}}" as="c" hint-placeholder-count="35"><span style="font-size:11px; text-align:center; padding:4px 0; border-radius:4px; background:{{c.bg}}">{{c.n}}</span></sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{gDesk}}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex; gap:{{deskGap}}; align-items:flex-end">
+            <sc-for list="{{deskFrames}}" as="f" hint-placeholder-count="1">
+              <div style="width:220px; aspect-ratio:5/7; border:16px solid {{ink}}; background:#FFFFFF; padding:8px; box-sizing:border-box; box-shadow:0 24px 48px rgba(14,26,43,0.22); transform:{{f.tilt}}"><div style="width:100%; height:100%; border-radius:{{gR}}; overflow:hidden; background:{{soft}}; display:flex; align-items:center; justify-content:center; position:relative"><sc-if value="{{hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{img}}" alt="Your photo on the gift" style="width:100%; height:100%; object-fit:cover"></sc-if><sc-if value="{{showGHint}}" hint-placeholder-val="{{ true }}"><span style="font-size:13px; font-weight:700; opacity:0.6">Your photo</span></sc-if><sc-if value="{{hasOver}}" hint-placeholder-val="{{ false }}"><span style="position:absolute; left:7%; right:7%; top:{{oTop}}; bottom:{{oBot}}; text-align:center; font-family:{{oFont}}; font-weight:{{oWeight}}; font-size:{{oSize}}; letter-spacing:{{oTrack}}; color:{{oColor}}; text-shadow:{{oShadow}}; line-height:1.15; white-space:pre-line; pointer-events:none">{{oText}}</span></sc-if></div></div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{gAlbum}}" hint-placeholder-val="{{ false }}">
+          <div style="width:330px; aspect-ratio:1/1; background:{{ink}}; border-radius:6px 14px 14px 6px; box-shadow:0 24px 48px rgba(14,26,43,0.3); padding:34px; box-sizing:border-box; border-left:14px solid rgba(0,0,0,0.35)"><div style="width:100%; height:100%; border-radius:{{gR}}; overflow:hidden; background:{{soft}}; display:flex; align-items:center; justify-content:center; position:relative"><sc-if value="{{hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{img}}" alt="Your photo on the gift" style="width:100%; height:100%; object-fit:cover"></sc-if><sc-if value="{{showGHint}}" hint-placeholder-val="{{ true }}"><span style="font-size:13px; font-weight:700; opacity:0.6">Your photo</span></sc-if><sc-if value="{{hasOver}}" hint-placeholder-val="{{ false }}"><span style="position:absolute; left:7%; right:7%; top:{{oTop}}; bottom:{{oBot}}; text-align:center; font-family:{{oFont}}; font-weight:{{oWeight}}; font-size:{{oSize}}; letter-spacing:{{oTrack}}; color:{{oColor}}; text-shadow:{{oShadow}}; line-height:1.15; white-space:pre-line; pointer-events:none">{{oText}}</span></sc-if></div></div>
+        </sc-if>
+      </div>
+      <div class="bpanel" style="flex:1 1 360px; min-width:300px; padding:28px; box-sizing:border-box; display:flex; flex-direction:column; gap:20px">
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 1 · Choose a gift</p>
+          <div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin-top:10px">
+            <sc-for list="{{gifts}}" as="g" hint-placeholder-count="6">
+              <button type="button" onClick="{{g.pick}}" aria-pressed="{{g.on}}" style="border:1.5px solid {{g.ring}}; background:{{g.bg}}; color:{{ink}}; border-radius:12px; padding:11px 8px; font:inherit; font-size:13px; font-weight:800; cursor:pointer">{{g.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <label style="display:flex; align-items:center; justify-content:center; border:2px dashed #D5D9E0; border-radius:14px; padding:12px; font-size:14px; font-weight:700; cursor:pointer">
+          <span>{{uploadLabel}}</span>
+          <input type="file" accept="image/*" onChange="{{pickOne}}" style="display:none">
+        </label>
+        <div style="display:flex; flex-direction:column; gap:8px">
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Step 3 · Add text</p>
+          <input type="text" value="{{gtext}}" onInput="{{setGText}}" placeholder="e.g. Happy Birthday Amma" aria-label="Text on the gift" style="font:inherit; font-size:14px; border:1.5px solid #D5D9E0; border-radius:12px; padding:11px 12px">
+        </div>
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Text colour</p>
+          <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+            <sc-for list="{{gColors}}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{o.bg}}; color:{{ink}}">{{o.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Text place</p>
+          <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+            <sc-for list="{{gPlaces}}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{o.bg}}; color:{{ink}}">{{o.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <sc-if value="{{showProdColor}}" hint-placeholder-val="{{ true }}">
+        <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Colour</p>
+          <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+            <sc-for list="{{prodColors}}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{o.bg}}; color:{{ink}}">{{o.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+        <sc-if value="{{gShirt}}" hint-placeholder-val="{{ true }}">
+          <div>
+            <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Size</p>
+            <div style="display:flex; gap:6px; margin-top:10px">
+              <sc-for list="{{tSizes}}" as="z" hint-placeholder-count="5">
+                <button type="button" onClick="{{z.pick}}" aria-pressed="{{z.on}}" style="flex:1; border:1.5px solid {{z.ring}}; background:{{z.bg}}; color:{{z.fg}}; border-radius:10px; padding:9px 0; font:inherit; font-size:13px; font-weight:800; cursor:pointer">{{z.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <div style="display:flex; align-items:center; gap:14px">
+          <span style="font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">How many</span>
+          <button type="button" onClick="{{gMinus}}" aria-label="One fewer" style="width:36px; height:36px; border-radius:50%; border:1.5px solid #D5D9E0; background:#FFFFFF; font:inherit; font-size:17px; font-weight:800; cursor:pointer">−</button>
+          <span style="font-size:18px; font-weight:800">{{gQty}}</span>
+          <button type="button" onClick="{{gPlus}}" aria-label="One more" style="width:36px; height:36px; border-radius:50%; border:1.5px solid #D5D9E0; background:#FFFFFF; font:inherit; font-size:17px; font-weight:800; cursor:pointer">+</button>
+        </div>
+        
+        <div style="border-top:1px solid #EEF0F4; padding-top:16px">
+          <p style="margin:0; font-size:13px; opacity:0.75">Ready from <b>{{readyBy}}</b> · {{giftLine}}</p>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; flex-wrap:wrap">
+            <p style="margin:0; font-size:20px; font-weight:800; letter-spacing:-0.02em">{{gPrice}}</p>
+            <button type="button" onClick="{{addBasket}}" style="border:0; background:{{accent}}; color:{{ink}}; border-radius:999px; padding:15px 26px; font:inherit; font-size:15px; font-weight:800; cursor:pointer">Add to basket</button>
+          </div>
+          <sc-if value="{{hasAddErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:8px 0 0; font-size:13px; font-weight:700; color:#B42318">{{addErr}}</p></sc-if><sc-if value="{{justAdded}}" hint-placeholder-val="{{ false }}"><p style="margin:8px 0 0; font-size:13px; font-weight:700">Added to your basket below.</p></sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- BASKET -->
+  <div id="basket" class="bpad" style="padding:0 28px 28px">
+        <sc-if value="{{placed}}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="max-width:720px; margin:0 0 14px auto; background:{{soft}}; border-radius:20px; padding:18px 20px; font-size:14px; line-height:1.6">
+            <p style="margin:0; font-size:18px; font-weight:800">Thank you! Your order number is {{orderNo}}.</p>
+            <p style="margin:6px 0 0">{{placedLine}}</p>
+            <p style="margin:6px 0 0">We will WhatsApp you on {{placedPhone}} with the bank details. We start as soon as your bank transfer shows. {{handoff}}</p>
+            <button type="button" onClick="{{newOrder}}" style="margin-top:10px; border:0; background:{{ink}}; color:#FFFFFF; border-radius:999px; padding:10px 18px; font:inherit; font-size:13px; font-weight:800; cursor:pointer">Start a new order</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{hasBasket}}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid #EEF0F4; border-radius:20px; padding:20px; max-width:720px; margin-left:auto">
+            <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Your basket · {{bCount}}</p>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px">
+              <sc-for list="{{basketItems}}" as="it" hint-placeholder-count="2">
+                <div style="display:flex; align-items:center; gap:10px; border:1px solid #EEF0F4; border-radius:12px; padding:8px">
+                  <div style="width:44px; height:44px; flex:none; border-radius:6px; box-sizing:border-box; padding:{{it.pad}}; background:{{it.frameBg}}; overflow:hidden">
+                    <div style="width:100%; height:100%; background:{{soft}}; overflow:hidden"><sc-if value="{{it.hasThumb}}" hint-placeholder-val="{{ false }}"><img src="{{it.thumb}}" alt="" style="width:100%; height:100%; object-fit:cover; display:block"></sc-if></div>
+                  </div>
+                  <div style="flex:1; min-width:0">
+                    <p style="margin:0; font-size:13px; font-weight:800">{{it.title}}</p>
+                    <p style="margin:0; font-size:12px; opacity:0.7">{{it.sub}}</p>
+                  </div>
+                  <span style="font-size:13px; font-weight:800">{{it.price}}</span>
+                  <button type="button" onClick="{{it.remove}}" aria-label="Remove" style="border:0; background:none; font-size:16px; cursor:pointer; color:{{ink}}; opacity:0.6">×</button>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:12px; flex-wrap:wrap">
+              <div>
+                <p style="margin:0; font-size:13px; opacity:0.65">{{totLabel}}</p>
+                <sc-if value="{{hasDisc}}" hint-placeholder-val="{{ false }}"><p style="margin:0; font-size:14px; opacity:0.6; text-decoration:line-through">{{fSub}}</p></sc-if>
+                <p style="margin:0; font-size:22px; font-weight:800">{{fTotal}}</p>
+              </div>
+              <sc-if value="{{notChecking}}" hint-placeholder-val="{{ true }}">
+                <button type="button" onClick="{{checkout}}" style="border:0; background:{{ink}}; color:#FFFFFF; border-radius:999px; padding:13px 22px; font:inherit; font-size:14px; font-weight:800; cursor:pointer">Checkout</button>
+              </sc-if>
+            </div>
+            <sc-if value="{{checking}}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:16px; border-top:1px solid #EEF0F4; padding-top:16px; display:flex; flex-direction:column; gap:14px">
+                <div style="display:flex; flex-direction:column; gap:8px">
+                  <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Your details</p>
+                  <input type="text" autocomplete="name" value="{{cName}}" onInput="{{setCName}}" placeholder="Your name" aria-label="Your name" style="font:inherit; font-size:14px; border:1.5px solid #D5D9E0; border-radius:12px; padding:11px 12px">
+                  <input type="tel" autocomplete="tel" inputmode="tel" value="{{cPhone}}" onInput="{{setCPhone}}" placeholder="WhatsApp number, e.g. 077 123 4567" aria-label="WhatsApp number" style="font:inherit; font-size:14px; border:1.5px solid #D5D9E0; border-radius:12px; padding:11px 12px">
+                  <input type="email" autocomplete="email" value="{{cEmail}}" onInput="{{setCEmail}}" placeholder="Email (if you like)" aria-label="Email" style="font:inherit; font-size:14px; border:1.5px solid #D5D9E0; border-radius:12px; padding:11px 12px">
+                </div>
+                <div>
+          <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">How you get it</p>
+          <div style="display:flex; gap:6px; margin-top:10px; background:{{tint}}; padding:5px; border-radius:12px">
+            <sc-for list="{{getOpts}}" as="o" hint-placeholder-count="2">
+              <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="flex:1; border:0; border-radius:9px; padding:10px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; background:{{o.bg}}; color:{{ink}}">{{o.label}}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{isDeliver}}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; gap:6px; margin-top:8px">
+              <sc-for list="{{rideOpts}}" as="r" hint-placeholder-count="2">
+                <button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="flex:1; border:1.5px solid {{r.ring}}; background:{{r.bg}}; color:{{r.fg}}; border-radius:10px; padding:8px 6px; font:inherit; font-size:13px; font-weight:800; cursor:pointer">{{r.label}}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{isDeliver}}" hint-placeholder-val="{{ false }}"><textarea rows="2" autocomplete="street-address" value="{{cAddr}}" onInput="{{setCAddr}}" placeholder="Delivery address" aria-label="Delivery address" style="width:100%; box-sizing:border-box; margin-top:8px; font:inherit; font-size:14px; border:1.5px solid #D5D9E0; border-radius:12px; padding:11px 12px; resize:vertical"></textarea></sc-if>
+          <p style="margin:8px 0 0; font-size:12px; opacity:0.7">{{getNote}}</p>
+          <p style="margin:14px 0 0; font-size:13px; font-weight:800">{{dateLabel}}</p>
+          <div style="display:flex; gap:6px; margin-top:8px; overflow-x:auto; padding-bottom:2px">
+            <sc-for list="{{dates}}" as="d" hint-placeholder-count="5">
+              <button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="flex:none; border:1.5px solid {{d.ring}}; background:{{d.bg}}; color:{{d.fg}}; border-radius:12px; padding:7px 12px; font:inherit; cursor:pointer; text-align:center"><span style="display:block; font-size:11px; font-weight:700; opacity:0.75">{{d.dow}}</span><span style="display:block; font-size:14px; font-weight:800">{{d.day}}</span><span style="display:block; font-size:10px; font-weight:700; opacity:0.7">{{d.hrs}}</span></button>
+            </sc-for>
+          </div>
+        </div>
+                <div style="background:{{tint}}; border-radius:12px; padding:12px 14px; font-size:13px; line-height:1.5">
+                  <b>About edits.</b> Background changes and photo edits on this page are a rough preview. Our team does them properly before printing.
+                  <label style="display:flex; align-items:center; gap:8px; margin-top:8px; font-weight:700; cursor:pointer"><input type="checkbox" checked="{{proof}}" onChange="{{toggleProof}}" style="width:18px; height:18px; accent-color:{{ink}}"> Send me a proof on WhatsApp before printing</label>
+                </div>
+                <sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0; background:#FDECEC; border-radius:12px; padding:10px 14px; font-size:14px; font-weight:700">{{err}}</p></sc-if>
+                <button type="button" onClick="{{fOrder}}" disabled="{{sending}}" style="border:0; background:{{accent}}; color:{{ink}}; border-radius:999px; padding:15px 26px; font:inherit; font-size:15px; font-weight:800; cursor:pointer; opacity:{{sendOp}}">{{orderBtn}}</button>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+  </div>
+</div>

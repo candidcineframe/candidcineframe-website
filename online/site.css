@@ -1,0 +1,36 @@
+/* GLO online — page styles (from the design's helmet blocks) plus phone fixes. */
+h1,h2{font-family:'Playfair Display',Georgia,serif !important;font-weight:600 !important;letter-spacing:-0.01em !important}
+.film{height:20px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='20'%3E%3Crect width='24' height='20' fill='%23E9E0CE'/%3E%3Crect x='7' y='3' width='9' height='4' rx='1' fill='%23FBF8F2'/%3E%3Crect x='7' y='13' width='9' height='4' rx='1' fill='%23FBF8F2'/%3E%3C/svg%3E");background-repeat:repeat-x}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#FFFFFF;color:#1F2B27}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid #1E3A34;outline-offset:2px}
+@keyframes gloPop { 0% { opacity:0; transform:scale(0.92); } 10% { opacity:1; transform:scale(1); } 80% { opacity:1; } 100% { opacity:0; } }
+.loading{padding:80px 24px;text-align:center;font-weight:700;color:#6B7280}
+details>summary::-webkit-details-marker{display:none}
+#top,#book,#help,#cats,#about,#basket{scroll-margin-top:12px}
+/* phones and small tablets */
+@media (max-width: 720px) {
+  .wrap { padding-left: 16px !important; padding-right: 16px !important; }
+  .hero { font-size: 36px !important; }
+  .bookbox { padding: 20px !important; gap: 20px !important; }
+  .bookcard { min-width: 0 !important; padding: 18px !important; }
+  .slots { grid-template-columns: repeat(4, minmax(0,1fr)) !important; }
+  .needs { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 14px !important; }
+  .foot { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 22px !important; }
+  .revbox { padding: 24px !important; }
+  .fprev { height: 470px !important; padding: 10px !important; gap: 10px !important; }
+  .bpanel { min-width: 0 !important; padding: 20px 16px !important; }
+  .bwall { padding: 20px 14px !important; min-height: 0 !important; }
+  .pgrid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  .bpad { padding: 0 12px 16px !important; }
+  [role="tablist"] button { padding: 12px 4px !important; font-size: 15px !important; }
+}
+@media (max-width: 380px) {
+  .slots { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+}
+.foot a, .foot p { overflow-wrap: anywhere; }
+@media (max-width: 720px) { .bookcard button { padding: 10px 8px !important; overflow-wrap: anywhere; } .bookcard button span:first-child { font-size: 14px !important; } }

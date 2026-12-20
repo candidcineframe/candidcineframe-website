@@ -1,0 +1,242 @@
+<div style="width:100%; background:{{t.page}}; color:{{t.ink}}; font-family:'Plus Jakarta Sans',system-ui,sans-serif">
+
+<!-- announcement -->
+<div class="film" aria-hidden="true" style="margin-bottom:4px"></div>
+<div style="background:{{t.soft}}; color:{{t.ink}}; text-align:center; padding:10px 20px; font-size:13px; font-weight:600">
+  Order 3 frames, save 5% · 5 or more, save 10% — <a href="#top" onClick="{{goFrame}}" style="color:{{t.accent}}; font-weight:700; text-decoration:none">frame now →</a>
+</div>
+
+<!-- header -->
+<header style="background:#FFFFFF; border-bottom:1px solid #EEF0F4">
+  <div class="wrap" style="max-width:1240px; margin:0 auto; padding:18px 32px; display:flex; flex-wrap:wrap; align-items:center; gap:16px 32px">
+    <a href="#top" aria-label="GLO Digital — studio" style="text-decoration:none; display:flex; align-items:center; gap:14px; flex:none">
+      <span style="display:inline-flex; flex-direction:column; align-items:stretch; position:relative">
+        <span style="font-weight:800; font-size:40px; letter-spacing:-0.03em; line-height:0.85">GLO</span>
+        <span aria-hidden="true" style="display:flex; justify-content:space-between; font-size:11px; font-weight:800; line-height:1; margin-top:5px; padding:0 4px"><span>D</span><span>I</span><span>G</span><span>I</span><span>T</span><span>A</span><span>L</span></span><span style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)">Digital</span>
+      </span>
+      <span style="width:1px; height:34px; background:#D5D9E0"></span>
+      <span style="font-size:13px; font-weight:600; color:#6B7280; line-height:1.25">Studio</span>
+    </a>
+    <label style="flex:999 1 280px; min-width:0; display:flex; align-items:center; gap:10px; background:{{t.tint}}; border-radius:999px; padding:12px 18px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input type="search" enterkeyhint="search" onKeydown="{{search}}" onChange="{{search}}" placeholder="Search prints, frames, designs, gifts…" aria-label="Search" style="border:0; background:transparent; outline:none; font:inherit; font-size:14px; width:100%; color:inherit">
+    </label>
+    <nav aria-label="Account" style="display:flex; gap:6px; flex:none">
+      <a href="https://wa.me/94776960118" aria-label="WhatsApp" style="width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:{{t.tint}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1z"></path><path d="M9 9.5c.3 2 1.8 3.6 4 4.3l1.2-1.2 1.8.8-.4 1.6c-3.5.2-7-3-7.2-6.4l1.6-.4.8 1.8z"></path></svg></a>
+      <a href="#help" aria-label="Help with an order" style="width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:{{t.tint}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+      <a href="#basket" onClick="{{goBasket}}" aria-label="Basket, {{bcount}} items" style="position:relative; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:{{t.green}}; color:#FFFFFF"><sc-if value="{{hasB}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute; right:-2px; top:-2px; min-width:18px; height:18px; border-radius:9px; background:{{t.accent}}; color:{{t.ink}}; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; padding:0 4px">{{bcount}}</span></sc-if><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg></a>
+    </nav>
+  </div>
+  <nav class="wrap" aria-label="Categories" style="max-width:1240px; margin:0 auto; padding:0 32px 14px; display:flex; flex-wrap:wrap; gap:6px 34px; font-size:15px; font-weight:700">
+    <a href="#top" onClick="{{goPrint}}" style="text-decoration:none">Print</a>
+    <a href="#top" onClick="{{goFrame}}" style="text-decoration:none">Frame</a>
+    <a href="#top" onClick="{{goDesign}}" style="text-decoration:none">Design</a>
+    <a href="#top" onClick="{{goGift}}" style="text-decoration:none">Gift</a>
+    <a href="#book" style="text-decoration:none">Book a sitting</a>
+    <a href="#about" style="text-decoration:none; color:#6B7280; font-weight:600">About GLO</a>
+    <a href="#help" style="text-decoration:none; color:#6B7280; font-weight:600">Help</a>
+  </nav>
+</header>
+
+<!-- booking strip -->
+<a href="#book" style="display:block; text-decoration:none; background:{{t.soft}}; color:{{t.ink}}; border-top:4px solid #FFFFFF; border-bottom:4px solid #FFFFFF">
+  <div class="wrap" style="max-width:1240px; margin:0 auto; padding:12px 32px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:15px">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    <b>Book a sitting online</b><span style="opacity:0.8">Convocation · Family · Studio — pick your day and time.</span>
+    <span style="margin-left:auto; font-weight:800">Book now →</span>
+  </div>
+</a>
+
+<!-- hero: builder -->
+<section class="wrap" id="top" style="max-width:1240px; margin:0 auto; padding:30px 32px 0">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:18px">
+    <h1 class="hero" style="font-weight:800; font-size:44px; line-height:1.05; letter-spacing:-0.035em; max-width:16ch">Frame it. Print it.</h1>
+    <p style="font-size:16px; line-height:1.6; color:#3F4654; max-width:40ch">Drop a photo. Choose. Order. Collect at GLO.</p>
+  </div>
+  <dc-import name="Builder" ink="{{t.green}}" accent="{{t.accent}}" soft="{{t.soft}}" tint="{{t.tint}}" hint-size="100%,800px"></dc-import>
+</section>
+
+<!-- about + trust -->
+<section class="wrap" id="about" style="max-width:1240px; margin:0 auto; padding:26px 32px 0; display:flex; flex-wrap:wrap; gap:16px">
+  <div style="flex:999 1 420px; min-width:0; background:{{t.tint}}; border-radius:20px; padding:24px 28px; display:flex; flex-direction:column; gap:10px; justify-content:center">
+    <p style="font-weight:800; font-size:20px; letter-spacing:-0.02em">Colombo's photo studio, now online.</p>
+    <p style="font-size:14px; line-height:1.7; color:#3F4654">{{story}}</p>
+  </div>
+  <sc-for list="{{stats}}" as="s" hint-placeholder-count="3">
+    <div style="flex:1 1 200px; min-width:180px; display:flex; align-items:center; gap:14px; padding:18px 20px; border:1px solid #EEF0F4; border-radius:20px">
+      <span style="flex:none; width:44px; height:44px; border-radius:12px; background:{{t.soft}}; display:flex; align-items:center; justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+      <span><span style="display:block; font-weight:800; font-size:20px; letter-spacing:-0.02em">{{s.big}}</span><span style="font-size:13px; color:#6B7280">{{s.small}}</span></span>
+    </div>
+  </sc-for>
+</section>
+
+<!-- categories: swipe cards -->
+<section class="wrap" id="cats" style="max-width:1240px; margin:0 auto; padding:64px 32px 0">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px">
+    <div>
+      <p style="font-size:13px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#6B7280">What we make</p>
+      <h2 style="font-weight:800; font-size:36px; letter-spacing:-0.03em; margin-top:6px">Shop GLO</h2>
+    </div>
+    <p style="font-size:14px; color:#6B7280">Swipe to see more →</p>
+  </div>
+  <div style="display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; margin-top:24px; padding-bottom:12px">
+    <sc-for list="{{cards}}" as="c" hint-placeholder-count="5">
+      <a href="{{c.href}}" onClick="{{c.go}}" style="flex:0 0 300px; scroll-snap-align:start; text-decoration:none; background:{{c.bg}}; border-radius:24px; overflow:hidden; display:flex; flex-direction:column">
+        <div style="width:100%; aspect-ratio:4/3">
+          <dc-import name="Art" kind="{{c.kind}}" accent="{{t.accent}}" soft="{{c.art}}" ink="{{t.ink}}" tint="{{c.bg}}" hint-size="100%,100%"></dc-import>
+        </div>
+        <div style="padding:22px 24px 26px; display:flex; flex-direction:column; gap:8px; flex:1">
+          <h3 style="font-weight:800; font-size:24px; letter-spacing:-0.02em">{{c.name}}</h3>
+          <p style="font-size:14px; line-height:1.6; color:#3F4654">{{c.line}}</p>
+          <span style="margin-top:auto; padding-top:10px; font-weight:800; font-size:14px">{{c.cta}} →</span>
+        </div>
+      </a>
+    </sc-for>
+  </div>
+</section>
+
+<!-- book a sitting -->
+<section class="wrap" id="book" style="max-width:1240px; margin:0 auto; padding:64px 32px 0">
+  <div class="bookbox" style="background:{{t.tint}}; color:{{t.ink}}; border:1px solid {{t.soft}}; border-radius:28px; padding:44px; display:flex; flex-wrap:wrap; gap:36px">
+    <div style="flex:1 1 300px; min-width:260px; display:flex; flex-direction:column; gap:16px">
+      <span style="align-self:flex-start; background:{{t.accent}}; color:{{t.ink}}; font-size:12px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; padding:7px 12px; border-radius:999px">Book a sitting</span>
+      <h2 style="font-weight:800; font-size:38px; line-height:1.08; letter-spacing:-0.03em">Book a sitting.</h2>
+      <p style="font-size:16px; line-height:1.65; opacity:0.75">Pick a session, a day and a time.</p>
+      <div style="width:100%; max-width:300px; aspect-ratio:4/3; border-radius:18px; overflow:hidden; margin-top:6px">
+        <dc-import name="Art" kind="grad" accent="{{t.accent}}" soft="{{t.soft}}" ink="{{t.ink}}" tint="{{t.soft}}" hint-size="100%,100%"></dc-import>
+      </div>
+    </div>
+    <div class="bookcard" style="flex:999 1 480px; min-width:300px; background:#FFFFFF; color:{{t.ink}}; border-radius:20px; padding:26px">
+      <p style="font-weight:800; font-size:18px">Choose a session</p>
+      <div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin-top:12px">
+        <sc-for list="{{sess}}" as="x" hint-placeholder-count="3">
+          <button type="button" onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="border:1.5px solid {{x.border}}; background:{{x.bg}}; color:{{t.ink}}; border-radius:14px; padding:12px; text-align:left">
+            <span style="display:block; font-size:15px; font-weight:800">{{x.name}}</span><span style="display:block; font-size:12px; opacity:0.7; margin-top:2px">{{x.len}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <p style="font-weight:800; font-size:18px; margin-top:22px">Choose a day</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px">
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+          <button type="button" onClick="{{d.pick}}" style="border:1.5px solid {{d.border}}; background:{{d.bg}}; color:{{d.fg}}; border-radius:14px; padding:10px 14px; text-align:center; min-width:64px">
+            <span style="display:block; font-size:12px; font-weight:600; opacity:0.8">{{d.dow}}</span><span style="display:block; font-size:18px; font-weight:800">{{d.num}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <p style="font-weight:800; font-size:18px; margin-top:22px">Pick a time</p>
+      <div class="slots" style="display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:8px; margin-top:12px">
+        <sc-if value="{{noSlots}}" hint-placeholder-val="{{ false }}"><p style="grid-column:1 / -1; font-size:14px; opacity:0.7">No times left on this day. Please pick another day.</p></sc-if>
+        <sc-for list="{{slots}}" as="s" hint-placeholder-count="10">
+          <button type="button" onClick="{{s.pick}}" disabled="{{s.off}}" style="border:1.5px solid {{s.border}}; background:{{s.bg}}; color:{{s.fg}}; border-radius:10px; padding:10px 0; font-size:14px; font-weight:700; text-decoration:{{s.line}}">{{s.t}}</button>
+        </sc-for>
+      </div>
+      <p style="font-weight:800; font-size:18px; margin-top:22px">Your details</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px; margin-top:12px">
+        <input type="text" autocomplete="name" value="{{bName}}" onInput="{{setBName}}" placeholder="Your name" aria-label="Your name" style="font:inherit; font-size:14px; border:1.5px solid #D5D9E0; border-radius:12px; padding:11px 12px">
+        <input type="tel" autocomplete="tel" inputmode="tel" value="{{bPhone}}" onInput="{{setBPhone}}" placeholder="WhatsApp number" aria-label="WhatsApp number" style="font:inherit; font-size:14px; border:1.5px solid #D5D9E0; border-radius:12px; padding:11px 12px">
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-top:22px; padding-top:18px; border-top:1px solid #EEF0F4">
+        <p style="font-size:14px; color:#3F4654"><span style="font-weight:800; color:{{t.ink}}">{{pickedLabel}}</span> · {{sessName}}</p>
+        <button type="button" onClick="{{confirmBook}}" disabled="{{booking}}" style="border:0; background:{{t.accent}}; color:{{t.ink}}; font-weight:800; font-size:15px; padding:14px 24px; border-radius:999px">{{bookBtn}}</button>
+      </div>
+      <sc-if value="{{hasBookMsg}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin-top:14px; background:{{bookMsgBg}}; border-radius:12px; padding:12px 14px; font-size:14px; line-height:1.5">{{bookMsg}}</p></sc-if>
+    </div>
+  </div>
+</section>
+
+<!-- shop by need -->
+<section class="wrap" style="max-width:1240px; margin:0 auto; padding:64px 32px 0">
+  <p style="font-size:13px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#6B7280">Shop by need</p>
+  <h2 style="font-weight:800; font-size:36px; letter-spacing:-0.03em; margin-top:6px">What are you making?</h2>
+  <div class="needs" style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:20px; margin-top:28px">
+    <sc-for list="{{needs}}" as="n" hint-placeholder-count="4">
+      <a href="#top" onClick="{{n.go}}" style="text-decoration:none; display:flex; flex-direction:column; gap:12px">
+        <div style="width:100%; aspect-ratio:4/3; border-radius:20px; overflow:hidden">
+          <dc-import name="Art" kind="{{n.kind}}" accent="{{t.accent}}" soft="{{t.soft}}" ink="{{t.ink}}" tint="{{t.tint}}" hint-size="100%,100%"></dc-import>
+        </div>
+        <h3 style="font-weight:800; font-size:18px; letter-spacing:-0.01em">{{n.name}}</h3>
+        <p style="font-size:14px; line-height:1.5; color:#6B7280">{{n.line}}</p>
+      </a>
+    </sc-for>
+  </div>
+</section>
+
+<!-- reviews -->
+<section class="wrap" style="max-width:1240px; margin:0 auto; padding:64px 32px 0">
+  <div class="revbox" style="background:{{t.tint}}; border-radius:28px; padding:40px; display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:space-between">
+    <div>
+      <p style="font-size:13px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#6B7280">Reviews</p>
+      <h2 style="font-weight:800; font-size:32px; letter-spacing:-0.03em; margin-top:6px">What people say</h2>
+      <p style="font-size:15px; color:#3F4654; margin-top:8px">Read our Google reviews, or tell others how we did.</p>
+    </div>
+    <a href="https://g.page/r/CSe-GUrTTEMFEBM/review" style="text-decoration:none; background:{{t.green}}; color:#FFFFFF; font-weight:700; font-size:15px; padding:14px 24px; border-radius:999px">Write a review</a>
+  </div>
+</section>
+
+<!-- faq -->
+<section class="wrap" id="help" style="max-width:1240px; margin:0 auto; padding:64px 32px 0; display:flex; flex-wrap:wrap; gap:40px">
+  <div style="flex:1 1 280px; min-width:240px">
+    <p style="font-size:13px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#6B7280">Help</p>
+    <h2 style="font-weight:800; font-size:36px; letter-spacing:-0.03em; margin-top:6px">Questions</h2>
+    <a href="https://wa.me/94776960118" style="display:inline-block; margin-top:18px; text-decoration:none; font-weight:700; border-bottom:2px solid {{t.accent}}; padding-bottom:2px">Ask us on WhatsApp</a>
+  </div>
+  <div style="flex:999 1 520px; min-width:0; display:flex; flex-direction:column; border-top:1px solid #EEF0F4">
+    <sc-for list="{{faq}}" as="q" hint-placeholder-count="5">
+      <div style="border-bottom:1px solid #EEF0F4">
+        <button type="button" onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="width:100%; background:transparent; border:0; text-align:left; padding:20px 0; display:flex; justify-content:space-between; align-items:center; gap:16px; font-size:16px; font-weight:700; color:inherit">
+          <span>{{q.q}}</span><span aria-hidden="true" style="flex:none; width:30px; height:30px; border-radius:50%; background:{{t.tint}}; display:flex; align-items:center; justify-content:center; font-size:18px">{{q.sign}}</span>
+        </button>
+        <sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}">
+          <p style="padding:0 0 20px; font-size:15px; line-height:1.7; color:#3F4654; max-width:62ch">{{q.a}}</p>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- footer -->
+<div class="film" aria-hidden="true" style="margin-top:72px; margin-bottom:4px"></div>
+<footer id="footer" style="background:{{t.soft}}; color:{{t.ink}}">
+  <div class="wrap foot" style="max-width:1240px; margin:0 auto; padding:56px 32px 40px; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:32px; font-size:14px; line-height:1.9">
+    <div>
+      <p style="display:flex; align-items:center; gap:14px; color:{{t.ink}}"><span style="display:inline-flex; flex-direction:column; position:relative"><span style="font-weight:800; font-size:40px; letter-spacing:-0.03em; line-height:0.85">GLO</span><span aria-hidden="true" style="display:flex; justify-content:space-between; font-size:11px; font-weight:800; line-height:1; margin-top:5px; padding:0 4px"><span>D</span><span>I</span><span>G</span><span>I</span><span>T</span><span>A</span><span>L</span></span><span style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)">Digital</span></span><span style="width:1px; height:34px; background:#3A475C"></span><span style="font-size:13px; font-weight:600; color:{{t.ink}}; opacity:0.75">Studio</span></p>
+      <p style="margin-top:14px; line-height:1.6">Prints, frames, design and gifts from our studio in Wellawatte.</p>
+    </div>
+    <div>
+      <p style="color:{{t.ink}}; font-weight:700">Shop</p>
+      <p><a href="#top" onClick="{{goPrint}}" style="text-decoration:none">Print</a></p><p><a href="#top" onClick="{{goFrame}}" style="text-decoration:none">Frame</a></p><p><a href="#top" onClick="{{goDesign}}" style="text-decoration:none">Design</a></p><p><a href="#top" onClick="{{goGift}}" style="text-decoration:none">Gift</a></p><p><a href="#book" style="text-decoration:none">Book a sitting</a></p>
+    </div>
+    <div>
+      <p style="color:{{t.ink}}; font-weight:700">Visit</p>
+      <p>118A Galle Road, Wellawatte, Colombo 06</p><p>First floor, no lift</p><p>Mon – Sat 9 am – 7 pm</p><p>Sunday &amp; holidays 10 am – 6 pm</p>
+    </div>
+    <div>
+      <p style="color:{{t.ink}}; font-weight:700">Contact</p>
+      <p>{{phones}}</p><p><a href="https://wa.me/94776960118" style="text-decoration:none">WhatsApp 077 696 0118</a></p><p><a href="mailto:glodigitalstudio@gmail.com" style="text-decoration:none">glodigitalstudio@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="wrap" style="max-width:1240px; margin:0 auto; padding:18px 32px 28px; border-top:1px solid rgba(31,43,39,0.15); display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; font-size:13px; color:{{t.ink}}; opacity:0.75">
+    <p>© 2026 GLO DIGITAL (Pvt) Ltd</p>
+    <p>Weddings by <a href="https://www.candidcineframe.com" style="color:{{t.ink}}">Candid Cine Frame</a></p>
+  </div>
+</footer>
+
+<!-- chat with the counter -->
+<details style="position:fixed; right:24px; bottom:24px; z-index:50; font-family:inherit">
+  <summary style="list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; background:{{t.green}}; color:#FFFFFF; border-radius:999px; padding:14px 20px; font-weight:800; font-size:15px; box-shadow:0 12px 30px rgba(14,26,43,0.3)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chat with GLO
+  </summary>
+  <div style="position:absolute; right:0; bottom:64px; width:min(320px, calc(100vw - 32px)); background:#FFFFFF; color:{{t.ink}}; border-radius:20px; box-shadow:0 20px 50px rgba(14,26,43,0.25); overflow:hidden">
+    <div style="background:{{t.green}}; color:#FFFFFF; padding:14px 16px"><b style="display:block">GLO counter</b><span style="font-size:12px; opacity:0.75">Usually replies in a few minutes · 9 am – 7 pm</span></div>
+    <div style="padding:16px; display:flex; flex-direction:column; gap:10px; background:{{t.tint}}; min-height:150px">
+      <p style="align-self:flex-start; max-width:85%; background:#FFFFFF; border-radius:14px 14px 14px 4px; padding:10px 12px; font-size:14px; line-height:1.45">Hi! This is the GLO counter. Ask about a frame, a print or your order number.</p>
+      <p style="align-self:center; font-size:12px; opacity:0.65; text-align:center">Your message opens in WhatsApp.</p>
+    </div>
+    <div style="display:flex; gap:8px; padding:12px; border-top:1px solid #EEF0F4">
+      <input type="text" value="{{chatText}}" onInput="{{setChat}}" onKeydown="{{chatKey}}" placeholder="Type a message…" aria-label="Message" style="flex:1; min-width:0; font:inherit; font-size:14px; border:1.5px solid #D5D9E0; border-radius:999px; padding:10px 14px">
+      <button type="button" onClick="{{chatSend}}" style="border:0; background:{{t.accent}}; color:{{t.ink}}; border-radius:999px; padding:10px 16px; font:inherit; font-weight:800; cursor:pointer">Send</button>
+    </div>
+  </div>
+</details>
+
+</div>
