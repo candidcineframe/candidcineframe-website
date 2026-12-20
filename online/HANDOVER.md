@@ -46,3 +46,4 @@ This repo is the *built* website (exported from the private repo candid-cinefram
 - Chat: quick answers first, then name + WhatsApp number required, auto-reply "within 10 minutes" (closed-hours text outside opening hours).
 - Footer: About + badge, "ground floor" (was wrongly "first floor, no lift"), contact buttons, one-line shop links. Help answers shortened. "Shop by need" removed (cards cover it).
 - Still to do: chat inbox in GLO Studio app with 10-minute escalation to Vasanth (needs push), customer sign-in (code channel to decide), real sample photos, busy surcharge amount, sitting prices, payment method.
+- 20 Dec (later): colours back to the original Calm & Elegant palette (ink #1F2B27, green #1E3A34, accent #D8BD84, soft #EFE7D8, tint #F7F3EC) at Vasanth's request; Book a sitting made compact (one card: sitting, options, day/time dropdowns, name/phone, Book). Keep this palette unless Vasanth decides otherwise.

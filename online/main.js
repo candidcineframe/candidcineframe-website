@@ -58,7 +58,7 @@
     }
     remember() { GLO.store && GLO.store.ls('me', Object.assign({}, GLO.store.ls('me') || {}, { name: this.state.bName, phone: this.state.bPhone })); }
     renderVals() {
-      const t = { ink: '#1A1A1A', accent: '#F2A20E', gold: '#BE8A27', soft: '#FFF1D6', tint: '#FBF7F0', page: '#FFFFFF' };
+      const t = { ink: '#1F2B27', green: '#1E3A34', accent: '#D8BD84', soft: '#EFE7D8', tint: '#F7F3EC', page: '#FFFFFF' };
       const s = this.state, info = GLO.info || {};
       const sit = SITS[s.sess], o1 = sit.o1[Math.min(s.o1, sit.o1.length - 1)], o2 = sit.o2[Math.min(s.o2, sit.o2.length - 1)];
       const len = o1[0];
@@ -84,7 +84,7 @@
       const picked = times.find(x => x.key === s.slot);
       const bb = GLO.builder ? GLO.builder.state.basket.length : 0;
       const card = (name, line, cta, kind, bg, art, accent, go) => ({ name, line, cta, kind, bg, art, accent, href: go ? '#top' : '#book', go: go || (() => {}) });
-      const chipC = on => ({ bg: on ? t.ink : '#FFFFFF', fg: on ? '#FFFFFF' : t.ink, border: on ? t.ink : '#E5E1D8' });
+      const chipC = on => ({ bg: on ? t.ink : '#FFFFFF', fg: on ? '#FFFFFF' : t.ink, border: on ? t.ink : '#E5E7EB' });
       const mine = (GLO.store && GLO.store.ls('orders')) || [];
       const b = GLO.builder && GLO.builder.state;
       const wip = b ? (b.img || (b.photos || []).length || (b.cphotos || []).length) : 0;
@@ -113,15 +113,15 @@
         },
         story: 'GLO Digital Studio has printed, framed and designed photos for Colombo families since 2006, in our own lab on Galle Road, Wellawatte.',
         cards: [
-          card('Frame', 'Choose a border. See it first.', 'Frame a photo', 'frame', '#FFF1D6', '#FFFFFF', '#F2A20E', this.go('frame')),
-          card('Print', 'Your photos, printed in our lab.', 'Order prints', 'prints', '#FFE7E2', '#FFFFFF', '#FF6B57', this.go('prints')),
-          card('Albums', 'Send your photos. We design the book.', 'Make an album', 'prints', '#ECE9FF', '#FFFFFF', '#7C6CF2', this.go('design', { service: 'Photo album' })),
-          card('Restore', 'Old, torn or faded photos made new.', 'Get it designed', 'restore', '#DCF6EC', '#FFFFFF', '#1FA97A', this.go('design', { service: 'Photo restoration' })),
-          card('Gifts', 'Mugs, T-shirts, calendars.', 'Make a gift', 'prints', '#E3F0FF', '#FFFFFF', '#3B82F6', this.go('gift')),
-          card('Sittings', 'Convocation, family, passport.', 'Book now', 'grad', '#FFF6D9', '#FFFFFF', '#E0A100', null)
+          card('Frame', 'Choose a border. See it first.', 'Frame a photo', 'frame', t.soft, '#FFFFFF', t.accent, this.go('frame')),
+          card('Print', 'Your photos, printed in our lab.', 'Order prints', 'prints', t.tint, t.soft, t.accent, this.go('prints')),
+          card('Albums', 'Send your photos. We design the book.', 'Make an album', 'prints', t.soft, '#FFFFFF', t.accent, this.go('design', { service: 'Photo album' })),
+          card('Restore', 'Old, torn or faded photos made new.', 'Get it designed', 'restore', t.tint, t.soft, t.accent, this.go('design', { service: 'Photo restoration' })),
+          card('Gifts', 'Mugs, T-shirts, calendars.', 'Make a gift', 'prints', t.soft, '#FFFFFF', t.accent, this.go('gift')),
+          card('Sittings', 'Convocation, family, passport.', 'Book now', 'grad', t.tint, t.soft, t.accent, null)
         ],
         // booking
-        sess: SITS.map((x, i) => ({ i: String(i), name: x.name, sub: x.sub, on: i === s.sess, bg: i === s.sess ? x.bg : '#FFFFFF', border: i === s.sess ? t.ink : '#E5E1D8', pick: () => pickSess(i) })),
+        sess: SITS.map((x, i) => ({ i: String(i), name: x.name, sub: x.sub, on: i === s.sess, bg: i === s.sess ? t.soft : '#FFFFFF', border: i === s.sess ? t.ink : '#E5E7EB', pick: () => pickSess(i) })),
         sessIdx: String(s.sess),
         qbSess: e => pickSess(Number(e.target.value)),
         qbDay: e => this.setState({ day: Number(e.target.value), slot: '' }),
@@ -133,18 +133,18 @@
         isVisa: s.sess === 3 && s.o1 >= 1, visaFor: s.visa, setVisa: e => this.setState({ visa: e.target.value }),
         days: days.map((x, i) => { const today = iso(x) === iso(now); return { i: String(i), on: i === dIdx, dow: today ? 'Today' : x.toLocaleDateString('en-GB', { weekday: 'short' }), num: String(x.getDate()),
           label: (today ? 'Today' : x.toLocaleDateString('en-GB', { weekday: 'short' })) + ' ' + x.getDate() + ' ' + x.toLocaleDateString('en-GB', { month: 'short' }),
-          pick: () => this.setState({ day: i, slot: '', bookMsg: '' }), bg: i === dIdx ? sit.bg : '#FFFFFF', border: i === dIdx ? t.ink : '#E5E1D8' }; }),
+          pick: () => this.setState({ day: i, slot: '', bookMsg: '' }), bg: i === dIdx ? t.soft : '#FFFFFF', border: i === dIdx ? t.ink : '#E5E7EB' }; }),
         dayIdx: String(dIdx),
         times, slot: picked ? s.slot : '', noSlots: !times.length,
         pickTime: e => this.setState({ slot: e.target.value, bookMsg: '' }),
-        busyNote: 'Times marked “busy” have an extra charge. Quiet times are the normal price.',
-        payNote: 'After you book we send the bank details on WhatsApp. Your booking is confirmed once the advance is paid.',
+        busyNote: '“Busy time” costs extra.',
+        payNote: 'Confirmed once the advance is paid. We send the bank details on WhatsApp.',
         pickedLabel: d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + (picked ? ', ' + fmtTime(picked.m) : ' · pick a time'),
         pickedSub: sit.name + ' · ' + o1[1] + ' · ' + o2 + (picked && picked.busy ? ' · busy time' : ''),
         bName: s.bName, bPhone: s.bPhone,
         setBName: e => this.setState({ bName: e.target.value, chatErr: '' }), setBPhone: e => this.setState({ bPhone: e.target.value, chatErr: '' }),
-        booking: s.booking, bookBtn: s.booking ? 'Booking…' : 'Book this time',
-        hasBookMsg: !!s.bookMsg, bookMsg: s.bookMsg, bookMsgBg: s.bookOk ? '#E7F6EE' : '#FDECEC',
+        booking: s.booking, bookBtn: s.booking ? 'Booking…' : (picked ? 'Book ' + fmtTime(picked.m) : 'Book'),
+        hasBookMsg: !!s.bookMsg, bookMsg: s.bookMsg, bookMsgBg: s.bookOk ? t.soft : '#FDECEC',
         confirmBook: async () => {
           if (!picked) return this.setState({ bookMsg: 'Please choose a time.', bookOk: false });
           if (!s.bName.trim()) return this.setState({ bookMsg: 'Please type your name.', bookOk: false });
