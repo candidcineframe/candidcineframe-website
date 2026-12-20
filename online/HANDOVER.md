@@ -54,3 +54,10 @@ This repo is the *built* website (exported from the private repo candid-cinefram
 - About card + stats restored; Shop by need restored with real photos; sittings show photos. New sitting "Baby & newborn" (30 min / 1 hour, 5 / 10 photos are placeholders); migration glo_online_booking_baby allows it in glo_public_book.
 - Photos in img/w/ are cropped from Vasanth's posters folder (originals have white print borders, trimmed). Convocation has no photo yet ("Photo soon").
 - Canvas is info-only (WhatsApp ask) until sizes/prices are set; the frame builder still has Glass and Duro.
+
+## Round 3 (20 Dec 2026): phone layout
+- Phones (720px and narrower) open straight on the builder at `m/` (redirect in index.html head). Desktop unchanged.
+- `m/index.html`: one-page phone builder (Frame, Print, Design, Gift; 3 tabs each), basket and checkout. Prices from glo_public_info, borders from borders/list.json + borders-out.json, orders through glo_public_order and the web-orders bucket, same as desktop. Basket and work in progress are kept on the phone (IndexedDB `glo-phone`).
+- Prints and gifts upload the photo as shown in the preview (crop, zoom, colour baked in). Frames upload the original plus an edits note. Canvas goes in as a design quote ("Canvas print"). Stand/Hang goes in the frame note.
+- Home on phones = `?home`: `phone-home.js` adds the fixed top bar and the Frame/Print/Design/Gift row, and hides the desktop header strips and the embedded builder. Main's go() sends phones to `m/`.
+- Chat: no name/number up front; the message goes to WhatsApp. The in-site inbox is still Phase 2.

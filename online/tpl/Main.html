@@ -274,13 +274,10 @@
         </div>
         <sc-if value="{{hasQuickA}}" hint-placeholder-val="{{ false }}"><p class="bub">{{quickA}}</p></sc-if>
         <sc-if value="{{chatSent}}" hint-placeholder-val="{{ false }}"><p class="bub" style="background:{{t.soft}}">{{autoReply}}</p></sc-if>
-        <p class="lbl" style="margin-top:6px">Still need us?</p>
-        <input type="text" autocomplete="name" value="{{bName}}" onInput="{{setBName}}" placeholder="Your name" aria-label="Your name" class="inp">
-        <input type="tel" autocomplete="tel" inputmode="tel" value="{{bPhone}}" onInput="{{setBPhone}}" placeholder="WhatsApp number" aria-label="WhatsApp number" class="inp">
+        <p class="lbl" style="margin-top:6px">Or type your question</p>
         <textarea rows="2" value="{{chatText}}" onInput="{{setChat}}" placeholder="Your message…" aria-label="Message" class="inp"></textarea>
         <sc-if value="{{hasChatErr}}" hint-placeholder-val="{{ false }}"><p class="note" style="color:#B42318; margin-top:0">{{chatErr}}</p></sc-if>
-        <button type="button" onClick="{{chatSend}}" class="cta" style="background:{{t.green}}; color:#FFFFFF; width:100%">Send on WhatsApp</button>
-        <p class="note" style="text-align:center; margin-top:0">Opens WhatsApp in a new tab. This page stays open.</p>
+        <button type="button" onClick="{{chatSend}}" class="cta" style="background:{{t.green}}; color:#FFFFFF; width:100%">Send</button>
       </div>
     </div>
   </sc-if>

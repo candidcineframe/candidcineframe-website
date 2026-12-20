@@ -252,3 +252,24 @@ textarea.inp{height:auto;resize:vertical}
 }
 @media (min-width:1304px){#cats .cards{padding-left:calc((100vw - 1240px)/2 + 16px);scroll-padding-left:calc((100vw - 1240px)/2 + 16px)}}
 .bk-sess .sit>span:last-child{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+
+/* ---- phone layout (720px and narrower): fixed top bar + Frame/Print/Design/Gift row; builder lives in m/ ---- */
+.phead{display:none}
+@media (max-width:720px){
+  .is-phone .phead{display:block;position:sticky;top:0;z-index:60;background:#fff}
+  .is-phone .offer,.is-phone .auth,.is-phone .qb,.is-phone #top,.is-phone .hdr .mini,.is-phone .hdr .logo,.is-phone .hdr .icons{display:none!important}
+  .is-phone .hdr{display:none}
+  .is-phone.psearch .hdr,.is-phone .psearch .hdr{display:block;position:sticky;top:96px;z-index:59}
+  .ph-top{display:flex;align-items:center;gap:10px;padding:10px 14px}
+  .ph-logo{flex:none;display:block}.ph-logo img{display:block;height:38px;width:auto}
+  .ph-icons{display:flex;align-items:center;gap:6px;margin-left:auto}
+  .ph-icons::before{content:'';flex:none;width:1px;height:30px;background:#D5D9E0;margin-right:6px}
+  .ph-ic{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F7F3EC;border:0;color:#1F2B27;text-decoration:none;font:inherit;font-size:17px;font-weight:800;position:relative;cursor:pointer}
+  .ph-ic.sm{width:32px;height:32px;font-size:15px}
+  .ph-book{width:auto;padding:0 14px 0 12px;gap:6px;background:#D8BD84;border-radius:999px;font-size:15px}
+  .ph-n{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;border-radius:9px;background:#D8BD84;color:#1F2B27;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+  .ph-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #EEF0F4;border-bottom:1px solid #EEF0F4;margin-top:4px;padding-top:6px}
+  .ph-tabs a{display:flex;align-items:center;justify-content:center;height:38px;color:#6B7280;font-weight:700;font-size:15px;text-decoration:none}
+  .ph-tabs a:active{color:#1F2B27;box-shadow:inset 0 -2px 0 #1E3A34}
+}
+@media (max-width:370px){.ph-ic{width:36px;height:36px}.ph-ic.sm{width:30px;height:30px}.ph-book{padding:0 10px;font-size:14px}.ph-logo img{height:34px}}

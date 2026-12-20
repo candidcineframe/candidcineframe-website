@@ -75,6 +75,14 @@
     go(mode, extra) {
       return (e) => {
         if (e) e.preventDefault();
+        if (window.GLO_PHONE && window.GLO_PHONE()) {
+          const x = extra || {}, q = [];
+          if (x.gift) q.push('g=' + encodeURIComponent(x.gift));
+          if (x.kind) q.push('k=' + encodeURIComponent(x.kind));
+          if (x.service) q.push('s=' + encodeURIComponent(x.service));
+          location.href = 'm/#' + (mode === 'prints' ? 'print' : mode) + (q.length ? '&' + q.join('&') : '');
+          return;
+        }
         const b = GLO.builder; if (b) b.setState(Object.assign({ mode, placed: false }, extra || {}));
         this.setState({ meOpen: false });
         const el = document.getElementById('top'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -240,11 +248,8 @@
     }
     sendChat() {
       const s = this.state, txt = s.chat.trim();
-      if (!s.bName.trim()) return this.setState({ chatErr: 'Please type your name.' });
-      if (s.bPhone.replace(/\D/g, '').length < 9) return this.setState({ chatErr: 'Please type your WhatsApp number.' });
       if (!txt) return this.setState({ chatErr: 'Please type your message.' });
-      this.remember();
-      openWA('Hi GLO, I am ' + s.bName.trim() + ' (' + s.bPhone.trim() + '). ' + txt);
+      openWA('Hi GLO, ' + txt);
       this.setState({ chat: '', chatSent: true });
     }
   }
