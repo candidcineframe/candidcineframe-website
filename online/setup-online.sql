@@ -254,7 +254,7 @@ begin
   if cname = '' then return jsonb_build_object('error', 'Please type your name.'); end if;
   if length(regexp_replace(phone, '\D', '', 'g')) < 9 then return jsonb_build_object('error', 'Please type your phone number.'); end if;
   allowed := case sess when 'Convocation' then array[15,30,45] when 'Family' then array[30,60,90]
-    when 'Studio portrait' then array[10,15,30] when 'Passport & visa' then array[5,10] when 'Studio sitting' then array[15] else null end;
+    when 'Studio portrait' then array[10,15,30] when 'Baby & newborn' then array[30,60] when 'Passport & visa' then array[5,10] when 'Studio sitting' then array[15] else null end;
   if allowed is null then return jsonb_build_object('error', 'Please choose a sitting.'); end if;
   if len is null then len := allowed[1]; end if;
   if not (len = any(allowed)) then return jsonb_build_object('error', 'Please choose how long the sitting is.'); end if;

@@ -1,9 +1,9 @@
 <div style="width:100%; background:{{t.page}}; color:{{t.ink}}; font-family:'Plus Jakarta Sans',system-ui,sans-serif">
 
 <!-- offer banner (scrolls) -->
-<a href="#top" onClick="{{goFrame}}" class="offer" aria-label="Offer: order 3 frames and save 5 percent, 5 or more and save 10 percent" style="background:{{t.soft}}; color:{{t.ink}}">
+<a href="#top" onClick="{{goFrame}}" class="offer" aria-label="Offers: passport and visa photos Rs 1,000. Order 3 frames and save 5 percent, 5 or more and save 10 percent" style="background:{{t.soft}}; color:{{t.ink}}">
   <span class="offer-track" aria-hidden="true">
-    <sc-for list="{{offerRun}}" as="o" hint-placeholder-count="6"><span class="offer-item"><b style="color:{{t.green}}">★ 3 frames · save 5%</b><span>5 or more frames · save 10%</span><b style="color:{{t.green}}">Frame now →</b></span></sc-for>
+    <sc-for list="{{offerRun}}" as="o" hint-placeholder-count="6"><span class="offer-item"><b style="color:{{t.green}}">Passport &amp; visa photos Rs 1,000</b><span>4 copies ready at once</span><b style="color:{{t.green}}">★ 3 frames · save 5%</b><span>5 or more frames · save 10%</span><b style="color:{{t.green}}">Frame now →</b></span></sc-for>
   </span>
 </a>
 
@@ -25,6 +25,15 @@
     </nav>
   </div>
 </header>
+
+<!-- government authorised (GLO's own words, no government logos) -->
+<button type="button" onClick="{{openAuth}}" class="auth" style="background:{{t.tint}}; border-bottom:1px solid {{t.soft}}">
+  <span class="wrap auth-in">
+    <span class="seal" aria-hidden="true" style="background:{{t.green}}; color:{{t.accent}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <span class="auth-t"><b>Government authorised photo studio</b> for passport and NIC photos</span>
+    <span class="auth-go">See →</span>
+  </span>
+</button>
 
 <!-- quick book -->
 <section class="qb" aria-label="Quick booking" style="background:{{t.tint}}; border-top:4px solid #FFFFFF; border-bottom:4px solid #FFFFFF">
@@ -57,20 +66,35 @@
   <dc-import name="Builder" ink="{{t.green}}" accent="{{t.accent}}" soft="{{t.soft}}" tint="{{t.tint}}" hint-size="100%,800px"></dc-import>
 </section>
 
-<!-- what we make -->
-<section class="wrap sec" id="cats">
-  <div class="sec-head">
-    <h2>What we make</h2>
-    <p class="muted">Swipe →</p>
+<!-- about + stats -->
+<section class="wrap about" id="story">
+  <div class="story" style="background:{{t.tint}}"><p class="story-t">GLO Digital, Wellawatte, since 2006.</p><p class="story-d">{{storyCard}}</p></div>
+  <div class="stats">
+    <sc-for list="{{stats}}" as="x" hint-placeholder-count="3"><div class="stat"><b>{{x.big}}</b><span>{{x.small}}</span></div></sc-for>
   </div>
-  <div class="cards">
-    <sc-for list="{{cards}}" as="c" hint-placeholder-count="6">
-      <a href="{{c.href}}" onClick="{{c.go}}" class="card" style="background:{{c.bg}}">
-        <div class="card-art"><dc-import name="Art" kind="{{c.kind}}" accent="{{c.accent}}" soft="{{c.art}}" ink="{{t.ink}}" tint="{{c.bg}}" hint-size="100%,100%"></dc-import></div>
+</section>
+
+<!-- what we make: the rolling showcase -->
+<section class="sec" id="cats">
+  <div class="wrap sec-head">
+    <div><p class="label">What we make</p><h2>Shop GLO</h2></div>
+    <div class="arrows"><button type="button" onClick="{{prevCard}}" aria-label="Previous card">←</button><button type="button" onClick="{{nextCard}}" aria-label="Next card">→</button></div>
+  </div>
+  <div class="cards" aria-label="What we make">
+    <sc-for list="{{cards}}" as="c" hint-placeholder-count="10">
+      <a href="#cats" onClick="{{c.go}}" class="card" style="background:{{c.bg}}">
+        <div class="card-pic" style="background:{{t.soft}}">
+          <sc-if value="{{c.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{c.img}}" alt="" loading="lazy" class="{{c.contain}}"></sc-if>
+          <sc-if value="{{c.isBadge}}" hint-placeholder-val="{{ false }}"><span class="draw"><span class="gbadge" style="background:{{t.green}}; border-color:{{t.accent}}"><b>Government authorised photo studio</b><span style="color:{{t.accent}}">Passport &amp; NIC photos</span></span></span></sc-if>
+          <sc-if value="{{c.isVisaArt}}" hint-placeholder-val="{{ false }}"><span class="draw trio"><i style="width:44px;height:57px">35×45</i><i style="width:42px;height:61px">33×48</i><i style="width:64px;height:64px">2×2 in</i><i style="width:51px;height:76px">40×60</i></span></sc-if>
+          <sc-if value="{{c.isPrintArt}}" hint-placeholder-val="{{ false }}"><span class="draw trio"><i style="width:30px;height:45px">4×6</i><i style="width:40px;height:56px">5×7</i><i style="width:56px;height:70px">8×10</i><i style="width:72px;height:90px">10×12</i></span></sc-if>
+          <sc-if value="{{c.hasTag}}" hint-placeholder-val="{{ false }}"><span class="tag" style="background:{{t.green}}">{{c.tag}}</span></sc-if>
+        </div>
         <div class="card-txt"><h3>{{c.name}}</h3><p>{{c.line}}</p><span>{{c.cta}} →</span></div>
       </a>
     </sc-for>
   </div>
+  <div class="dots" aria-hidden="true"><sc-for list="{{dots}}" as="d" hint-placeholder-count="10"><i class="{{d.cls}}"></i></sc-for></div>
 </section>
 
 <!-- book a sitting (compact) -->
@@ -79,7 +103,7 @@
     <div class="bk-head"><h2>Book a sitting</h2><p class="muted">{{sitLine}}</p></div>
     <div class="bk-sess">
       <sc-for list="{{sess}}" as="x" hint-placeholder-count="4">
-        <button type="button" onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="border-color:{{x.border}}; background:{{x.bg}}">{{x.name}}</button>
+        <button type="button" onClick="{{x.pick}}" aria-pressed="{{x.on}}" class="sit" style="border-color:{{x.border}}; background:{{x.bg}}"><sc-if value="{{x.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{x.img}}" alt="" loading="lazy"></sc-if><sc-if value="{{x.noImg}}" hint-placeholder-val="{{ false }}"><span class="ph" style="background:{{t.soft}}">Photo soon</span></sc-if><span>{{x.name}}</span></button>
       </sc-for>
     </div>
     <div class="bk-opts">
@@ -107,6 +131,15 @@
     </div>
     <sc-if value="{{noSlots}}" hint-placeholder-val="{{ false }}"><p class="note" style="margin:0">No times left on this day. Please pick another day.</p></sc-if>
     <sc-if value="{{hasBookMsg}}" hint-placeholder-val="{{ false }}"><p role="status" class="msg" style="background:{{bookMsgBg}}; margin:0">{{bookMsg}}</p></sc-if>
+  </div>
+</section>
+
+<!-- shop by need -->
+<section class="wrap sec">
+  <p class="label">Shop by need</p>
+  <h2>What are you making?</h2>
+  <div class="needs">
+    <sc-for list="{{needs}}" as="n" hint-placeholder-count="4"><a href="#top" onClick="{{n.go}}" class="need"><img src="{{n.img}}" alt="" loading="lazy"><h3>{{n.name}}</h3><p>{{n.line}}</p></a></sc-for>
   </div>
 </section>
 
@@ -162,13 +195,61 @@
   </div>
 </footer>
 
+<!-- info sheet (opened from the showcase) -->
+<sc-if value="{{infoOpen}}" hint-placeholder-val="{{ false }}">
+  <div class="sheet-bg" onClick="{{closeInfo}}"></div>
+  <div class="isheet" role="dialog" aria-modal="true" aria-label="Details">
+    <div class="grab" aria-hidden="true"></div>
+    <button type="button" onClick="{{closeInfo}}" aria-label="Close" class="ix" style="background:{{t.tint}}">×</button>
+    <sc-if value="{{isAuth}}" hint-placeholder-val="{{ false }}"><div class="ib">
+      <h2 id="authorised-studio">Government authorised studio</h2>
+      <p>GLO Digital is number 54 (Colombo) on the Department of Immigration and Emigration's list of authorised photo studios, so our passport photos meet the ICAO standard.</p>
+      <ul><li>Passport photos: book a 5-minute slot online, or walk in.</li><li>NIC photos: walk in to the studio. They are not booked online.</li><li>A photo is valid for 6 months.</li></ul>
+      <a href="https://www.immigration.gov.lk/studio_e.php" target="_blank" rel="noopener" class="cta" style="background:{{t.green}}; color:#FFFFFF">Open the official list</a>
+    </div></sc-if>
+    <sc-if value="{{isPass}}" hint-placeholder-val="{{ false }}"><div class="ib">
+      <h2 id="passport-visa">Passport &amp; visa photos</h2>
+      <p><b class="big">Rs 1,000</b> · ready in about 5 minutes</p>
+      <ul><li>4 printed copies ready at once.</li><li>A digital copy sized for your country, sent on WhatsApp or email.</li><li>We check: eyes visible, no glasses, ears and forehead clear, no shadows, the right background colour.</li></ul>
+      <button type="button" onClick="{{bookPass}}" class="cta" style="background:{{t.green}}; color:#FFFFFF">Book a 5-minute slot</button>
+    </div></sc-if>
+    <sc-if value="{{isVisaInfo}}" hint-placeholder-val="{{ false }}"><div class="ib">
+      <h2 id="visa-sizes">Visa photo sizes</h2>
+      <p>Drawn to scale. Tell us your country and we size it for you.</p>
+      <div class="sizes"><sc-for list="{{visaSizes}}" as="v" hint-placeholder-count="7"><div class="sz"><i style="{{v.box}}; border-color:{{t.green}}; background:{{t.soft}}"></i><b>{{v.size}}</b><span>{{v.name}}</span></div></sc-for></div>
+      <p style="margin-top:14px">Background colours we print:</p>
+      <div class="bgl"><i style="background:#FFFFFF"></i><i style="background:#5B8FD6"></i><i style="background:#D63A3A"></i><i style="background:#F0D24A"></i><i style="background:#222222"></i></div>
+    </div></sc-if>
+    <sc-if value="{{isPrintInfo}}" hint-placeholder-val="{{ false }}"><div class="ib">
+      <h2 id="print-sizes">Print sizes</h2>
+      <p>Each size drawn at true proportion, in inches.</p>
+      <div class="nest"><sc-for list="{{printSizes}}" as="v" hint-placeholder-count="9"><i style="{{v.box}}; border-color:{{t.green}}">{{v.name}}</i></sc-for></div>
+      <button type="button" onClick="{{printNow}}" class="cta" style="background:{{t.green}}; color:#FFFFFF; margin-top:14px">Order prints</button>
+    </div></sc-if>
+    <sc-if value="{{isFrames}}" hint-placeholder-val="{{ false }}"><div class="ib">
+      <h2 id="frames">Frames</h2>
+      <div class="ftypes">
+        <div><b>Glass</b><span>Wooden frame with a glass front and a white border card.</span></div>
+        <div><b>Duro</b><span>Laminated board with no glass. Light and safe.</span></div>
+        <div><b>Canvas</b><span>Your photo on stretched canvas, with no glass. Ask us for sizes and prices.</span></div>
+      </div>
+      <button type="button" onClick="{{frameNow}}" class="cta" style="background:{{t.green}}; color:#FFFFFF; margin-top:14px">Frame a photo</button>
+    </div></sc-if>
+    <sc-if value="{{isCanvas}}" hint-placeholder-val="{{ false }}"><div class="ib">
+      <h2 id="canvas">Canvas</h2>
+      <p>Your photo printed on canvas and stretched on a wooden frame, with no glass. Sizes and prices are on the way. Ask us and we'll reply with a price.</p>
+      <button type="button" onClick="{{askCanvas}}" class="cta" style="background:{{t.green}}; color:#FFFFFF; margin-top:14px">Ask about a canvas</button>
+    </div></sc-if>
+  </div>
+</sc-if>
+
 <!-- profile -->
 <sc-if value="{{meOpen}}" hint-placeholder-val="{{ false }}">
   <div class="sheet-bg" onClick="{{closeMe}}"></div>
   <div class="sheet" role="dialog" aria-label="My profile">
     <div class="sheet-h" style="background:{{t.green}}; color:#FFFFFF"><b>My profile</b><button type="button" onClick="{{closeMe}}" aria-label="Close" class="x">×</button></div>
     <div class="sheet-b">
-      <div class="paybox" style="background:{{t.soft}}"><b>Sign in is coming soon</b><span>You will sign in with your phone number and a code we send you. Then your saved designs, albums, past orders and photo gallery will be here on any phone.</span></div>
+      <div class="paybox" style="background:{{t.soft}}"><b>Sign in is coming soon</b><span>You will sign in with your email and a code we send you. Then your saved designs, albums, past orders and photo gallery will be here on any phone.</span></div>
       <p class="lbl">Saved on this phone</p>
       <p class="note" style="margin-top:0">{{savedLine}}</p>
       <sc-if value="{{hasB}}" hint-placeholder-val="{{ false }}"><a href="#basket" onClick="{{goBasket}}" class="linkbtn" style="border-color:{{t.accent}}">Open my basket →</a></sc-if>

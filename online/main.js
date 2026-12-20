@@ -15,17 +15,25 @@
   const SITS = [
     { name: 'Convocation', sub: 'Gown & cap', art: 'grad', bg: '#FFF1D6', soft: '#FFD98A', l1: 'How long', l2: 'Edited photos',
       o1: [[15, '15 min'], [30, '30 min'], [45, '45 min']], o2: ['5 photos', '10 photos', '20 photos'], d1: 1, d2: 1,
-      line: 'Gown and cap portraits, on your own or with family.' },
+      line: 'Gown and cap portraits, on your own or with family.', img: '' },
     { name: 'Family', sub: 'Groups & couples', art: 'family', bg: '#FFE7E2', soft: '#FFC2B5', l1: 'How long', l2: 'Edited photos',
       o1: [[30, '30 min'], [60, '1 hour'], [90, '1½ hours']], o2: ['10 photos', '20 photos', '40 photos'], d1: 1, d2: 1,
-      line: 'Family, couple and group photos in our studio.' },
+      line: 'Family, couple and group photos in our studio.', img: 'img/w/s-family.jpg' },
     { name: 'Studio portrait', sub: 'Just you', art: 'portrait', bg: '#ECE9FF', soft: '#CFC8FF', l1: 'How long', l2: 'Edited photos',
       o1: [[10, '10 min'], [15, '15 min'], [30, '30 min']], o2: ['2 photos', '5 photos', '10 photos'], d1: 1, d2: 1,
-      line: 'A portrait for you, your profile or your CV.' },
+      line: 'A portrait for you, your profile or your CV.', img: 'img/w/s-studio.jpg' },
+    // Baby & newborn: times and photo counts are placeholders until GLO confirms them
+    { name: 'Baby & newborn', sub: 'Little ones', art: 'family', bg: '#F7F3EC', soft: '#EFE7D8', l1: 'How long', l2: 'Edited photos',
+      o1: [[30, '30 min'], [60, '1 hour']], o2: ['5 photos', '10 photos'], d1: 1, d2: 0,
+      line: 'Newborn and baby photos in our studio, at a calm pace.', img: 'img/w/s-baby.jpg' },
     { name: 'Passport & visa', sub: 'Ready same day', art: 'passport', bg: '#DCF6EC', soft: '#A8E8CF', l1: 'Type', l2: 'Copies',
       o1: [[5, 'Passport'], [5, 'Visa'], [10, 'Passport + visa']], o2: ['4 copies', '8 copies'], d1: 0, d2: 0,
-      line: 'Passport and visa photos in the right size for each country.' }
+      line: 'Passport and visa photos in the right size for each country.', img: 'img/w/s-passport.jpg' }
   ];
+  const PV = SITS.findIndex(x => x.name === 'Passport & visa');
+  // Visa photo sizes (from GLO's visa size card) and print sizes (from the print size poster)
+  const VISA = [['Passport / visa (most countries)', 35, 45], ['China', 33, 48], ['Malaysia', 35, 50], ['Egypt, Vietnam, Indonesia', 40, 60], ['USA, India, OCI, DV lottery', 50, 50], ['Canada PR', 50, 70], ['Stamp size', 25, 35]];
+  const PRINTS = [['12×18', 12, 18], ['12×15', 12, 15], ['10×15', 10, 15], ['10×12', 10, 12], ['8×12', 8, 12], ['8×10', 8, 10], ['6×8', 6, 8], ['5×7', 5, 7], ['4×6', 4, 6]];
   // Busy times cost extra. PLACEHOLDER until GLO decides: Mon–Sat from 4 pm, and all of Sunday and holidays.
   const isBusy = (short, m) => short || m >= 960;
   const FAQ = [
@@ -34,7 +42,22 @@
     { q: 'Do you keep my photos?', a: 'No, we do not store your photos. Please keep your digital copy safe.' },
     { q: 'How long do you keep a finished frame?', a: 'Please collect it within two months of the ready date.' },
     { q: 'Can you fix an old, torn photo?', a: 'Yes. Send it under Design, Photo restoration, and we reply with the price and the time.' },
+    { q: 'Do you take NIC photos?', a: 'Yes, at the studio. We are a government authorised studio. Just walk in; NIC photos are not booked online.' },
     { q: 'Can I get a refund?', a: 'Not once work has started. If we are late or make a mistake, we refund within 3 working days.' }
+  ];
+
+  // The "What we make" showcase: it rolls by itself; each card opens in one tap.
+  const SHOW = [
+    { name: 'Authorised studio', line: 'Government authorised for passport and NIC photos.', cta: 'See details', draw: 'badge', info: 'auth' },
+    { name: 'Passport & visa photos', line: '4 copies printed at once, plus a sized digital copy on WhatsApp or email.', cta: 'How it works', img: 'img/w/g-passport.jpg', contain: true, tag: 'Rs 1,000', info: 'pass' },
+    { name: 'Visa photo sizes', line: 'Size and background colour for each country.', cta: 'Find your country', draw: 'visa', info: 'visa' },
+    { name: 'Print sizes', line: 'Every size at true proportion, 4×6 to 12×18.', cta: 'See sizes', draw: 'print', info: 'print' },
+    { name: 'Frames: Glass, Duro, Canvas', line: 'Made to size in our studio. See your photo in it first.', cta: 'See frames', img: 'img/w/frame.jpg', info: 'frames' },
+    { name: 'Canvas', line: 'Your photo on stretched canvas, with no glass.', cta: 'Ask for a canvas', img: 'img/w/canvas.jpg', tag: 'New', info: 'canvas' },
+    { name: 'Photo prints', line: 'Printed in our own lab on photo paper.', cta: 'Order prints', img: 'img/w/print.jpg', mode: 'prints' },
+    { name: 'Albums', line: 'Send your photos. We design the book.', cta: 'Make an album', img: 'img/w/album.jpg', mode: 'design', extra: { service: 'Photo album' } },
+    { name: 'Photo restoration', line: 'Torn and faded photos brought back to life.', cta: 'Get it restored', img: 'img/w/restore.jpg', mode: 'design', extra: { service: 'Photo restoration' } },
+    { name: 'Gifts', line: 'Mugs, calendars, desk and double-side frames.', cta: 'Make a gift', img: 'img/w/gift.jpg', mode: 'gift' }
   ];
 
   class Main extends DCLogic {
@@ -42,7 +65,8 @@
       super(p);
       const me = (GLO.store && GLO.store.ls('me')) || {};
       this.state = { open: -1, day: 0, slot: '', sess: 0, o1: SITS[0].d1, o2: SITS[0].d2, visa: '', bName: me.name || '', bPhone: me.phone || '',
-        booking: false, bookMsg: '', bookOk: false, chat: '', chatOpen: false, chatSent: false, chatErr: '', quick: -1, meOpen: false };
+        booking: false, bookMsg: '', bookOk: false, chat: '', chatOpen: false, chatSent: false, chatErr: '', quick: -1, meOpen: false, info: '', cardAt: 0 };
+      this.roll = { hold: 0, timer: null };
       window.GLO.main = this;
     }
     short(d) { return d.getDay() === 0 || !!(GLO.info.holidays || {})[iso(d)]; }
@@ -55,6 +79,25 @@
         this.setState({ meOpen: false });
         const el = document.getElementById('top'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       };
+    }
+    strip() { return document.querySelector('.cards'); }
+    step(d) {
+      const el = this.strip(); if (!el) return; this.roll.hold = Date.now();
+      const kids = [...el.children]; if (!kids.length) return;
+      const i = (this.state.cardAt + d + kids.length) % kids.length;
+      el.scrollTo({ left: kids[i].offsetLeft - kids[0].offsetLeft, behavior: 'smooth' });
+    }
+    didRender() {
+      const el = this.strip(); if (!el || el._glo) return; el._glo = true;
+      const at = () => { const kids = [...el.children]; let b = 0, best = 1e9; kids.forEach((k, i) => { const x = Math.abs(k.offsetLeft - kids[0].offsetLeft - el.scrollLeft); if (x < best) { best = x; b = i; } }); if (b !== this.state.cardAt) this.setState({ cardAt: b }); };
+      let t = 0; el.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(at, 120); }, { passive: true });
+      ['pointerdown', 'touchstart', 'wheel'].forEach(ev => el.addEventListener(ev, () => { this.roll.hold = Date.now(); }, { passive: true }));
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      this.roll.timer = setInterval(() => {
+        if (document.hidden || this.state.info || this.state.meOpen || this.state.chatOpen || Date.now() - this.roll.hold < 7000) return;
+        const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+        this.step(1); this.roll.hold = 0;
+      }, 3800);
     }
     remember() { GLO.store && GLO.store.ls('me', Object.assign({}, GLO.store.ls('me') || {}, { name: this.state.bName, phone: this.state.bPhone })); }
     renderVals() {
@@ -105,23 +148,38 @@
             ['card', 'design', { service: 'Invitation & cards' }], ['edit', 'design', { service: 'Editing & retouch' }], ['design', 'design'],
             ['mug', 'gift', { gift: 'Photo mug' }], ['shirt', 'gift', { gift: 'T-shirt' }], ['calendar', 'gift', { gift: 'Calendar' }], ['double', 'gift', { gift: 'Double-side frame' }],
             ['desk', 'gift', { gift: 'Desk frame' }], ['gift', 'gift'], ['print', 'prints'], ['duro', 'frame', { kind: 'Duro' }], ['frame', 'frame'], ['certificate', 'frame', { fill: 'Frame only' }]];
-          const sm = [['passport', 3], ['visa', 3], ['convocation', 0], ['graduat', 0], ['family', 1], ['portrait', 2]].find(([k]) => q.includes(k));
+          const sm = [['passport', PV], ['visa', PV], ['convocation', 0], ['graduat', 0], ['family', 1], ['portrait', 2], ['baby', 3], ['newborn', 3]].find(([k]) => q.includes(k));
+          if (/nic|size|authoris|authoriz/.test(q)) return this.setState({ info: /nic|authori/.test(q) ? 'auth' : (/print/.test(q) ? 'print' : 'visa') });
           if (sm) { pickSess(sm[1]); return toBook(); }
           if (/sitting|book|session/.test(q)) return toBook();
           const m = pick.find(([k]) => q.includes(k));
           if (m) this.go(m[1], m[2])(); else openWA('Hi GLO, do you do: ' + e.target.value);
         },
+        storyCard: 'A former Kodak franchise studio on Galle Road, now printing, framing and designing in our own lab. Passport, visa and NIC photos from a government authorised studio.',
         story: 'GLO Digital Studio has printed, framed and designed photos for Colombo families since 2006, in our own lab on Galle Road, Wellawatte.',
-        cards: [
-          card('Frame', 'Choose a border. See it first.', 'Frame a photo', 'frame', t.soft, '#FFFFFF', t.accent, this.go('frame')),
-          card('Print', 'Your photos, printed in our lab.', 'Order prints', 'prints', t.tint, t.soft, t.accent, this.go('prints')),
-          card('Albums', 'Send your photos. We design the book.', 'Make an album', 'prints', t.soft, '#FFFFFF', t.accent, this.go('design', { service: 'Photo album' })),
-          card('Restore', 'Old, torn or faded photos made new.', 'Get it designed', 'restore', t.tint, t.soft, t.accent, this.go('design', { service: 'Photo restoration' })),
-          card('Gifts', 'Mugs, T-shirts, calendars.', 'Make a gift', 'prints', t.soft, '#FFFFFF', t.accent, this.go('gift')),
-          card('Sittings', 'Convocation, family, passport.', 'Book now', 'grad', t.tint, t.soft, t.accent, null)
+        cards: SHOW.map((c, i) => ({ ...c, contain: c.contain ? 'contain' : '', bg: i % 2 ? t.soft : t.tint, hasImg: !!c.img, isBadge: c.draw === 'badge', isVisaArt: c.draw === 'visa', isPrintArt: c.draw === 'print', hasTag: !!c.tag,
+          go: (e) => { if (e) e.preventDefault(); this.roll.hold = Date.now(); if (c.info) this.setState({ info: c.info }); else if (c.book) { pickSess(PV); toBook(); } else this.go(c.mode, c.extra)(); } })),
+        dots: SHOW.map((_, i) => ({ cls: i === s.cardAt ? 'on' : '' })),
+        prevCard: () => this.step(-1), nextCard: () => this.step(1),
+        stats: [{ big: '20 years', small: 'open since October 2006' }, { big: 'Own lab', small: 'printed and framed in-house' }, { big: '1–2 days', small: 'for a made-to-size frame' }],
+        needs: [
+          { name: 'For the walls', line: 'Frame a wedding photo.', img: 'img/w/need-walls.jpg', go: this.go('frame') },
+          { name: 'Birthdays', line: 'Prints and frames to give.', img: 'img/w/need-gift.jpg', go: this.go('gift') },
+          { name: "Baby's first photos", line: 'Book a sitting, frame it.', img: 'img/w/need-baby.jpg', go: (e) => { if (e) e.preventDefault(); pickSess(3); toBook(); } },
+          { name: 'Old photos', line: 'Make them new again.', img: 'img/w/restore.jpg', go: this.go('design', { service: 'Photo restoration' }) }
         ],
+        // info sheets (one tap from the showcase)
+        infoOpen: !!s.info, info: s.info, closeInfo: () => this.setState({ info: '' }),
+        isAuth: s.info === 'auth', isPass: s.info === 'pass', isVisaInfo: s.info === 'visa', isPrintInfo: s.info === 'print', isFrames: s.info === 'frames', isCanvas: s.info === 'canvas',
+        visaSizes: VISA.map(([n, w, h]) => ({ name: n, size: w === 50 && h === 50 ? '2×2 in (50×50 mm)' : w + '×' + h + ' mm', box: 'width:' + Math.round(w * 1.3) + 'px;height:' + Math.round(h * 1.3) + 'px' })),
+        printSizes: PRINTS.map(([n, w, h]) => ({ name: n, box: 'width:' + (w / 18 * 100).toFixed(2) + '%;height:' + (h / 18 * 100).toFixed(2) + '%' })),
+        openAuth: () => this.setState({ info: 'auth' }),
+        printNow: (e) => { this.setState({ info: '' }); this.go('prints')(e); },
+        bookPass: () => { pickSess(PV); this.setState({ info: '' }); toBook(); },
+        frameNow: (e) => { this.setState({ info: '' }); this.go('frame')(e); },
+        askCanvas: () => { this.setState({ info: '' }); openWA('Hi GLO, I would like a canvas print. Size: '); },
         // booking
-        sess: SITS.map((x, i) => ({ i: String(i), name: x.name, sub: x.sub, on: i === s.sess, bg: i === s.sess ? t.soft : '#FFFFFF', border: i === s.sess ? t.ink : '#E5E7EB', pick: () => pickSess(i) })),
+        sess: SITS.map((x, i) => ({ i: String(i), name: x.name, sub: x.sub, img: x.img, hasImg: !!x.img, noImg: !x.img, on: i === s.sess, bg: i === s.sess ? t.soft : '#FFFFFF', border: i === s.sess ? t.ink : '#E5E7EB', pick: () => pickSess(i) })),
         sessIdx: String(s.sess),
         qbSess: e => pickSess(Number(e.target.value)),
         qbDay: e => this.setState({ day: Number(e.target.value), slot: '' }),
@@ -130,7 +188,7 @@
         optLabel1: sit.l1, optLabel2: sit.l2,
         opt1: sit.o1.map((o, i) => ({ label: o[1], on: i === s.o1, ...chipC(i === s.o1), pick: () => this.setState({ o1: i, slot: '' }) })),
         opt2: sit.o2.map((o, i) => ({ label: o, on: i === s.o2, ...chipC(i === s.o2), pick: () => this.setState({ o2: i }) })),
-        isVisa: s.sess === 3 && s.o1 >= 1, visaFor: s.visa, setVisa: e => this.setState({ visa: e.target.value }),
+        isVisa: s.sess === PV && s.o1 >= 1, visaFor: s.visa, setVisa: e => this.setState({ visa: e.target.value }),
         days: days.map((x, i) => { const today = iso(x) === iso(now); return { i: String(i), on: i === dIdx, dow: today ? 'Today' : x.toLocaleDateString('en-GB', { weekday: 'short' }), num: String(x.getDate()),
           label: (today ? 'Today' : x.toLocaleDateString('en-GB', { weekday: 'short' })) + ' ' + x.getDate() + ' ' + x.toLocaleDateString('en-GB', { month: 'short' }),
           pick: () => this.setState({ day: i, slot: '', bookMsg: '' }), bg: i === dIdx ? t.soft : '#FFFFFF', border: i === dIdx ? t.ink : '#E5E7EB' }; }),
@@ -149,7 +207,7 @@
           if (!picked) return this.setState({ bookMsg: 'Please choose a time.', bookOk: false });
           if (!s.bName.trim()) return this.setState({ bookMsg: 'Please type your name.', bookOk: false });
           if (s.bPhone.replace(/\D/g, '').length < 9) return this.setState({ bookMsg: 'Please type your WhatsApp number.', bookOk: false });
-          if (s.sess === 3 && s.o1 >= 1 && !s.visa.trim()) return this.setState({ bookMsg: 'Please type which country the visa is for.', bookOk: false });
+          if (s.sess === PV && s.o1 >= 1 && !s.visa.trim()) return this.setState({ bookMsg: 'Please type which country the visa is for.', bookOk: false });
           this.setState({ booking: true, bookMsg: '' }); this.remember();
           try {
             const r = await GLO.rpc('glo_public_book', { p: { name: s.bName, phone: s.bPhone, sess: sit.name, len, o1: o1[1], o2, visa: s.visa, day: dk, time: s.slot } });

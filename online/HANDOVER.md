@@ -47,3 +47,10 @@ This repo is the *built* website (exported from the private repo candid-cinefram
 - Footer: About + badge, "ground floor" (was wrongly "first floor, no lift"), contact buttons, one-line shop links. Help answers shortened. "Shop by need" removed (cards cover it).
 - Still to do: chat inbox in GLO Studio app with 10-minute escalation to Vasanth (needs push), customer sign-in (code channel to decide), real sample photos, busy surcharge amount, sitting prices, payment method.
 - 20 Dec (later): colours back to the original Calm & Elegant palette (ink #1F2B27, green #1E3A34, accent #D8BD84, soft #EFE7D8, tint #F7F3EC) at Vasanth's request; Book a sitting made compact (one card: sitting, options, day/time dropdowns, name/phone, Book). Keep this palette unless Vasanth decides otherwise.
+
+## Round 2 (20 Dec 2026) — showcase, authorised strip, photos
+- "What we make" is now a rolling showcase (main.js `SHOW`): Authorised studio, Passport & visa (Rs 1,000), Visa sizes, Print sizes, Frames (Glass/Duro/Canvas), Canvas, Prints, Albums, Restoration, Gifts. It auto-advances every ~4 s, pauses for 7 s after a touch, and stops under reduced motion. Info cards open a bottom sheet (state `info`).
+- Government authorised strip under the header, in GLO's own words (no government/DRP/Kodak/Canon logos). Links to the Immigration list (GLO is no. 54, Colombo). NIC is walk-in only: no NIC price, booking or order.
+- About card + stats restored; Shop by need restored with real photos; sittings show photos. New sitting "Baby & newborn" (30 min / 1 hour, 5 / 10 photos are placeholders); migration glo_online_booking_baby allows it in glo_public_book.
+- Photos in img/w/ are cropped from Vasanth's posters folder (originals have white print borders, trimmed). Convocation has no photo yet ("Photo soon").
+- Canvas is info-only (WhatsApp ask) until sizes/prices are set; the frame builder still has Glass and Duro.
