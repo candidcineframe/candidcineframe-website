@@ -1,36 +1,162 @@
-/* GLO online — page styles (from the design's helmet blocks) plus phone fixes. */
-h1,h2{font-family:'Playfair Display',Georgia,serif !important;font-weight:600 !important;letter-spacing:-0.01em !important}
-.film{height:20px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='20'%3E%3Crect width='24' height='20' fill='%23E9E0CE'/%3E%3Crect x='7' y='3' width='9' height='4' rx='1' fill='%23FBF8F2'/%3E%3Crect x='7' y='13' width='9' height='4' rx='1' fill='%23FBF8F2'/%3E%3C/svg%3E");background-repeat:repeat-x}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#FFFFFF;color:#1F2B27}
+/* GLO online — page styles. Phone first; wider screens get more room. */
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;letter-spacing:-0.01em}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:#FFFFFF;color:#1A1A1A;overflow-x:hidden}
 a{color:inherit}
 h1,h2,h3,h4,p{margin:0}
-button{font:inherit;cursor:pointer}
-button:disabled{cursor:default}
-:focus-visible{outline:2px solid #1E3A34;outline-offset:2px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:default;opacity:.7}
+img{max-width:100%}
+:focus-visible{outline:2px solid #1A1A1A;outline-offset:2px}
 @keyframes gloPop { 0% { opacity:0; transform:scale(0.92); } 10% { opacity:1; transform:scale(1); } 80% { opacity:1; } 100% { opacity:0; } }
-.loading{padding:80px 24px;text-align:center;font-weight:700;color:#6B7280}
-details>summary::-webkit-details-marker{display:none}
+.loading{padding:80px 24px;text-align:center;font-weight:700;color:#6B7280;min-height:60vh}
 #top,#book,#help,#cats,#about,#basket{scroll-margin-top:12px}
-/* phones and small tablets */
+.muted{color:#6B6B6B}
+.wrap{max-width:1240px;margin:0 auto;padding-left:16px;padding-right:16px;box-sizing:border-box}
+.sec{padding-top:44px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
+.sec-head h2{font-size:30px}
+h2{font-size:30px;line-height:1.1}
+
+/* offer banner: a steady 36px strip that scrolls */
+.offer{display:block;height:36px;overflow:hidden;text-decoration:none;font-size:13px;line-height:36px;white-space:nowrap}
+.offer-track{display:inline-flex;animation:gloRun 28s linear infinite}
+.offer-item{display:inline-flex;gap:18px;padding-right:40px}
+@keyframes gloRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.offer-track{animation:none}}
+
+/* header */
+.hdr-in{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo . icons" "search search search";align-items:center;gap:10px 12px;padding-top:10px;padding-bottom:10px}
+.logo{grid-area:logo;display:block;width:96px;height:47px}
+.logo img{width:96px;height:47px;display:block}
+.icons{grid-area:icons;display:flex;gap:6px}
+.ic{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:0;text-decoration:none;flex:none}
+.badge{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;border-radius:9px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px;box-sizing:border-box}
+.hdr-search{grid-area:search;display:flex;align-items:center;gap:12px;min-width:0}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border-radius:999px;padding:10px 14px}
+.search input{border:0;background:transparent;outline:none;font:inherit;font-size:16px;width:100%;min-width:0;color:inherit}
+.mini{display:flex;gap:12px;font-size:13px;font-weight:700;flex:none}
+.mini a{text-decoration:none;color:#6B6B6B}
+
+/* quick book bar */
+.qb-in{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:12px;padding-bottom:12px}
+.qb-title{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.qb select,.inp{font:inherit;font-size:16px;border:1.5px solid #E5E1D8;border-radius:12px;padding:10px 12px;background:#FFFFFF;color:inherit;width:100%;box-sizing:border-box;min-width:0;height:46px}
+textarea.inp{height:auto;resize:vertical}
+.qb button{border:0;border-radius:12px;font-weight:800;font-size:15px;height:46px}
+
+/* builder heading */
+.hero-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 16px;margin-bottom:14px}
+.hero{font-size:34px;line-height:1.05}
+.hero-sub{font-size:15px;color:#4A4A4A}
+
+/* what we make */
+.cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.card{flex:0 0 74%;max-width:300px;scroll-snap-align:start;text-decoration:none;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card-art{width:100%;aspect-ratio:4/3}
+.card-txt{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-txt h3{font-weight:800;font-size:20px}
+.card-txt p{font-size:14px;line-height:1.5;color:#3F3F3F}
+.card-txt span{margin-top:auto;padding-top:6px;font-weight:800;font-size:14px}
+
+/* booking */
+.bookbox{border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.book-side{display:flex;flex-direction:column;gap:10px}
+.book-side h2{font-size:30px}
+.pill{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.book-art{width:100%;max-width:280px;aspect-ratio:4/3;border-radius:18px;overflow:hidden;display:none}
+.bookcard{background:#FFFFFF;border-radius:20px;padding:16px;min-width:0}
+.lbl{font-weight:800;font-size:15px;margin:18px 0 8px}
+.lbl:first-child{margin-top:0}
+.chips4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1.5px solid;border-radius:14px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:60px}
+.opt b{font-size:15px}.opt span{font-size:12px;opacity:.7}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700}
+.day{border:1.5px solid;border-radius:14px;padding:8px 0;min-width:64px;display:flex;flex-direction:column;align-items:center}
+.day span{font-size:12px;opacity:.75}.day b{font-size:18px}
+.note{font-size:13px;color:#6B6B6B;margin-top:8px;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr;gap:8px}
+.paybox{border-radius:14px;padding:12px 14px;margin-top:14px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.5}
+.paybox b{font-size:14px}
+.book-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid #F0EBE1;font-size:14px}
+.cta{display:inline-block;border:0;font-weight:800;font-size:15px;padding:14px 22px;border-radius:999px;text-decoration:none;text-align:center}
+.msg{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+
+/* reviews */
+.revbox{border-radius:24px;padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+
+/* help */
+.linkbtn{display:inline-block;background:none;border:0;border-bottom:2px solid;padding:0 0 2px;font-weight:800;font-size:14px;text-decoration:none}
+.faq{display:grid;grid-template-columns:1fr;border-top:1px solid #F0EBE1}
+.faq-i{border-bottom:1px solid #F0EBE1}
+.faq-i button{width:100%;background:transparent;border:0;text-align:left;padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;font-weight:700}
+.faq-i p{padding:0 0 14px;font-size:14px;line-height:1.55;color:#3F3F3F;max-width:60ch}
+.sign{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px}
+
+/* footer */
+.foot-wrap{margin-top:48px;padding-bottom:84px}
+.foot{display:grid;grid-template-columns:1fr;gap:22px;padding-top:32px;padding-bottom:20px;font-size:14px;line-height:1.6}
+.foot-about{display:flex;gap:14px;align-items:flex-start}
+.foot-about img{flex:none}
+.foot-h{font-weight:800;font-size:15px;margin-bottom:4px}
+.contact{display:flex;flex-direction:column;gap:8px;max-width:320px}
+.contact a{display:block;text-decoration:none;font-weight:700;padding:11px 16px;border-radius:12px;border:1px solid #E5E1D8;text-align:center}
+.foot-shop{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:14px;padding-bottom:14px;border-top:1px solid #E9E2D4;font-size:14px;font-weight:700}
+.foot-shop a{text-decoration:none}
+.foot-base{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;font-size:12px;color:#6B6B6B}
+.foot a,.foot p{overflow-wrap:anywhere}
+
+/* profile sheet and chat */
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:60}
+.sheet{position:fixed;right:0;top:0;bottom:0;width:min(380px,100vw);background:#FFFFFF;z-index:61;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.sheet-b{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.x{border:0;background:transparent;color:inherit;font-size:26px;line-height:1;width:36px;height:36px}
+.mine{display:flex;flex-direction:column;gap:2px;border:1px solid #F0EBE1;border-radius:12px;padding:10px 12px;font-size:13px}
+.chat{position:fixed;right:14px;bottom:14px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.chat-btn{display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 18px;font-weight:800;font-size:15px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.chat-box{width:min(340px,calc(100vw - 28px));max-height:calc(100vh - 100px);background:#FFFFFF;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column}
+.chat-b{padding:14px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.bub{align-self:flex-start;max-width:90%;background:#FFFFFF;border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:14px;line-height:1.45}
+.qa{display:flex;flex-wrap:wrap;gap:6px}
+.qa button{background:#FFFFFF;border:1.5px solid;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:700;text-align:left}
+.toast{position:fixed;left:14px;bottom:80px;z-index:55;background:#128C4A;color:#FFFFFF;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.2);animation:gloToast 6s ease forwards;pointer-events:none;max-width:calc(100vw - 28px)}
+@keyframes gloToast{0%{opacity:0;transform:translateY(10px)}8%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+
+/* builder fixes on phones */
 @media (max-width: 720px) {
-  .wrap { padding-left: 16px !important; padding-right: 16px !important; }
-  .hero { font-size: 36px !important; }
-  .bookbox { padding: 20px !important; gap: 20px !important; }
-  .bookcard { min-width: 0 !important; padding: 18px !important; }
-  .slots { grid-template-columns: repeat(4, minmax(0,1fr)) !important; }
-  .needs { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 14px !important; }
-  .foot { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 22px !important; }
-  .revbox { padding: 24px !important; }
-  .fprev { height: 470px !important; padding: 10px !important; gap: 10px !important; }
+  .fprev { height: 440px !important; padding: 10px !important; gap: 10px !important; }
   .bpanel { min-width: 0 !important; padding: 20px 16px !important; }
   .bwall { padding: 20px 14px !important; min-height: 0 !important; }
   .pgrid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
   .bpad { padding: 0 12px 16px !important; }
+  [role="tablist"] { padding: 8px !important; gap: 4px !important; }
   [role="tablist"] button { padding: 12px 4px !important; font-size: 15px !important; }
 }
-@media (max-width: 380px) {
-  .slots { grid-template-columns: repeat(3, minmax(0,1fr)) !important; }
+
+/* tablets and computers */
+@media (min-width: 721px) {
+  .wrap{padding-left:32px;padding-right:32px}
+  .sec{padding-top:56px}
+  .sec-head h2,h2{font-size:34px}
+  .hdr-in{grid-template-columns:auto 1fr auto;grid-template-areas:"logo search icons";gap:16px 28px;padding-top:14px;padding-bottom:14px}
+  .logo,.logo img{width:110px;height:54px}
+  .ic{width:44px;height:44px}
+  .search input{font-size:14px}
+  .qb-in{grid-template-columns:auto 1fr 1fr 1fr auto;align-items:center}
+  .qb-title{grid-column:auto;margin-right:8px}
+  .qb button{padding:0 22px}
+  .hero{font-size:44px}
+  .card{flex:0 0 280px}
+  .bookbox{flex-direction:row;padding:32px;gap:32px}
+  .book-side{flex:1 1 300px}
+  .book-art{display:block}
+  .bookcard{flex:2 1 480px;padding:24px}
+  .chips4{grid-template-columns:repeat(4,1fr)}
+  .two{grid-template-columns:1fr 1fr}
+  .revbox{padding:28px 32px}
+  .faq{grid-template-columns:1fr 1fr;column-gap:40px;border-top:0}
+  .foot{grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+  .foot-wrap{padding-bottom:20px}
 }
-.foot a, .foot p { overflow-wrap: anywhere; }
-@media (max-width: 720px) { .bookcard button { padding: 10px 8px !important; overflow-wrap: anywhere; } .bookcard button span:first-child { font-size: 14px !important; } }

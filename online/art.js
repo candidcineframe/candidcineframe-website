@@ -7,7 +7,7 @@ window.GLOArt = class Art extends DCLogic {
       accent: this.props.accent ?? '#FF5A45', soft: this.props.soft ?? '#FFE4DE',
       ink: this.props.ink ?? '#0E1A2B', tint: this.props.tint ?? '#F4F6FA',
       isFrame: k==='frame', isPassport: k==='passport', isPrints: k==='prints',
-      isPortrait: k==='portrait', isGrad: k==='grad', isRestore: k==='restore', cells
+      isPortrait: k==='portrait', isGrad: k==='grad', isFamily: k==='family', isRestore: k==='restore', cells
     };
   }
 }

@@ -35,3 +35,14 @@ This repo is the *built* website (exported from the private repo candid-cinefram
 
 ## Change log
 - 2026-12-20 v1: first test launch. Design rebuilt from the Claude Design source; orders, bookings and photo uploads connected to Supabase; real border photos.
+
+## 20 Dec 2026 · round 1 feedback (Vasanth)
+- Header: GLO wordmark logo (img/), small About/Help links by search, no category menu. Person icon opens "My profile" sheet (sign-in planned; shows what is saved on this phone and order/booking numbers placed on this phone).
+- Scrolling offer banner; quick-book bar (sitting, day, time dropdowns) above the builder.
+- WhatsApp always opens in a new tab (anchor target=_blank; chat uses a temporary anchor click).
+- Basket, photos and work in progress saved on the phone (IndexedDB 'glo-online', key 'builder'); name/phone and order numbers in localStorage (glo.me, glo.orders).
+- Frame builder: border width explanation, finished outer size, warning + "Too wide" tag when moulding > ~1/5 of the photo's short side (Builder.maxBorder).
+- Booking v2 (migration glo_online_booking_v2): Convocation / Family / Studio portrait / Passport & visa, each with duration + photos (or type + copies), visa country, 4 days ahead, 5/15-minute steps, busy-time flag (PLACEHOLDER: Sundays/holidays all day, other days from 4 pm), payment pending note. Prices still agreed on WhatsApp.
+- Chat: quick answers first, then name + WhatsApp number required, auto-reply "within 10 minutes" (closed-hours text outside opening hours).
+- Footer: About + badge, "ground floor" (was wrongly "first floor, no lift"), contact buttons, one-line shop links. Help answers shortened. "Shop by need" removed (cards cover it).
+- Still to do: chat inbox in GLO Studio app with 10-minute escalation to Vasanth (needs push), customer sign-in (code channel to decide), real sample photos, busy surcharge amount, sitting prices, payment method.

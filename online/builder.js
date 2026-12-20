@@ -21,7 +21,48 @@
       this.state = { mode:'frame', img:'', border:0, size:'8×12', land:false, kind:'Glass', placed:false, photos:[], psize:'4×6', service:'Photo album', out:'Print it', gift:'T-shirt', gq:1, fill:'Photo', pfinish:'Glossy', pborder:'No border', pfit:'Fill', dstyle:'Classic', dsize:'5×7', dt1:'', dt2:'', gtext:'', gcol:'Dark', gplace:'Bottom', pcol:'White', tsize:'M', clay:'4 photos', cphotos:[], pbw:0, pbc:'White', cgap:8, fq:1, get:'Collect at GLO', sgroup:'', ride:'Uber', fb:100, fc:100, fz:100, fbw:false, fx:0, fy:0, fnote:'', dsel:0, basket:[], orderNo:'', justAdded:false, pop:0, checking:false, mat:'Thin', rot:0, fstr:0, ffit:'Fill frame', bgc:'Original', proof:true, iw:0, ih:0, albSize:'10×12', albPg:'30', albAt:0, fcust:false, cw:9, chh:13, pcust:false,
         drive:'', dnote:'', cName:'', cPhone:'', cEmail:'', cAddr:'', sending:false, err:'', placedLine:'', placedPhone:'', ppi:40 };
       this.files = new Map();
+      this.fid = new WeakMap();
       window.GLO.builder = this;
+      const me = GLO.store && GLO.store.ls('me');
+      if (me) Object.assign(this.state, { cName: me.name || '', cPhone: me.phone || '', cEmail: me.email || '' });
+      this.restore();
+    }
+    // keep everything on this phone so the customer can come back later and carry on
+    setState(u) { super.setState(u); if (this._ready) { clearTimeout(this._sv); this._sv = setTimeout(() => this.save(), 700); } }
+    async save() {
+      const blobs = {}; let n = 0;
+      const SKIP = { sending:1, err:1, sendMsg:1, addErr:1, pop:1, justAdded:1, fw:1, fh:1, ppi:1, placed:1, orderNo:1, placedLine:1, placedPhone:1 };
+      const data = JSON.stringify(this.state, (k, v) => {
+        if (SKIP[k]) return undefined;
+        if (typeof v === 'string' && v.startsWith('blob:')) {
+          const f = this.files.get(v); if (!f) return '';
+          let id = this.fid.get(f); if (!id) { id = 'f' + Date.now().toString(36) + (n++); this.fid.set(f, id); }
+          blobs[id] = f; return 'idb:' + id;
+        }
+        return v;
+      });
+      await GLO.store.put('builder', { v: 1, data, blobs, ts: Date.now() });
+    }
+    async restore() {
+      try {
+        const rec = GLO.store && await GLO.store.get('builder');
+        if (rec && rec.v === 1 && rec.data) {
+          const urls = {};
+          const st = JSON.parse(rec.data, (k, v) => {
+            if (typeof v === 'string' && v.startsWith('idb:')) {
+              const id = v.slice(4), f = rec.blobs && rec.blobs[id]; if (!f) return '';
+              if (!urls[id]) { urls[id] = URL.createObjectURL(f); this.files.set(urls[id], f); this.fid.set(f, id); }
+              return urls[id];
+            }
+            return v;
+          });
+          if (this.state.cName && !st.cName) { st.cName = this.state.cName; st.cPhone = this.state.cPhone; st.cEmail = this.state.cEmail; }
+          super.setState(st);
+          this.restored = (st.basket || []).length > 0 || !!st.img || (st.photos || []).length > 0 || (st.cphotos || []).length > 0;
+          setTimeout(() => GLO.main && GLO.main.update(), 0);
+        }
+      } catch (e) { console.warn('restore', e); }
+      this._ready = true;
     }
     read(files, cb) {
       Array.from(files || []).filter(f => f.type ? f.type.startsWith('image/') : /\.(jpe?g|png|heic|heif|webp|tiff?)$/i.test(f.name)).forEach(f => {
@@ -44,6 +85,8 @@
       const ppi = fh / (hin + 2 * bin + 2 * MAT_IN[s.mat]);
       if (fw > 20 && (Math.abs(fw - (s.fw || 0)) > 1 || Math.abs(fh - (s.fh || 0)) > 1 || Math.abs(ppi - s.ppi) > 0.3)) this.setState({ fw, fh, ppi });
     }
+    // widest moulding that still looks right: about a fifth of the photo's short side
+    maxBorder(short) { const ok = [0.5, 0.75, 1, 1.5, 2, 2.5, 3].filter(x => x <= Math.max(0.75, short * 0.2)); return ok[ok.length - 1]; }
     borders() {
       const L = (GLO.borders || []).filter(b => !b.out && !(GLO.bordersOut || []).includes(b.code));
       return L.length ? L : [{ code: 'SP19', w: '0.75', name: 'Antique gold, teal' }];
@@ -86,6 +129,8 @@
           ' · ' + (s.get === 'Collect at GLO' ? 'collect on ' : 'delivery on ') + d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + '.';
         for (const u of this.files.keys()) URL.revokeObjectURL(u);
         this.files.clear();
+        GLO.store.ls('me', { name: s.cName, phone: s.cPhone, email: s.cEmail });
+        GLO.remember({ kind: 'order', no: r.no, line });
         this.setState({ sending: false, placed: true, orderNo: r.no, placedLine: line, placedPhone: s.cPhone, basket: [], checking: false, photos: [], cphotos: [], img: '', justAdded: false });
         GLO.main && GLO.main.update();
         const el = document.getElementById('basket'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -236,12 +281,25 @@
         kindNo: s.kind === 'Glass' ? 'Border no. ' + b.code + ' · Glass' : 'Duro', noTools: !(!!s.img && s.fill === 'Photo') && s.kind === 'Glass',
         bwPx: bw + 'px', fpadPx: (bw + matPx) + 'px', bstrip: strip(b.code), bcorner: corner(b.code),
         bdesc: (WL[b.w] || '') + ' · ' + (b.name || ''),
+        ...(() => {
+          const short = Math.min(rw, rh), lim = this.maxBorder(short), mi = MAT_IN[s.mat] || 0;
+          const ow = Math.round((rw + 2 * bwIn + 2 * mi) * 2) / 2, oh = Math.round((rh + 2 * bwIn + 2 * mi) * 2) / 2;
+          const fmt = n => String(n).replace('.5', '½');
+          const heavy = bwIn > lim;
+          return {
+            bwLabel: WL[b.w] || (bwIn + ' inch'),
+            bwExplain: 'The border number is the wooden moulding around your photo. ' + (WL[b.w] || bwIn + ' inch') + ' is how wide it is on each side, so it adds ' + fmt(bwIn * 2) + ' inches to the width and the height. Your photo stays ' + (s.fcust ? s.cw + '×' + s.chh : s.size) + '.',
+            outerSize: s.land ? fmt(oh) + '×' + fmt(ow) : fmt(ow) + '×' + fmt(oh),
+            bwHeavy: heavy,
+            bwWarn: heavy ? 'This border is too wide for a ' + (s.fcust ? s.cw + '×' + s.chh : s.size) + ' photo. It will look heavier than the picture. For this size choose a border of ' + (WL[String(lim)] || lim + ' inch') + ' or less, or pick a bigger size.' : ''
+          };
+        })(),
         matOpts: seg(['None','Thin','Wide'], 'mat'),
         isGlass: s.kind === 'Glass', isDuro: s.kind === 'Duro',
         frameShadow: s.kind === 'Glass' ? '0 24px 48px rgba(14,26,43,0.28)' : '0 24px 48px rgba(14,26,43,0.28), 6px 6px 0 #2A2A2A',
         glassShine: s.kind === 'Glass' ? 'inset 0 0 0 1px rgba(255,255,255,0.6), inset 40px -40px 80px rgba(255,255,255,0.18)' : 'none',
         bno: b.code, size: s.fcust ? s.cw + '×' + s.chh : s.size, kind: s.kind,
-        borders: B.map((x, i) => ({ no: x.code, wl: WL[x.w] || '', strip: strip(x.code), on: i === bi, ring: i === bi ? ink : '#E5E7EB',
+        borders: B.map((x, i) => ({ no: x.code, wl: WL[x.w] || '', heavy: Number(x.w || 0.75) > this.maxBorder(Math.min(rw, rh)), strip: strip(x.code), on: i === bi, ring: i === bi ? ink : '#E5E7EB',
           pick: () => { this.setState(st => ({ border:i, placed:false, pop: st.pop + 1 })); clearTimeout(this._pt); this._pt = setTimeout(() => this.setState({ pop:0 }), 2600); } })),
         ...(() => {
           const SG0 = { Small:['4×6','5×7','6×8','6×10','8×10'], Medium:['8×12','10×12','10×15','12×15','12×18'], Large:['16×20','16×24','20×30','24×36'] };
@@ -283,7 +341,7 @@
         getOpts: seg(['Collect at GLO','Deliver to me'], 'get'),
         isDeliver: s.get !== 'Collect at GLO',
         rideOpts: ['Uber','PickMe'].map(k => ({ label:k, on:k === s.ride, ...chip(k === s.ride), pick: () => this.setState({ ride:k }) })),
-        getNote: s.get === 'Collect at GLO' ? '118A Galle Road, Wellawatte (first floor, no lift) — we message you when it is ready.' : 'Sent by ' + s.ride + '. The charge depends on the size and distance — we confirm it with you before sending.',
+        getNote: s.get === 'Collect at GLO' ? '118A Galle Road, Wellawatte (ground floor) — we message you when it is ready.' : 'Sent by ' + s.ride + '. The charge depends on the size and distance — we confirm it with you before sending.',
         handoff: s.get === 'Collect at GLO' ? 'We will message you when it is ready to collect.' : 'We will message you to confirm the address and the ' + s.ride + ' charge.',
         price: s.fcust ? 'Price on WhatsApp' : rs((s.kind === 'Glass' ? G : D)[s.size] || 0),
         cName: s.cName, cPhone: s.cPhone, cEmail: s.cEmail, cAddr: s.cAddr,

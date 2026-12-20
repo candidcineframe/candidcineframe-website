@@ -19,7 +19,7 @@
               <sc-for list="{{borders}}" as="b" hint-placeholder-count="8">
                 <button type="button" onClick="{{b.pick}}" aria-pressed="{{b.on}}" aria-label="Border number {{b.no}}" style="flex:none; border:2px solid {{b.ring}}; background:#FFFFFF; border-radius:10px; padding:5px; cursor:pointer; font:inherit">
                   <span style="display:block; width:100%; height:18px; background:url({{b.strip}}) left center / auto 100% repeat-x; box-shadow:0 2px 3px rgba(14,26,43,0.25)"></span>
-                  <span style="display:block; font-size:12px; font-weight:800; margin-top:4px">{{b.no}}</span><span style="display:block; font-size:10px; opacity:0.6">{{b.wl}}</span>
+                  <span style="display:block; font-size:12px; font-weight:800; margin-top:4px">{{b.no}}</span><span style="display:block; font-size:10px; opacity:0.6">{{b.wl}}</span><sc-if value="{{b.heavy}}" hint-placeholder-val="{{ false }}"><span style="display:block; font-size:9px; font-weight:800; color:#B42318; margin-top:2px">Too wide for {{size}}</span></sc-if>
                 </button>
               </sc-for>
             </div>
@@ -184,14 +184,16 @@
             </sc-for>
           </div>
         </div>
-        
-
-
-
-
-
-
-        
+        <sc-if value="{{isGlass}}" hint-placeholder-val="{{ true }}">
+          <div style="background:{{tint}}; border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:8px">
+            <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; opacity:0.6">Your border · no. {{bno}} · {{bwLabel}}</p>
+            <p style="margin:0; font-size:13px; line-height:1.55">{{bwExplain}}</p>
+            <p style="margin:0; font-size:13px; font-weight:800">Finished frame about {{outerSize}} inches</p>
+            <sc-if value="{{bwHeavy}}" hint-placeholder-val="{{ false }}">
+              <p role="alert" style="margin:0; background:#FDECEC; color:#8A1F1F; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.5; font-weight:700">{{bwWarn}}</p>
+            </sc-if>
+          </div>
+        </sc-if>
         <div style="border-top:1px solid #EEF0F4; padding-top:16px">
           <p style="margin:0; font-size:13px; opacity:0.75">Ready from <b>{{readyBy}}</b> · {{kind}} {{size}}"</p>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; flex-wrap:wrap">

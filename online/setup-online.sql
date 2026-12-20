@@ -244,22 +244,29 @@ returns jsonb language plpgsql volatile security definer set search_path = publi
 declare
   phone text := regexp_replace(coalesce(p->>'phone', ''), '[^0-9+]', '', 'g');
   cname text := left(trim(coalesce(p->>'name', '')), 80);
-  sess text := p->>'sess'; len int; day date; mins int; hrs int[]; at timestamp; recent int;
+  sess text := p->>'sess'; len int := case when coalesce(p->>'len', '') ~ '^[0-9]{1,3}$' then (p->>'len')::int end; day date;
+  o1 text := left(coalesce(p->>'o1', ''), 40); o2 text := left(coalesce(p->>'o2', ''), 40); visa text := left(trim(coalesce(p->>'visa', '')), 60);
+  allowed int[]; busy boolean; mins int; hrs int[]; at timestamp; recent int;
   today date := (now() at time zone 'Asia/Colombo')::date; nowc timestamp := now() at time zone 'Asia/Colombo';
   now_t text := to_char(now() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"');
   seq int; no text; id text; st jsonb; clash int; due timestamptz;
 begin
   if cname = '' then return jsonb_build_object('error', 'Please type your name.'); end if;
   if length(regexp_replace(phone, '\D', '', 'g')) < 9 then return jsonb_build_object('error', 'Please type your phone number.'); end if;
-  len := case sess when 'Convocation' then 30 when 'Family' then 60 when 'Studio sitting' then 15 else null end;
-  if len is null then return jsonb_build_object('error', 'Please choose a session.'); end if;
+  allowed := case sess when 'Convocation' then array[15,30,45] when 'Family' then array[30,60,90]
+    when 'Studio portrait' then array[10,15,30] when 'Passport & visa' then array[5,10] when 'Studio sitting' then array[15] else null end;
+  if allowed is null then return jsonb_build_object('error', 'Please choose a sitting.'); end if;
+  if len is null then len := allowed[1]; end if;
+  if not (len = any(allowed)) then return jsonb_build_object('error', 'Please choose how long the sitting is.'); end if;
   begin day := (p->>'day')::date; exception when others then day := null; end;
-  if day is null or day < today or day > today + 30 then return jsonb_build_object('error', 'Please choose a day in the next month.'); end if;
+  if day is null or day < today or day > today + 4 then return jsonb_build_object('error', 'Please choose a day in the next 4 days.'); end if;
   if coalesce(p->>'time', '') !~ '^\d{1,2}:\d{2}$' then return jsonb_build_object('error', 'Please choose a time.'); end if;
   mins := split_part(p->>'time', ':', 1)::int * 60 + split_part(p->>'time', ':', 2)::int;
   hrs := public.glo_hours(day);
-  if mins < hrs[1] or mins + len > hrs[2] or mins % 30 <> 0 then return jsonb_build_object('error', 'That time is outside our opening hours.'); end if;
+  if mins < hrs[1] or mins + len > hrs[2] or mins % 5 <> 0 then return jsonb_build_object('error', 'That time is outside our opening hours.'); end if;
   at := day::timestamp + make_interval(mins => mins);
+  -- busy time (extra charge): Sundays and holidays all day, other days from 4 pm. Placeholder until GLO sets it.
+  busy := hrs[1] = 600 or mins >= 960;
   if at < nowc + interval '30 minutes' then return jsonb_build_object('error', 'That time has passed. Please pick a later one.'); end if;
   select count(*) into recent from docs where coll = 'co/gd/orders' and data->>'series' = 'OG-'
      and right(regexp_replace(data->>'phone', '\D', '', 'g'), 9) = right(regexp_replace(phone, '\D', '', 'g'), 9)
@@ -285,13 +292,15 @@ begin
     'pts', null, 'vch', null, 'late', null, 'lang', 'en', 'delays', '[]'::jsonb, 'walkin', false, 'noWa', false,
     'name', cname, 'phone', phone, 'email', left(coalesce(p->>'email', ''), 120),
     'lines', jsonb_build_array(jsonb_build_object('iid', null, 'qty', 1, 'use', '[]'::jsonb, 'cost', null, 'free', false, 'kind', 'sitting',
-       'name', sess || ' sitting (' || case when len = 60 then '1 hour' else len || ' min' end || ') · booked online', 'price', 0, 'listPrice', 0)),
+       'name', sess || ' sitting · ' || coalesce(nullif(o1, ''), len || ' min') || case when o2 <> '' then ' · ' || o2 else '' end || case when busy then ' · busy time' else '' end || ' · booked online', 'price', 0, 'listPrice', 0)),
     'sub', 0, 'disc', null, 'total', 0, 'pays', '[]'::jsonb, 'status', 'new', 'assignee', coalesce(st->'counterOrder'->>0, ''), 'frame', null,
-    'details', left('📅 SITTING BOOKED ONLINE: ' || sess || ' on ' || to_char(at, 'Dy DD Mon') || ' at ' || to_char(at, 'HH12:MI AM')
-      || '. Price to be agreed at the studio.' || case when coalesce(p->>'note', '') <> '' then ' Note: ' || left(p->>'note', 400) else '' end, 1000),
-    'web', jsonb_build_object('src', 'online', 'kind', 'booking', 'sess', sess, 'len', len, 'at', to_char(at, 'YYYY-MM-DD"T"HH24:MI'))
+    'details', left('📅 SITTING BOOKED ONLINE · PAYMENT PENDING: ' || sess || ' (' || coalesce(nullif(o1, ''), len || ' min') || case when o2 <> '' then ', ' || o2 else '' end || ', ' || len || ' min)'
+      || case when visa <> '' then ' · visa for ' || visa else '' end
+      || ' on ' || to_char(at, 'Dy DD Mon') || ' at ' || to_char(at, 'HH12:MI AM') || case when busy then ' · BUSY TIME (extra charge)' else '' end
+      || '. Send bank details on WhatsApp; confirm once the advance is paid.' || case when coalesce(p->>'note', '') <> '' then ' Note: ' || left(p->>'note', 400) else '' end, 1000),
+    'web', jsonb_build_object('src', 'online', 'kind', 'booking', 'sess', sess, 'len', len, 'o1', o1, 'o2', o2, 'visa', visa, 'busy', busy, 'pay', 'pending', 'at', to_char(at, 'YYYY-MM-DD"T"HH24:MI'))
   ), now_t, now());
-  return jsonb_build_object('ok', true, 'no', no, 'at', to_char(at, 'YYYY-MM-DD"T"HH24:MI'), 'label', to_char(at, 'Dy DD Mon, HH12:MI AM'));
+  return jsonb_build_object('ok', true, 'no', no, 'at', to_char(at, 'YYYY-MM-DD"T"HH24:MI'), 'label', to_char(at, 'Dy DD Mon, HH12:MI AM'), 'busy', busy);
 end $$;
 
 -- Staff page: list the photos of one online order by its secret folder name.

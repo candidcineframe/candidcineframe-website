@@ -15,13 +15,32 @@
       await new Promise(r => setTimeout(r, 1500 * (a + 1)));
     }
   };
+  // Saved on this phone: the basket, the photos in it and the work in progress (IndexedDB),
+  // plus small things like the customer's name and their order numbers (localStorage).
+  GLO.store = (() => {
+    let dbp = null;
+    const db = () => dbp || (dbp = new Promise((res, rej) => {
+      if (!window.indexedDB) return rej(new Error('no idb'));
+      const r = indexedDB.open('glo-online', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    }));
+    const tx = (mode, fn) => db().then(d => new Promise((res, rej) => { const t = d.transaction('kv', mode); const q = fn(t.objectStore('kv')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }));
+    return {
+      get: k => tx('readonly', st => st.get(k)).catch(() => null),
+      put: (k, v) => tx('readwrite', st => st.put(v, k)).catch(e => console.warn('save', e)),
+      del: k => tx('readwrite', st => st.delete(k)).catch(() => {}),
+      ls: (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('glo.' + k) || 'null'); localStorage.setItem('glo.' + k, JSON.stringify(v)); } catch (e) { return null; } }
+    };
+  })();
+  GLO.remember = (rec) => { const L = GLO.store.ls('orders') || []; L.unshift(Object.assign({ ts: Date.now() }, rec)); GLO.store.ls('orders', L.slice(0, 30)); };
   async function start() {
     const [info, borders] = await Promise.all([
       GLO.rpc('glo_public_info', {}).catch(e => { console.warn('info', e); return {}; }),
       fetch('borders/list.json').then(r => r.json()).catch(() => []),
-      DC.define('Art', window.GLOArt, 'tpl/Art.html?v=1'),
-      DC.define('Builder', window.GLOBuilder, 'tpl/Builder.html?v=1'),
-      DC.define('Main', window.GLOMain, 'tpl/Main.html?v=1')
+      DC.define('Art', window.GLOArt, 'tpl/Art.html?v=2'),
+      DC.define('Builder', window.GLOBuilder, 'tpl/Builder.html?v=2'),
+      DC.define('Main', window.GLOMain, 'tpl/Main.html?v=2')
     ]);
     GLO.info = info || {};
     GLO.borders = borders;
