@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Candid Cine Frame · Plan your wedding</title>
-<meta name="description" content="Tamil Hindu weddings. See our films, choose your package, get an instant price and reserve your date.">
+<meta name="description" content="Tamil Hindu wedding photography and films. See our work, choose your package, get an instant price and reserve your date.">
 <meta property="og:title" content="Candid Cine Frame · Plan your wedding">
 <meta property="og:description" content="1,000+ weddings · since 2004 · one wedding a day · Wellawatte, Colombo">
 <meta property="og:image" content="https://www.candidcineframe.com/media/og.jpg">
@@ -70,7 +70,7 @@ section .cta:not(.dark):not(.maroon),.card .cta:not(.dark):not(.maroon){backgrou
 .promise p{color:var(--mute);font-size:18px;margin:14px 0 0}
 .ptiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pt{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.pt b{display:block;font:500 26px var(--d);color:var(--maroon)}.pt span{font-size:14.5px;color:var(--mute)}
+.pt:first-child{grid-column:span 2}.pt b{display:block;font:500 26px var(--d);color:var(--maroon)}.pt span{font-size:14.5px;color:var(--mute)}
 
 /* sections */
 section.s{padding:72px 0}
@@ -121,7 +121,7 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 /* photo mosaic */
 .mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:10px;margin-top:22px}
 .mosaic div{border-radius:18px;background:var(--sand) center/cover no-repeat}
-.mosaic .w{grid-column:span 2}.mosaic .t{grid-row:span 2}
+.mosaic .w,.mosaic div:last-child{grid-column:span 2}.mosaic .t{grid-row:span 2}
 @media(max-width:620px){.mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}}
 
 /* packages */
@@ -264,8 +264,8 @@ footer b{color:var(--ink)}footer a{color:var(--maroon)}
   <video id="heroV" autoplay muted loop playsinline preload="metadata" poster="https://www.candidcineframe.com/media/photos/hero-poster-wide.webp"></video>
   <div class="in"><div class="wrap">
     <h1>Plan your wedding</h1>
-    <p class="lead">Every tradition, every ritual, filmed by a team that knows each one before it happens. From the team behind GLO Digital.</p>
-    <ul class="stats"><li><b>1,000+</b><span>weddings filmed</span></li><li><b>Since 2004</b><span>in Wellawatte, Colombo</span></li><li><b>One</b><span>wedding a day</span></li></ul>
+    <p class="lead">Photos and films of every moment that matters, by a team that knows every ritual. From the team behind GLO Digital.</p>
+    <ul class="stats"><li><b>1,000+</b><span>weddings covered</span></li><li><b>Since 2004</b><span>in Wellawatte, Colombo</span></li><li><b>One</b><span>wedding a day</span></li></ul>
     <a class="cta" href="#plan">Plan my wedding &amp; see my price</a>
   </div></div>
   <span class="scrollhint" aria-hidden="true"></span>
@@ -275,7 +275,8 @@ footer b{color:var(--ink)}footer a{color:var(--maroon)}
   <div class="rv"><div class="eyebrow">Our promise</div><h2>One wedding a day.<br><em>Your day is ours alone.</em></h2>
     <p>We never take two weddings on the same day. Whichever package you choose, the whole team on your day is there for you only.</p></div>
   <div class="ptiles rv">
-    <div class="pt"><b>Cinema</b><span>4K cinema cameras, prime lenses and proper sound, not phone-style shooting.</span></div>
+    <div class="pt"><b>Photos</b><span>Natural candid photos of the real moments, and guided bridal and couple portraits.</span></div>
+    <div class="pt"><b>Film</b><span>4K cinema cameras, prime lenses and proper sound, not phone-style shooting.</span></div>
     <div class="pt"><b>Rituals</b><span>Jaffna, Colombo, Indian, Iyer and more. We know what comes next.</span></div>
     <div class="pt"><b>Light</b><span>Small LED lights, kept back so your mandapam decoration stays clear.</span></div>
     <div class="pt"><b>Safe</b><span>Two memory cards in every camera and a double backup the same day.</span></div>
@@ -285,7 +286,7 @@ footer b{color:var(--ink)}footer a{color:var(--maroon)}
 <main id="app"><div class="load">Loading…</div></main>
 
 <section class="s craft" id="craft"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">For those who want the detail</div><h2>Behind the craft</h2><p>Most couples just watch the films. If you or your family work in film or photography, here is how we work.</p></div>
+  <div class="sh rv"><div class="eyebrow">For those who want the detail</div><h2>Behind the craft</h2><p>Most couples just enjoy the photos and films. If you or your family work in photography or film, here is how we work.</p></div>
   <div id="craftBody"></div>
 </div></section>
 
@@ -380,7 +381,7 @@ const styleName=()=>((STYLES.find(x=>x.id===S.style)||{}).name)||'';
 /* ---------- sections ---------- */
 function secEvent(){
   return`<section class="s" id="plan"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow"><span class="step">1</span>Your wedding</div><h2>Tell us about your day</h2><p>Pick your tradition. Your film, your timeline and your planner are built around it.</p></div>
+  <div class="sh rv"><div class="eyebrow"><span class="step">1</span>Your wedding</div><h2>Tell us about your day</h2><p>Pick your tradition. Your photos, your film and your timeline are planned around it.</p></div>
   <div class="styles">${styles().map(s=>`<button class="style${S.style===s.id?' on':''}" data-style="${esc(s.id)}" aria-pressed="${S.style===s.id}"><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></button>`).join('')}</div>
   <div class="card" style="margin-top:10px"><div class="g2">
     <label class="f">Date<input type="date" id="fd" value="${esc(S.date)}"></label>
@@ -402,18 +403,19 @@ function moments(){const W=O.web.moments||{};
   return(S.style&&(W[S.style]||MOMENTS[S.style]))||J}
 function secFilm(){const L=moments();if(!L)return'';
   return`<section class="s" style="padding-top:20px"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">Your ceremony film${S.style?' · '+esc(styleName()):''}</div><h2>Every moment that matters</h2></div>
+  <div class="sh rv"><div class="eyebrow">Your ceremony, in photos and film${S.style?' · '+esc(styleName()):''}</div><h2>Every moment that matters</h2></div>
   <div class="moments">${L.map((m,i)=>{const k=m.startsWith('★'),[t,d]=m.replace('★','').split('|');return`<div class="mo${k?' key':''}"><span class="n">${String(i+1).padStart(2,'0')}${k?' · THE MOMENT':''}</span><b>${t}</b><small>${d||''}</small></div>`}).join('')}</div>
-  <p class="quote-line rv">“Every important ritual, beautifully edited, without the waiting in between.”</p>
-  <p class="mut sm" style="max-width:660px">We trim the long mantras and in-between steps so the film flows. Every priest runs the wedding a little differently, so we go through your order with you before the day.</p>
+  <p class="quote-line rv">“Every important ritual, captured in photos and film.”</p>
+  <p class="mut sm" style="max-width:660px">We photograph each of these moments as it happens. In the film we trim the long mantras and in-between steps so it flows. Every priest runs the wedding a little differently, so we go through your order with you before the day.</p>
   </div></section>`}
 function nearF(f){const v=S.venue.trim().toLowerCase();if(!v)return false;return v.split(/[\s,]+/).filter(w=>w.length>2).some(w=>String(f.venue||'').toLowerCase().includes(w))}
 function secWork(){const F=[...(O.web.films||[]).filter(f=>f.url).map(f=>({...f,img:f.img||thumb(f.url)})),...FILMS];
   const L=F.map((f,i)=>({f,i,n:nearF(f)})).sort((a,b)=>(b.n-a.n)||(a.i-b.i));
   return`<section class="s" id="work" style="background:var(--sand)"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">Our latest work</div><h2>See the real quality</h2><p>${L.some(x=>x.n)?'Films from your venue or area come first.':'Watch on full screen with sound. Add your venue above and films from there move to the front.'}</p></div>
-  <div class="films">${L.map(({f,n})=>`<button class="fm" data-film="${esc(f.url)}"><div class="th" style="background-image:url(${esc(f.img||'')})">${n?'<span class="near">Your venue</span>':''}<span class="play"></span>${f.dur?`<span class="dur">${esc(f.dur)}</span>`:''}</div><b>${esc(f.title||'Wedding film')}</b><small>${esc([f.venue,f.note].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>
+  <div class="sh rv"><div class="eyebrow">Our latest work</div><h2>See the real quality</h2><p>${L.some(x=>x.n)?'A few of our photos and films. Films from your venue or area come first.':'A few of our photos and films. Add your venue above and films from there move to the front.'}</p></div>
   <div class="mosaic rv"><div class="w t" style="background-image:url(${M}photos/g-hug.webp)"></div><div style="background-image:url(${M}photos/candid-smile.webp)"></div><div class="t" style="background-image:url(${M}photos/g-hands.webp)"></div><div style="background-image:url(${M}photos/candid-family.webp)"></div><div class="w" style="background-image:url(${M}photos/g-lawn.webp)"></div><div style="background-image:url(${M}photos/ritual-music.webp)"></div></div>
+  <h3 style="font-size:28px;margin:30px 0 12px">Our films</h3>
+  <div class="films">${L.map(({f,n})=>`<button class="fm" data-film="${esc(f.url)}"><div class="th" style="background-image:url(${esc(f.img||'')})">${n?'<span class="near">Your venue</span>':''}<span class="play"></span>${f.dur?`<span class="dur">${esc(f.dur)}</span>`:''}</div><b>${esc(f.title||'Wedding film')}</b><small>${esc([f.venue,f.note].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><a class="cta dark" href="https://www.instagram.com/candidcineframe/" target="_blank" rel="noopener">More on Instagram ↗</a><a class="cta dark" href="https://www.candidcineframe.com/" target="_blank" rel="noopener" style="background:#fff;color:var(--ink);border:1px solid var(--line)">candidcineframe.com ↗</a></div>
   <p class="mut sm" style="margin-top:14px">Want to hold the albums and see the films on our 4K screen? Visit our showroom at 118A/1 Galle Road, Wellawatte.</p>
   </div></section>`}
@@ -425,8 +427,8 @@ const VIDS=()=>(O.web.videos||[]).filter(v=>v&&v.url);
 const howVids=()=>VIDS().filter(v=>/^(how|all|welcome|)$/i.test(String(v.for||'').trim()));
 function vidFor(p){const k=[p.id,p.name,nice(p.name)].map(x=>String(x||'').toLowerCase());return VIDS().find(v=>k.includes(String(v.for||'').trim().toLowerCase()))}
 function secHow(){const L=howVids();if(!L.length)return'';
-  return`<section class="s" id="how"><div class="wrap"><div class="sh rv"><div class="eyebrow">Short videos</div><h2>How it works</h2><p>A few minutes on how we plan and film your day, and what each package gives you.</p></div>
-  <div class="howv">${L.map(v=>`<button data-film="${esc(v.url)}"><div class="th" style="${thumb(v.url)?`background-image:url(${esc(thumb(v.url))})`:''}"></div><b>${esc(v.title||'How we film your day')}</b></button>`).join('')}</div></div></section>`}
+  return`<section class="s" id="how"><div class="wrap"><div class="sh rv"><div class="eyebrow">Short videos</div><h2>How it works</h2><p>A few minutes on how we plan, photograph and film your day, and what each package gives you.</p></div>
+  <div class="howv">${L.map(v=>`<button data-film="${esc(v.url)}"><div class="th" style="${thumb(v.url)?`background-image:url(${esc(thumb(v.url))})`:''}"></div><b>${esc(v.title||'How we cover your day')}</b></button>`).join('')}</div></div></section>`}
 function thumb(u){const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?`https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`:''}
 function secPkgs(q){
   const P=(O.packages||[]).filter(p=>groupOf(p)===S.group);const isCu=S.group==='custom';
@@ -470,18 +472,18 @@ function secQuote(q){
       <div class="mut"><span>Balance, ${O.balanceDays||14} days before the event</span><span>${rs(q.bal)}</span></div></div>`
       :`<p class="mut" style="margin:0">Choose a package above to see your price.</p>`}</div>
     <div class="card" style="background:var(--pale);color:var(--ink);border-color:#C9D5DF"><h3 style="font-size:28px;color:var(--ink)">What you get</h3>
-      <p style="color:var(--mute);font-size:15.5px;margin:8px 0 0">Films delivered via Drive link, plus digital copies of your photos. A private wedding planner for your family from the day you book. Pick your photos online, preview your album and film before we finish them.</p>
+      <p style="color:var(--mute);font-size:15.5px;margin:8px 0 0">Digital copies of your photos, and films delivered via Drive link. A private wedding planner for your family from the day you book. Pick your photos online, preview your album and film before we finish them.</p>
       <a class="cta" href="#book" style="margin-top:18px">Reserve my date</a></div></div>
   </div></section>`}
 const HON=[
-  ['🎬','A ceremony film, not CCTV','We keep every important ritual and edit out the waiting, so your film flows like a story. No hours of unedited footage.'],
-  ['💡','Light that respects your mandapam','Small, cool LED lights instead of old 1000-watt halogens. We place them well back, so your decoration is never blocked and no one feels the heat.'],
   ['📷','Candid during the rituals','We never stop or direct a ritual. What happens is what we capture, from the right place, before it happens.'],
+  ['💡','Light that respects your mandapam','Small, cool LED lights instead of old 1000-watt halogens. We place them well back, so your decoration is never blocked and no one feels the heat.'],
   ['✨','Guided for bridal portraits','Bridal and couple portraits are a mix: some guided poses for the best light and angles, and natural moments whenever they happen.'],
+  ['🎬','A ceremony film, not CCTV','We keep every important ritual and edit out the waiting, so your film flows like a story. No hours of unedited footage.'],
   ['🙏','Aseervatham as its own clip','Guest blessings come as a separate clip, filmed calmly from a distance, so your guests are never held up.'],
   ['👥','Honest about crowds','We don’t film group videos any more; your group photos are in the album. When guests stand in front of the cameras we can’t promise every face will be seen, so we cover the key moments from more than one angle.']];
 function secHonest(){return`<section class="s" style="background:var(--sand)"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">How we work</div><h2>What to expect, honestly</h2><p>So there are no surprises when you watch your film.</p></div>
+  <div class="sh rv"><div class="eyebrow">How we work</div><h2>What to expect, honestly</h2><p>So there are no surprises when you see your photos and film.</p></div>
   <div class="hon">${HON.map(([i,t,d])=>`<div class="ho rv"><div class="ic">${i}</div><b>${t}</b><p>${d}</p></div>`).join('')}</div></div></section>`}
 function secBook(q){
   if(S.done)return doneView();
@@ -528,12 +530,12 @@ function doneView(){const d=S.done;
     <div class="pin">${esc(d.pin)}</div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a class="cta" href="${esc(link)}">Open my planner</a><a class="cta dark" style="background:#2A2020" href="https://wa.me/?text=${encodeURIComponent(sh)}" target="_blank" rel="noopener">Save on WhatsApp</a><button class="cta dark" style="background:#2A2020" onclick="window.print()">Save receipt</button></div></div>
   </div></section>`}
-function secAfter(){return`<section class="s" style="padding-top:20px"><div class="wrap"><div class="sh rv"><div class="eyebrow">After you book</div><h2>From now to your film</h2></div>
+function secAfter(){return`<section class="s" style="padding-top:20px"><div class="wrap"><div class="sh rv"><div class="eyebrow">After you book</div><h2>From now to your photos and film</h2></div>
   <div class="after"><div><b>Your planner opens</b><span>Add family, places, vendors and timings, a little at a time.</span></div><div><b>We plan together</b><span>Your ritual order, a map of the day and a clear timeline.</span></div><div><b>Balance, ${O.balanceDays||14} days before</b><span>Then we lock the timetable with you and the crew.</span></div><div><b>Your day</b><span>One wedding, one team: yours.</span></div><div><b>Photos, album, film</b><span>Pick photos online, preview the album and film, then we deliver.</span></div></div></div></section>`}
 function craft(){
   $('#craftBody').innerHTML=`
-  <details class="det"><summary><div>Cameras &amp; lenses<small>Cinema cameras, fast primes, manual glass</small></div><span class="pl">+</span></summary><div class="body">
-    <p>We film on 4K cinema cameras with timecode, so every angle lines up perfectly in the edit. Fast prime lenses give the soft, cinematic look even in temple light. Long lenses let us catch candid moments from a distance without getting in the way.</p>
+  <details class="det"><summary><div>Cameras &amp; lenses<small>Photo and cinema cameras, fast primes</small></div><span class="pl">+</span></summary><div class="body">
+    <p>Fast prime lenses give your photos a soft look even in temple light, and long lenses let us catch candid moments from a distance without getting in the way. We film on 4K cinema cameras with timecode, so every angle lines up perfectly in the edit.</p>
     <div class="gear">${GEAR.map(([f,n,d])=>`<div class="gi"><img loading="lazy" src="${M}gadgets/${f}.webp" alt="${esc(n)}"><b>${esc(n)}</b><small>${esc(d)}</small></div>`).join('')}</div></div></details>
   <details class="det"><summary><div>Lighting<small>Small, cool LEDs, placed well back</small></div><span class="pl">+</span></summary><div class="body"><p>Many teams still use 1000-watt halogen lamps: hot, power-hungry, and standing right in front of the mandapam. We use small, lightweight LED lights that stay cool and use little power, and we place them far back so your decorator’s work is seen in full, in every photo and every shot.</p></div></details>
   <details class="det"><summary><div>Sound<small>Your vows and voices, clearly</small></div><span class="pl">+</span></summary><div class="body"><p>Wireless microphones and a separate sound recorder capture the priest, the vows, the speeches and the nadaswaram, so your film carries your own voices, not just music.</p></div></details>
