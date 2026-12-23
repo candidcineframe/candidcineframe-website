@@ -3,59 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>Order photos · GLO</title>
-<style>
-body{margin:0;font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;background:#F7F3EC;color:#1F2B27}
-main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
-h1{font:600 28px/1.2 'Playfair Display',Georgia,serif;margin:0 0 4px}
-.mut{opacity:.7}
-section{background:#fff;border-radius:16px;padding:16px;margin-top:16px}
-h2{font-size:16px;margin:0 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-figure{margin:0;border:1px solid #EEF0F4;border-radius:12px;overflow:hidden;background:#fff}
-figure img{width:100%;aspect-ratio:1;object-fit:contain;background:#F7F3EC;display:block}
-figcaption{padding:8px 10px;font-size:13px}
-a.btn{display:inline-block;margin-top:4px;background:#1E3A34;color:#fff;border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:700;font-size:13px}
-</style>
+<title>This page has moved</title>
+<script>location.replace('https://www.glodigitalstudio.com/files/' + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://www.glodigitalstudio.com/files/"></noscript>
 </head>
-<body>
-<main>
-<h1 id="h">Order photos</h1>
-<p class="mut" id="sub">Loading…</p>
-<div id="list"></div>
-</main>
-<script src="../vendor/supabase.js?v=2.120.0"></script>
-<script>
-(async () => {
-  const U = 'https://ajwmbvwpyaojattengty.supabase.co', K = 'sb_publishable_Xh-OR3qS7L5ebuQOkIDHVw_vcOD1E3g';
-  const sb = supabase.createClient(U, K, { auth: { persistSession: false } });
-  const tok = location.hash.slice(1).replace(/[^a-z0-9]/g, '');
-  const $ = id => document.getElementById(id);
-  const el = (tag, txt, attrs) => { const e = document.createElement(tag); if (txt) e.textContent = txt; Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
-  if (tok.length !== 24) { $('sub').textContent = 'This link is not complete. Copy the whole link from the order notes.'; return; }
-  const { data, error } = await sb.rpc('glo_order_files', { tok });
-  if (error || !data || !data.no) { $('sub').textContent = 'No order found for this link.'; return; }
-  $('h').textContent = 'Photos for ' + data.no;
-  $('sub').textContent = 'Full-quality originals as the customer sent them. Tap Download to save each file.';
-  let n = 0;
-  for (const it of data.items || []) {
-    if (!it.files || !it.files.length) continue;
-    const sec = el('section'); sec.appendChild(el('h2', it.line));
-    const g = el('div', '', { class: 'grid' });
-    for (const f of it.files) {
-      const url = U + '/storage/v1/object/public/web-orders/' + f.path.split('/').map(encodeURIComponent).join('/');
-      const fig = el('figure'); const img = el('img', '', { src: url, alt: f.name || 'photo', loading: 'lazy' });
-      const cap = el('figcaption');
-      cap.appendChild(el('div', (f.name || 'photo') + (f.qty > 1 ? ' · ×' + f.qty : '') + (f.w ? ' · ' + f.w + '×' + f.h + ' px' : '')));
-      cap.appendChild(el('a', 'Download', { class: 'btn', href: url + '?download=' + encodeURIComponent(f.name || 'photo.jpg') }));
-      fig.appendChild(img); fig.appendChild(cap); g.appendChild(fig); n++;
-    }
-    sec.appendChild(g); $('list').appendChild(sec);
-  }
-  if (!n) $('sub').textContent = 'This order has no photos (frame only, or sent by Google Drive link).';
-})();
-</script>
-</body>
+<body><p>This page has moved to <a href="https://www.glodigitalstudio.com/files/">www.glodigitalstudio.com</a>.</p></body>
 </html>
