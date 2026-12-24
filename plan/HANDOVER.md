@@ -8,7 +8,7 @@
 
 ## Logo (owner, 24 and 25 Dec 2026)
 One official logo everywhere, never redrawn, stretched or recoloured: the full logo from the home page of www.candidcineframe.com (`brand/logo-full.png` there).
-- On this page: `ccf-logo.png` (black) on light, `ccf-logo-white.png` on dark. No slate version. `apple-touch-icon.png` is the Candid Cine Frame icon, the same as `apple-icon.png` on the website. Never a GLO icon.
+- On this page: `ccf-logo.png` (black) on light, `ccf-logo-white.png` on dark. No slate version. Icons ("bright glass" set, 25 Dec 2026), the same as on the website: `apple-touch-icon.png` for phones (`icons/app-180.png` there) and `tab-48.png` for the browser tab. Never a GLO icon.
 - When a logo file changes, raise its `?v=` in the page.
 - Typed text is always "Candid Cine Frame", three words.
 - Turned down by the owner: the small camera with C C F, and the camera with the name beside it on this page.
