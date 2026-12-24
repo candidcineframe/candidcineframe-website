@@ -526,7 +526,7 @@ function adds(P,i){if(S.group!=='digital'&&S.group!=='album')return'';const a=fe
   if(!i)return a.hours?`One team for ${a.hours} hours. Good for a short wedding.`:'';
   const b=feats(P[i-1]),L=[];
   if(a.hours>b.hours)L.push(`${a.hours-b.hours} more hours`);if(a.crew&&!b.crew)L.push('a bigger crew');if(a.two&&!b.two)L.push('two candid photographers');if(a.both&&!b.both)L.push('both families covered');
-  if(a.film&&a.film!==b.film)L.push('a '+a.film.replace(/^(Full|Short)/,x=>x.toLowerCase()).replace(' + ',', a '));if(a.drone&&!b.drone)L.push(a.crane?'drone and crane shots':'drone shots');
+  if(a.film&&a.film!==b.film)L.push(...a.film.split(' + ').map(x=>'a '+x.replace(/^(Full|Short)/,y=>y.toLowerCase())));if(a.drone&&!b.drone)L.push(a.crane?'drone and crane shots':'drone shots');
   if(a.sheets>b.sheets&&b.sheets)L.push(`${a.sheets-b.sheets} more album sheets`);if(a.frames>b.frames)L.push(b.frames?'one more frame':'a frame');
   if(!L.length)return'';const z=L.pop();return`On top of ${esc(short(P[i-1]))}: ${esc(L.length?L.join(', ')+' and '+z:z)}.`}
 function compare(P){if((S.group!=='digital'&&S.group!=='album')||P.length<2)return'';const F=P.map(feats),y=v=>v?'✓':'–';
