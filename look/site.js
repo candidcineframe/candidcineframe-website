@@ -1,4 +1,4 @@
-/* Candid Cineframe website. Films feed, moving photo columns, forms. No libraries. */
+/* Candid Cine Frame website. Films feed, moving photo columns, forms. No libraries. */
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,WA='94778889768',MAIL='vasanthan@candidcineframe.com';
@@ -40,9 +40,9 @@ const digits=s=>s.replace(/\D/g,'');
 const pf=$('#form-page');
 if(pf)pf.onsubmit=e=>{e.preventDefault();const n=$('#p-phone').value.trim(),o=$('.status',pf);
   if(digits(n).length<9){o.textContent='Please type the whole number, with the country code if you live abroad.';return}
-  send('wa',`Hello Candid Cineframe. Please send me the link to our wedding page.\nMy number on the booking: ${n}`,'',o)};
+  send('wa',`Hello Candid Cine Frame. Please send me the link to our wedding page.\nMy number on the booking: ${n}`,'',o)};
 const ef=$('#form-ask');
-if(ef){const words=()=>{const d=new FormData(ef),v=k=>(d.get(k)||'').trim();return['Hello Candid Cineframe!','',`Names: ${v('names')}`,v('date')&&`Wedding date: ${v('date')}`,v('venue')&&`Venue or city: ${v('venue')}`,`We live in: ${v('country')}`,d.getAll('events').length&&`Please cover: ${d.getAll('events').join(', ')}`,`We would like: ${v('style')}`,v('email')&&`Email: ${v('email')}`,v('phone')&&`WhatsApp: ${v('phone')}`,v('message')&&`\n${v('message')}`].filter((x,i)=>x||i===1).join('\n')};
+if(ef){const words=()=>{const d=new FormData(ef),v=k=>(d.get(k)||'').trim();return['Hello Candid Cine Frame!','',`Names: ${v('names')}`,v('date')&&`Wedding date: ${v('date')}`,v('venue')&&`Venue or city: ${v('venue')}`,`We live in: ${v('country')}`,d.getAll('events').length&&`Please cover: ${d.getAll('events').join(', ')}`,`We would like: ${v('style')}`,v('email')&&`Email: ${v('email')}`,v('phone')&&`WhatsApp: ${v('phone')}`,v('message')&&`\n${v('message')}`].filter((x,i)=>x||i===1).join('\n')};
   const ask=k=>{const o=$('.status',ef);if(!ef.reportValidity())return;if(!$('#f-email').value&&digits($('#f-phone').value).length<9){o.textContent='Please add your WhatsApp number or email, so we can reply.';$('#f-phone').focus();return}
     send(k,words(),'Wedding enquiry: '+$('#f-names').value,o)};
   ef.onsubmit=e=>{e.preventDefault();ask('wa')};$('#ask-mail').onclick=()=>ask('mail')}

@@ -1,4 +1,4 @@
-/* Candid Cineframe website. All colours are in the next lines: change them here only.
+/* Candid Cine Frame website. All colours are in the next lines: change them here only.
    Stone brown on white, picked by Vasanth on 25 Dec 2026. First value is light, second is dark. */
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#151311);--card:light-dark(#f8f6f3,#1f1c18);--card2:light-dark(#ece7df,#2b2721);--line:light-dark(#dfd8cd,#3a342c);
