@@ -450,7 +450,7 @@ async function openDate(){const tok=DR.token,was=DR.status;
   try{const d=await rpc('ccf_date_status',{p_token:tok});if(!DR||DR.token!==tok)return;
     if(d.error){DR=null;store.set('');setUrl();rerender();return}
     if(was==='load'||was==='err'){S.date=d.date;for(const k of['bride','groom','phone','venue'])if(!S[k])S[k]=d[k]||''}
-    const o=DR.only,u=DR.sure;DR={token:tok,status:d.status,replyBy:d.replyBy,only:d.only_wedding,sure:d.sure===true,order:d.order||{}};if(d.status!==was||d.only_wedding!==o||DR.sure!==u){rerender();if(was==='load'&&ordered())$('#book').scrollIntoView()}}
+    const o=DR.only,u=DR.sure;DR={token:tok,status:d.status,replyBy:d.replyBy,only:d.only_wedding,sure:d.sure===true,order:d.order||{}};if(d.status!==was||d.only_wedding!==o||DR.sure!==u){rerender();if(was==='load'&&ordered()){letGo();$('#book').scrollIntoView()}}}
   catch(e){if(DR&&DR.token===tok&&was==='load'){DR.status='err';rerender()}}
   watchDate()}
 /* look again every minute while waiting for the studio, and when the couple comes back to the page. Never while they are typing or paying. */
@@ -773,13 +773,19 @@ addEventListener('load',()=>{const L=[...document.querySelectorAll('#heroS .sl')
   setInterval(()=>{if(ok.length<L.length)return;L[n].classList.remove('on');n=(n+1)%L.length;L[n].classList.add('on')},6000)});
 
 /* ---------- load ---------- */
+/* a link such as /plan/#plan: the sections are drawn after the packages arrive, so go there then, and stay there while pictures above load late. The first touch, scroll or key press ends it. */
+let moved=false,hold=null;const letGo=()=>{moved=true;if(hold){hold.disconnect();hold=null}};
+['wheel','touchstart','pointerdown','keydown'].forEach(k=>addEventListener(k,letGo,{passive:true,once:true}));
+function goHash(){const t=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(!t||moved)return;
+  const go=()=>{const e=document.getElementById(t.id);if(e&&!moved)e.scrollIntoView({behavior:'instant',block:'start'})};go();
+  if('ResizeObserver' in window){hold=new ResizeObserver(go);hold.observe($('#app'))}}
 async function load(){
   try{
     O=await rpc('ccf_public_offer',{});O.web=O.web||{};
     if(qs.get('pkg')&&O.packages.some(p=>p.id===qs.get('pkg'))){S.pkg=qs.get('pkg');S.group=groupOf(O.packages.find(p=>p.id===S.pkg))}
     if(qs.get('style'))S.style=qs.get('style');
     const tk=qs.get('d')||store.get();if(tk){DR={token:tk,status:'load'};store.set(tk);setUrl()}
-    render();craft();if(DR)openDate();reveal();setTimeout(()=>{shown=true},2500);
+    render();craft();goHash();if(DR)openDate();reveal();setTimeout(()=>{shown=true},2500);
     $('#foot').innerHTML=`<img src="ccf-logo-slate.png" alt="" style="height:36px;margin-bottom:14px"><b>${esc(O.name||'Candid Cine Frame')}</b> · since 2004<br>${esc(O.address||'')} · showroom 118A/1 Galle Road, Colombo 06<br>WhatsApp <a href="https://wa.me/${waNum()}" target="_blank" rel="noopener">${esc(O.whatsapp||'')}</a> · <a href="https://www.instagram.com/candidcineframe/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.candidcineframe.com/" target="_blank" rel="noopener">candidcineframe.com</a>${O.notes?`<p style="margin-top:18px;font-size:13px;max-width:720px">${esc(O.notes)}</p>`:''}`;
   }catch(err){
     $('#app').innerHTML=`<div class="load">Couldn’t load our packages just now. Please message us on <a href="https://wa.me/94778889768" target="_blank" rel="noopener">WhatsApp</a> and we’ll send them straight away.</div>`;
