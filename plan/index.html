@@ -487,7 +487,7 @@ function secPkgs(q){
   const groups=GROUPS.filter(g=>g[0]==='custom'||(O.packages||[]).some(p=>groupOf(p)===g[0]));
   const feat=p=>/gold/i.test(p.name)&&!/digital/i.test(p.name);
   return`<section class="s" id="pk"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow"><span class="step">2</span>Packages</div><h2>Choose your package</h2><p>All our prices are here, with no hidden charges. Swipe to compare, tap one to choose it, then make it yours below.</p></div>
+  <div class="sh rv"><div class="eyebrow"><span class="step">2</span>Packages</div><h2>Choose your package</h2><p>Our package prices are all here to see. Swipe to compare, tap one to choose it, then make it yours below.</p></div>
   <div class="oneday rv"><b>One wedding a day</b><span>Silver, Gold or Platinum, our whole team on your day is yours alone.</span></div>
   <div class="seg" style="margin-bottom:14px">${groups.map(g=>`<button class="${S.group===g[0]?'on':''}" data-group="${g[0]}">${g[1]}</button>`).join('')}</div>
   ${guide()}
