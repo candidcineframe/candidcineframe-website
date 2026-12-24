@@ -582,7 +582,7 @@ const HON=[
   ['🎬','A film that flows like a story','We keep the important rituals and edit out the waiting, so you will enjoy watching it again and again. It is an edited film, not hours of raw footage.'],
   ['🙏','Aseervatham as its own clip','Guest blessings come as a separate clip, filmed calmly from a distance, so your guests are not held up.'],
   ['👥','Honest about crowds','We don’t film group videos any more; we take those as photos. When guests stand in front of the cameras we can’t promise every face will be seen, so we cover the key moments from more than one angle.']];
-/* only terms that are in GLO Studio settings or on this page already. Delivery days, refunds, date changes and crew numbers wait for the owner */
+/* only terms that are in GLO Studio settings or on this page already. Refunds, date changes and crew numbers wait for the owner */
 function faq(){const A=O.advance||{},E=(O.web.extras||[]),pr=E.filter(e=>+e.price>0),as=E.filter(e=>!(+e.price>0));
   return[
   ['adv','How much is the advance?',`${rs(+A.amt||50000)} reserves your date. For a photo only package it is ${+A.pct||50}% of the price. The balance is due ${O.balanceDays||14} days before the wedding.`],
@@ -591,7 +591,7 @@ function faq(){const A=O.advance||{},E=(O.web.extras||[]),pr=E.filter(e=>+e.pric
   pr.length&&['more','What do extras cost?',`<ul>${pr.map(e=>`<li>${esc(e.name)}: ${rs(e.price)}${e.unit?' per '+esc(e.unit):''}</li>`).join('')}</ul>`],
   as.length&&['out','What is priced separately?',`${as.map(e=>esc(e.name)).join(', and ')}. Add it to your quote and we will tell you the price.`],
   ['rev','Can we ask for changes to our film?','Yes. One round of corrections is included.'],
-  ['del','When will we get our photos, film and album?','It depends on when you choose your photos and your music. The sooner you choose, the sooner we can finish. Ask us for the expected dates before you book.'],
+  ['del','When will we see our film and album?','You see the first preview of your film within 60 days of your wedding day.</p><p>For the album, the 60 days start when you have chosen your photos. The sooner you choose, the sooner you see it.</p><p>After each preview, you tell us your corrections and we finish the work.'],
   ['keep','How long do you keep our files?','We keep your finished photos and film for at least 2 years. We delete the original raw files within 30 days after everything is delivered and you confirm it. Please save your own copies too.'],
   ['can','What if we need to cancel or move the date?','Please ask us for these terms before you pay the advance, so you know them first.']].filter(Boolean)}
 function secHonest(){return`<section class="s" id="faq" style="background:var(--sand)"><div class="wrap">
