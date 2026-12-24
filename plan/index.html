@@ -403,8 +403,8 @@ const drUrl=()=>location.href.replace(/[?#].*$/,'')+'?d='+encodeURIComponent(DR.
 const drFree=()=>!!DR&&DR.status==='free';
 const canAsk=()=>!!S.date&&!!client()&&S.phone.replace(/\D/g,'').length>=9;
 const todayIso=()=>{const x=new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
-/* the phone's own date picker, but always shown day first */
-const dmy=d=>d?d.split('-').reverse().join('/'):'DD/MM/YYYY';
+/* the phone's own date picker, but always shown day first, with the month as a word so a swapped day and month is easy to see */
+const dmy=d=>{const[y,m,x]=String(d||'').split('-');return x?`${+x} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}`:'DD/MM/YYYY'};
 function dateBox(){
   const st=DR&&DR.status,dt=`<b>${esc(fmtDate(S.date))}</b>`;
   if(st==='load')return'<p class="mut" style="margin:0">Opening your request…</p>';
