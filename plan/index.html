@@ -7,7 +7,7 @@
 <title>Candid Cine Frame · Your wedding photos and films</title>
 <meta name="description" content="Tamil Hindu wedding photography and films. See our work, choose your package, get an instant price and reserve your date.">
 <meta property="og:title" content="Candid Cine Frame · Your wedding photos and films">
-<meta property="og:description" content="Wedding photos and films · since 2004 · Wellawatte, Colombo">
+<meta property="og:description" content="1,000+ weddings · since 2004 · Wellawatte, Colombo">
 <meta property="og:image" content="https://www.candidcineframe.com/media/og.jpg">
 <meta name="theme-color" content="#F6F1EA">
 <link rel="icon" href="ccf-logo.png">
@@ -289,7 +289,7 @@ footer b{color:var(--ink)}footer a{color:var(--maroon)}
     <h1>Thank you for considering us</h1>
     <p class="lead">It would be our honour to witness your happiest day through our lenses.</p>
     <p class="lead2">Photos and films by a team that understands your wedding traditions.</p>
-    <ul class="stats"><li><b>Since 2004</b><span>weddings, from Wellawatte</span></li><li><b>Your own</b><span>private wedding planner</span></li></ul>
+    <ul class="stats"><li><b>1,000+</b><span>weddings covered</span></li><li><b>Since 2004</b><span>in Wellawatte, Colombo</span></li><li><b>Your own</b><span>wedding planner</span></li></ul>
     <div class="hb"><a class="cta" href="#plan">Check my date</a><a class="cta gh" href="#pk">See packages</a></div>
   </div></div>
   <span class="scrollhint" aria-hidden="true"></span>
@@ -462,7 +462,7 @@ function secWhy(){
   /* the owner's two chosen films first, then any added in Settings */
   const L=[...FILMS,...(O.web.films||[]).filter(f=>f.url).map(f=>({...f,img:f.img||thumb(f.url)}))];
   return`<section class="s why" id="why"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">Before you choose</div><h2>Five questions worth asking</h2><p>We have worked at weddings since 2004, and we know what helps the day stay calm. Whoever you choose, these are worth asking. Here are our answers.</p></div>
+  <div class="sh rv"><div class="eyebrow">Before you choose</div><h2>Five questions worth asking</h2><p>After more than 1,000 weddings, we know what helps the day stay calm. Whoever you choose, these are worth asking. Here are our answers.</p></div>
   ${asks(0,1)}
   ${reel('photos','See the real quality','Our own photos, from real weddings and couple shoots.',`<div class="strip" tabindex="0" role="group" aria-label="Wedding photos">${SHOTS.map(([f,alt,w,h])=>`<img loading="lazy" src="${PH}${f}.webp" width="${w}" height="${h}" alt="${alt}">`).join('')}</div>`)}
   ${asks(1,3)}
@@ -672,7 +672,7 @@ function craft(){
   <details class="det"><summary><div>Sound<small>Your vows and voices, clearly</small></div><span class="pl">+</span></summary><div class="body"><p>Wireless microphones and a separate sound recorder capture the priest, the vows, the speeches and the nadaswaram, so your film carries your own voices, not just music.</p></div></details>
   <details class="det"><summary><div>Crew communication<small>Cameras ready before the next ritual</small></div><span class="pl">+</span></summary><div class="body"><p>Our crew wear wireless headsets, so the lead can move cameras before the next ritual begins. That helps us be in position before the thali is tied.</p></div></details>
   <details class="det"><summary><div>Safety of your photos &amp; films<small>Two cards, two backups</small></div><span class="pl">+</span></summary><div class="body"><div class="safe"><div><b>Photos on two cards</b>The full-quality RAW file goes to one card and a JPEG copy to the other. If the RAW card fails we still have the JPEG, which is a good picture with less room for editing.</div><div><b>Film on two cards</b>On your wedding day, we record your film to two cards at the same time.</div><div><b>Double backup</b>After the wedding, everything is copied to two separate drives.</div><div><b>Timecode sync</b>Matching timecode on our cameras helps us line up the angles in the edit.</div></div></div></details>
-  <details class="det"><summary><div>Our story<small>Wellawatte, Colombo, since 2004</small></div><span class="pl">+</span></summary><div class="body"><p>We started in 2004 in Wellawatte and began filming weddings in 2013. We were among the first in Sri Lankan Tamil weddings to shoot on Sony cinema-style cameras with Zeiss Loxia manual lenses, and we have always shot weddings like a film production. In 2026 we became Candid Cine Frame: same people, same care, a new name.</p></div></details>`}
+  <details class="det"><summary><div>Our story<small>Wellawatte, Colombo, since 2004</small></div><span class="pl">+</span></summary><div class="body"><p>We started in 2004 in Wellawatte and began filming weddings in 2013. We were among the first in Sri Lankan Tamil weddings to shoot on Sony cinema-style cameras with Zeiss Loxia manual lenses, and we shoot weddings like a film production. Our teams have covered weddings in Colombo, Jaffna, Batticaloa and Kandy, and in India and Malaysia. In 2026 we became Candid Cine Frame: same people, same care, a new name.</p></div></details>`}
 
 /* ---------- render ---------- */
 function render(){
