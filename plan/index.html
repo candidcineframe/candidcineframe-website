@@ -449,6 +449,7 @@ function moments(){const W=O.web.moments||{};
   return(S.style&&(W[S.style]||MOMENTS[S.style]))||J}
 /* what we want couples to remember when they compare quotes: a question for every studio, and our answer */
 const WHY=[
+  ['Who will be with us on the day?','Vasanth goes to one wedding a day.','Vasanth leads our team and covers only one wedding a day in person. If that place is taken on your date, we tell you before you book, and our trained team covers your wedding only if you are happy with that. The editing stays under our care.'],
   ['Will you stop or direct our rituals?','No. The rituals are yours.','Your moments stay real. We know the usual order, and our crew talk on wireless headsets, so our cameras are ready when it happens. We guide you for the portraits.'],
   ['Where will your lights stand?','Well back.','We use small, cool LED lights and position them carefully, to keep your mandapam decoration in view.'],
   ['Do you record our film to two cards at the same time?','Yes, for your ceremony.','If one card fails, the other still has it. Your photos go to two cards as well, and after the wedding we make two backup copies. If we can see a risk, we plan for it. We take extra care to protect your wedding memories.'],
@@ -460,11 +461,12 @@ function secWhy(){
   /* the owner's two chosen films first, then any added in Settings */
   const L=[...FILMS,...(O.web.films||[]).filter(f=>f.url).map(f=>({...f,img:f.img||thumb(f.url)}))];
   return`<section class="s why" id="why"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">Before you choose</div><h2>Four questions worth asking</h2><p>We have filmed and photographed weddings for years, and we know what helps the day stay calm. Whoever you choose, these are worth asking. Here are our answers.</p></div>
+  <div class="sh rv"><div class="eyebrow">Before you choose</div><h2>Five questions worth asking</h2><p>We have filmed and photographed weddings for years, and we know what helps the day stay calm. Whoever you choose, these are worth asking. Here are our answers.</p></div>
+  ${asks(0,1)}
   ${reel('photos','See the real quality','Our own photos, from real weddings and couple shoots.',`<div class="strip" tabindex="0" role="group" aria-label="Wedding photos">${SHOTS.map(([f,alt,w,h])=>`<img loading="lazy" src="${PH}${f}.webp" width="${w}" height="${h}" alt="${alt}">`).join('')}</div>`)}
-  ${asks(0,2)}
+  ${asks(1,3)}
   ${reel('work','Watch our films','You will watch yours on a phone today, and on a big screen with your children in 15 years. We film for both.',`<div class="films${L.length<3?' two':''}">${L.map(f=>`<button class="fm" data-film="${esc(f.url)}"><div class="th">${f.img?`<img loading="lazy" src="${esc(f.img)}" alt="">`:''}<span class="play"></span>${f.dur?`<span class="dur">${esc(f.dur)}</span>`:''}</div><b>${esc(f.title||'Wedding film')}</b><small>${esc([f.venue,f.note].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`)}
-  ${asks(2,4)}
+  ${asks(3,5)}
   <div class="links"><a class="cta" href="https://www.instagram.com/candidcineframe/" target="_blank" rel="noopener">More on Instagram ↗</a><a class="cta" href="https://www.candidcineframe.com/" target="_blank" rel="noopener">candidcineframe.com ↗</a></div>
   <p class="sm" style="margin-top:14px;color:#E3DED6">Want to hold the albums and see the films on our 4K screen? Visit our showroom at 118A/1 Galle Road, Wellawatte.</p>
   </div></section>`}
