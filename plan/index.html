@@ -4,9 +4,9 @@
 <link rel="canonical" href="https://www.candidcineframe.com/plan/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Candid Cine Frame · Plan your wedding</title>
+<title>Candid Cine Frame · Your wedding photos and films</title>
 <meta name="description" content="Tamil Hindu wedding photography and films. See our work, choose your package, get an instant price and reserve your date.">
-<meta property="og:title" content="Candid Cine Frame · Plan your wedding">
+<meta property="og:title" content="Candid Cine Frame · Your wedding photos and films">
 <meta property="og:description" content="1,000+ weddings · since 2004 · one wedding a day · Wellawatte, Colombo">
 <meta property="og:image" content="https://www.candidcineframe.com/media/og.jpg">
 <meta name="theme-color" content="#F6F1EA">
@@ -49,7 +49,8 @@ h1,h2,h3{font-family:var(--d);font-weight:500;margin:0;letter-spacing:-.01em;lin
 @media(max-aspect-ratio:1/1){.hero .sl:first-child{background-image:url(photos/hero-tall-1.webp)}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(51,65,78,.25) 0%,rgba(51,65,78,0) 30%,rgba(60,78,94,.62) 62%,rgba(51,65,78,.92) 100%)}
 .hero .in{text-shadow:0 1px 14px rgba(41,53,64,.55);position:relative;z-index:2;padding:0 0 calc(46px + env(safe-area-inset-bottom));width:100%}
-.hero h1{font-size:clamp(44px,9vw,96px);font-weight:500;max-width:11ch}
+.hero h1{font-size:clamp(38px,5vw,64px);font-weight:500;max-width:13ch}
+.hero p.lead2{margin:8px 0 0;font-size:14px;color:#F3EEE6}
 .hero p.lead{font-size:clamp(17px,2.2vw,21px);color:#F3EEE6;max-width:560px;margin:16px 0 0}
 .stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 0;padding:0;list-style:none}
 .stats li{display:flex;flex-direction:column}
@@ -63,15 +64,13 @@ section .cta:not(.dark):not(.maroon),.card .cta:not(.dark):not(.maroon){backgrou
 .scrollhint:after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;background:#fff;border-radius:2px;animation:sh 1.8s infinite}
 @keyframes sh{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 
-/* promise band */
-.promise{background:var(--pale);color:var(--ink);padding:64px 0}
-.promise .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
-@media(max-width:820px){.promise .grid{grid-template-columns:1fr;gap:24px}}
-.promise h2{font-size:clamp(36px,6vw,60px);color:var(--ink)}.promise h2 em{color:var(--maroon)}
-.promise p{color:var(--mute);font-size:18px;margin:14px 0 0}
-.ptiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pt{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.pt:first-child{grid-column:span 2}.pt b{display:block;font:500 26px var(--d);color:var(--maroon)}.pt span{font-size:14.5px;color:var(--mute)}
+/* five questions */
+.why{background:var(--wine);color:#fff}
+.why .eyebrow{color:#E3CFA4}.why .sh h2{color:#fff;max-width:15ch}.why .sh p{color:#E3DED6}
+.asks{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.2)}
+.asks li{display:grid;grid-template-columns:1fr 1.1fr;gap:4px 40px;align-items:center;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.asks .q{font-size:21px;color:#E3DED6}.asks .a b{display:block;font:500 clamp(34px,5vw,50px)/1.1 var(--d)}.asks .a span{display:block;margin-top:6px;font-size:16px;color:#E3DED6}
+@media(max-width:700px){.asks li{grid-template-columns:1fr;padding:20px 0}.asks .q{font-size:16px}}
 
 /* sections */
 section.s{padding:72px 0}
@@ -98,17 +97,24 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 
 /* ceremony moments timeline */
 .film-line{position:relative;margin-top:8px}
-.moments{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 22px 14px;margin:0 -22px;scrollbar-width:none}
+.moments{display:flex;gap:12px;overflow-x:auto;scroll-padding:0 22px;scroll-snap-type:x proximity;padding:6px 22px 14px;margin:0 -22px;scrollbar-width:none}
 .moments::-webkit-scrollbar{display:none}
 .mo{flex:none;scroll-snap-align:start;width:170px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;position:relative}
 .mo .n{font:600 12px var(--f);color:var(--gold);letter-spacing:.1em}
 .mo b{display:block;font:500 21px/1.1 var(--d);margin-top:6px}
 .mo small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
 .mo.key{background:var(--maroon);border-color:var(--maroon);color:#fff}.mo.key small{color:#E7EDF2}.mo.key .n{color:#F1E7D6}
-.quote-line{font:italic 500 clamp(24px,3.6vw,34px)/1.2 var(--d);color:var(--maroon);margin:22px 0 0;max-width:760px}
+.planr{background:var(--wine);color:#fff;border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr 1.35fr;gap:34px 48px}
+.plt h3{font:500 clamp(34px,4.6vw,50px)/1.1 var(--d);margin:0 0 14px}.plt p{margin:0 0 12px;color:#EDE8E0;font-size:17px}
+.plf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}.plf b{display:block;font:500 21px/1.2 var(--d)}.plf span{display:block;margin-top:5px;color:#E3DED6;font-size:15px}
+@media(max-width:860px){.planr{grid-template-columns:1fr;padding:26px 22px}}@media(max-width:560px){.plf{grid-template-columns:1fr;gap:18px}}
+.jh{font:500 clamp(28px,4vw,40px)/1.15 var(--d);margin:44px 0 16px}
+.order{margin-top:44px}.order h3{font:500 clamp(28px,4vw,40px)/1.15 var(--d);margin:0 0 8px}.order>p.mut:first-of-type{max-width:620px;margin:0 0 20px}
+.mrow{min-width:0;margin-top:22px}.mrow h4{font:600 15px var(--f);color:var(--ink);margin:0 0 6px}
+@media(min-width:900px){.homes{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.homes .moments{flex-wrap:wrap;overflow:visible;padding-right:0;margin-right:0}.homes .mo{width:calc(50% - 6px)}}
 
 /* films */
-.films{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 18px;margin:0 -22px;scrollbar-width:none}
+.films{display:flex;gap:16px;overflow-x:auto;scroll-padding:0 22px;scroll-snap-type:x mandatory;padding:4px 22px 18px;margin:0 -22px;scrollbar-width:none}
 .films::-webkit-scrollbar{display:none}
 .fm{flex:none;scroll-snap-align:start;width:min(78vw,380px);border:0;padding:0;background:none;text-align:left;cursor:pointer}
 .fm .th{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--wine) center/cover no-repeat;box-shadow:0 14px 34px rgba(20,10,10,.18)}
@@ -116,17 +122,24 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 .fm .play{position:absolute;z-index:2;left:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center}
 .fm .play:before{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
 .fm .dur{position:absolute;z-index:2;right:14px;bottom:18px;color:#fff;font:600 13px var(--f)}
-.fm .near{position:absolute;z-index:2;left:14px;top:14px;background:#F6F1EA;color:var(--ink);font:700 11px var(--f);letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:4px 8px}
 .fm b{display:block;font:500 24px var(--d);margin-top:12px}.fm small{color:var(--mute);font-size:14px}
 
-/* photo mosaic */
-.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;grid-auto-flow:dense;gap:10px;margin-top:22px}
-.mosaic div{border-radius:18px;background:var(--sand) center/cover no-repeat}
-.mosaic .w{grid-column:span 2}.mosaic .t{grid-row:span 2}
-@media(max-width:620px){.mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:135px}}
+/* scrolling photos and films, between the points */
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 22px;margin:0 -22px;scroll-padding:0 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:none;height:clamp(300px,42vw,440px);width:auto;max-width:86vw;object-fit:cover;border-radius:18px;scroll-snap-align:start;background:rgba(255,255,255,.08)}
+.reel{min-width:0;padding:34px 0 38px;border-bottom:1px solid rgba(255,255,255,.2)}
+.reel .top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.reel h3{font:500 clamp(26px,3.6vw,36px)/1.15 var(--d);color:#fff;margin:0}.reel .top p{margin:6px 0 0;color:#E3DED6;font-size:15.5px}
+.reel .nav{display:flex;gap:8px;flex:none}.reel .nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:18px;cursor:pointer}
+@media(hover:none){.reel .nav{display:none}}
+.why .fm{color:#fff;width:min(68vw,300px)}.why .fm small{color:#E3DED6}.fm .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.why .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.why .links .cta{margin:0;background:none;border:1px solid rgba(255,255,255,.45);color:#fff}
+@media(min-width:700px){.films.two .fm{flex:1 1 0;width:auto}.films.two .th{aspect-ratio:1/1}.reel:has(.films.two) .nav{display:none}}
+.asks+.reel{border-top:0}.reel+.asks{border-top:0}
 
 /* packages */
-.pkgs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 22px 20px;margin:0 -22px;scrollbar-width:none}
+.pkgs{display:flex;gap:16px;overflow-x:auto;scroll-padding:0 22px;scroll-snap-type:x mandatory;padding:8px 22px 20px;margin:0 -22px;scrollbar-width:none}
 .pkgs::-webkit-scrollbar{display:none}
 .pkg{flex:none;scroll-snap-align:start;width:min(82vw,320px);position:relative;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:22px;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
 .pkg:hover{box-shadow:0 14px 34px rgba(20,10,10,.08)}
@@ -143,6 +156,14 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 .pkg li:before{content:"";position:absolute;left:2px;top:13px;width:12px;height:7px;border-left:2px solid var(--maroon);border-bottom:2px solid var(--maroon);transform:rotate(-45deg)}
 .pkg .ck{position:absolute;top:18px;right:18px;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-size:15px}
 .pkg.on .ck{background:var(--green);border-color:var(--green)}
+.guide{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px}.guide h3{font-size:26px;margin-bottom:14px}
+.gos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.go{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;font-size:15px}.go.on{border-color:var(--maroon);background:var(--pale)}
+.go b{display:block;font:500 21px/1.2 var(--d);margin-bottom:4px}.go span,.go small{display:block}.go small{color:var(--mute);font-size:14px;margin-top:3px}
+.guide table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}.guide th{font:600 13px var(--f);color:var(--mute);text-align:right;padding:6px 0}.guide td{border-top:1px solid var(--line);padding:7px 0 7px 8px;text-align:right;vertical-align:top;white-space:nowrap}
+.guide th:first-child,.guide td:first-child{text-align:left;padding-left:0;white-space:normal}.guide td small{display:block;color:var(--mute);font-size:13px}
+.words{margin:14px 0}.words h3{font-size:26px;margin-bottom:8px}.det.nt{border-color:var(--line)}.det.nt:last-child{border-bottom:1px solid var(--line)}.det.nt summary{font-size:20px;line-height:1.25;padding:14px 0}.det.nt summary small{font-size:14px}
+.det.nt .body{padding-bottom:16px;max-width:680px}.det.nt p{margin:0 0 10px}.det.nt ul{margin:0 0 10px;padding-left:20px}.det.nt li{margin-bottom:6px}
 .oneday{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;background:var(--goldsoft);border-radius:18px;padding:14px 18px;margin:6px 0 18px;color:var(--ink)}
 .oneday b{font:500 24px var(--d);white-space:nowrap}
 
@@ -167,7 +188,7 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 .note{background:var(--goldsoft);border-radius:14px;padding:12px 15px;font-size:14.5px;color:var(--ink);margin-top:14px}
 
 /* honest promises */
-.hon{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.hon{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
 .ho{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .ho .ic{width:44px;height:44px;border-radius:14px;background:var(--pale);display:grid;place-items:center;color:var(--maroon);font-size:21px;margin-bottom:14px}
 .ho b{display:block;font:500 25px/1.1 var(--d)}.ho p{margin:8px 0 0;color:var(--mute);font-size:15.5px}
@@ -203,14 +224,9 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 .drop.ok{border-style:solid;border-color:var(--green);background:#EEF8F1}
 .drop img{width:64px;height:64px;object-fit:cover;border-radius:12px}
 .err{color:#B3261E;font-size:14.5px;margin-top:10px}
-/* free / busy dates */
-.avl{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.avl .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.dy{border:1px solid var(--line);background:var(--ivory);border-radius:12px;padding:6px 0;min-height:52px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.dy small{font-size:11.5px;color:var(--mute)}.dy b{font-size:17px}
-.dy.bz{background:var(--sand);color:var(--mute);text-decoration:line-through}
-.dy.on{background:var(--maroon);border-color:var(--maroon);color:#fff}.dy.on small{color:#E7EDF2}.dy.on.bz{background:#8B97A2;text-decoration:none}
-.avl p{margin:12px 0 0;font-size:15.5px}.avl p.ok{color:var(--green)}.avl p.no{color:var(--ink)}.avl p a{color:var(--maroon);font-weight:600}
+/* date request */
+.drs h3{font-size:clamp(28px,5vw,38px);margin:10px 0 8px}.drs p{margin:0 0 12px;max-width:620px}
+.drb{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.drb .cta{margin:0}
 /* short videos */
 .pvid{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:var(--maroon);font-weight:700;font-size:15px}
 .pvid:before{content:"";width:0;height:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
@@ -254,34 +270,25 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 footer{background:var(--sand);color:var(--mute);padding:46px 0 130px;font-size:14.5px}
 footer b{color:var(--ink)}footer a{color:var(--maroon)}
 .load{padding:90px 0;text-align:center;color:var(--mute)}
-@media print{.bar,.sum,.hero,.promise,section.s:not(#book),.craft,footer{display:none!important}}
+@media(max-width:560px){.hero .stats{flex-wrap:nowrap;gap:16px}.hero .stats b{font-size:20px;white-space:nowrap}.hero .stats span{font-size:11.5px}}
+@media(max-width:560px) and (max-height:720px){.hero h1{font-size:34px}.hero p.lead2{display:none}.hero .stats{margin:14px 0}}
+@media print{.bar,.sum,.hero,section.s:not(#book),.craft,footer{display:none!important}}
 </style>
 </head>
 <body>
-<header class="bar" id="bar"><div class="wrap"><img class="lg1" src="ccf-logo-white.png" alt="Candid Cine Frame"><img class="lg2" src="ccf-logo-slate.png" alt="Candid Cine Frame"><span class="sp"></span><a class="pill" href="#plan">Plan my wedding</a></div></header>
+<header class="bar" id="bar"><div class="wrap"><img class="lg1" src="ccf-logo-white.png" alt="Candid Cine Frame"><img class="lg2" src="ccf-logo-slate.png" alt="Candid Cine Frame"><span class="sp"></span><a class="pill" href="#plan">Check my date</a></div></header>
 
 <section class="hero" id="top">
   <div id="heroS" aria-hidden="true"><div class="sl on"></div><div class="sl"></div><div class="sl"></div></div>
   <div class="in"><div class="wrap">
-    <h1>Plan your wedding</h1>
-    <p class="lead">Photos and films of every moment that matters, by a team that knows every ritual. From the team behind GLO Digital.</p>
+    <h1>Thank you for considering us</h1>
+    <p class="lead">It would be our honour to witness your happiest day through our lenses.</p>
+    <p class="lead2">Photos and films by a team that knows every ritual.</p>
     <ul class="stats"><li><b>1,000+</b><span>weddings covered</span></li><li><b>Since 2004</b><span>in Wellawatte, Colombo</span></li><li><b>One</b><span>wedding a day</span></li></ul>
-    <a class="cta" href="#plan">Plan my wedding &amp; see my price</a>
+    <a class="cta" href="#plan">Check my date &amp; see prices</a>
   </div></div>
   <span class="scrollhint" aria-hidden="true"></span>
 </section>
-
-<section class="promise"><div class="wrap grid">
-  <div class="rv"><div class="eyebrow">Our promise</div><h2>One wedding a day.<br><em>Your day is ours alone.</em></h2>
-    <p>We never take two weddings on the same day. Whichever package you choose, the whole team on your day is there for you only.</p></div>
-  <div class="ptiles rv">
-    <div class="pt"><b>Photos</b><span>Natural candid photos of the real moments, and guided bridal and couple portraits.</span></div>
-    <div class="pt"><b>Film</b><span>4K cinema cameras, prime lenses and proper sound, not phone-style shooting.</span></div>
-    <div class="pt"><b>Rituals</b><span>Jaffna, Colombo, Indian, Iyer and more. We know what comes next.</span></div>
-    <div class="pt"><b>Light</b><span>Small LED lights, kept back so your mandapam decoration stays clear.</span></div>
-    <div class="pt"><b>Safe</b><span>Two memory cards in every camera and a double backup the same day.</span></div>
-  </div>
-</div></section>
 
 <main id="app"><div class="load">Loading…</div></main>
 
@@ -321,23 +328,24 @@ const STYLES=[
 const J=['Groom’s arrival|The Tolan’s welcome, garland and arati','Ganapathi puja|The coconut breaks, the ceremony begins','Navadhanyam|Nine grains, the ladies’ arati','Kappu|The yellow thread on his hand','Bride’s entry|With the Tholi and her parents','Kanyadhanam|Her parents give her hand','Thali blessings|The thali goes round for blessings','Koorai saree|The groom’s gift; she returns in it','★Thali tying|At the auspicious time, from every angle','Kumkum &amp; garlands|Her first kumkum as his wife','Paal-pazham|Milk and banana, three times each','Metti on the ammi|The toe ring on the grinding stone','Ring game|Who finds the ring in the pot?','Parents’ blessings|Often the most emotional moment','Final arati|The rituals are complete'];
 const IND=['Groom’s arrival|Welcome, garland and arati','Ganesh puja|The ceremony begins','Pandakal|The ladies plant the sacred branch','Kumbam arati|Lamp, grains and betel leaves','Navadhanyam|Nine grains for a good life','Kappu|The yellow thread','Bride’s entry|With her family','Kanyadhanam|Her parents give her hand','Thali blessings|Blessed by the guests','Saree change|She returns in the groom’s saree','★Thali tying|Seated on her father’s lap','Kumkum &amp; garlands|Her first kumkum as his wife','Paal-pazham|Milk and banana','Metti &amp; ammi|Toe ring on the grinding stone','Blessings &amp; arati|Parents and elders bless them'];
 const IYER=['Groom’s arrival|Welcome with nadaswaram','Ganapathi puja|The ceremony begins','Kasi Yatra|The pretend journey and the umbrella','Maalai maatral|Garlands exchanged three times','Oonjal|The swing and the coloured rice balls','Kanyadhanam|Her father gives her hand','Koorai saree|She returns in the nine-yard saree','★Mangalya dharanam|The thali tied at the Muhurtham','Saptapadi|Seven steps around the fire','Ammi &amp; Arundhati|The grinding stone and the star','Komatha puja|The cow’s blessing','Paal-pazham|Milk and banana','Blessings|Elders bless the couple'];
+/* the homes follow the style of wedding (owner, 24 Dec 2026): [bride's home, groom's home] */
+const HOME_J=[['Parents’ blessing|Her father and mother wish her well','Family photos|With everyone at home','The Tholi arrives|She joins the bride','Leaving for the hall|Together with her family'],['Paal Arugu|The blessing with milk and arugu grass']];
+const HOME_I=[['Penn Azhaippu|The bride is invited and welcomed'],['Mappillai Azhaippu|The groom is invited and welcomed']];
+const HOMES={indian:HOME_I,upcountry:HOME_I,iyer:HOME_I};
+const AFTER=['Aseervatham|Guests bless the couple','Group photos|Family and friends with the couple'];
 const MOMENTS={jaffna:J,colombo:J,batticaloa:J,indian:IND,upcountry:IND,iyer:IYER};
 const FILMS=[
-  {title:'Vicash & Thivany',venue:'ITC Ratnadipa, Colombo',note:'Next-day edit',dur:'3:23',url:M+'films/vicash-thivany-nde.mp4',img:M+'photos/story-vicash-thivany.webp'},
   {title:'Seyon & Ashi',venue:'Temple wedding, Sri Lanka',dur:'1:46',url:M+'films/seyon-ashi.mp4',img:M+'photos/story-seyon-ashi.webp'},
-  {title:'AK Kalyanam',venue:'Tamil Hindu wedding',dur:'2:10',url:M+'films/ak-kalyanam.mp4',img:M+'photos/story-ak-kalyanam.webp'},
-  {title:'Arjun & Barbora',venue:'Bentota',note:'Australia to Sri Lanka',dur:'2:38',url:M+'films/arjun-barbora.mp4',img:M+'photos/story-arjun-barbora.webp'},
-  {title:'Harthihan & Tishani',venue:'Cinnamon Grand, Colombo',note:'Reception',dur:'0:34',url:M+'films/harthihan-tishani.mp4',img:M+'photos/story-harthihan-tishani.webp'},
-  {title:'Ashwini',venue:'Bridal portrait',dur:'0:38',url:M+'films/ashwini.mp4',img:M+'photos/story-ashwini.webp'}];
+  {title:'Vicash & Thivany',venue:'ITC Ratnadipa, Colombo',note:'Next-day edit',dur:'3:23',url:M+'films/vicash-thivany-nde.mp4',img:M+'photos/story-vicash-thivany.webp'}];
 const GEAR=[['01_canon_eos_c400','Canon EOS C400','Cinema camera'],['02_canon_eos_c80','Canon EOS C80','Cinema camera'],['04_canon_eos_r5','Canon EOS R5','Photo camera'],['09_canon_rf_85_f12','RF 85mm f/1.2','Portrait lens'],['13_zeiss_milvus_85_f14','Zeiss Milvus 85','Manual prime'],['06_canon_rf_70_200_f28_z','RF 70–200 f/2.8','Candid from afar'],['20_hollyland_lark_max_2','Hollyland Lark Max 2','Wireless mics'],['25_zoom_h5studio_recorder','Zoom H5studio','Sound recorder'],['16_hollyland_solidcom_c1_pro_6s','Solidcom C1 Pro','Crew headsets'],['28_amaran_300c_rgbww','Amaran 300c','LED light'],['29_aputure_light_dome_iii','Aputure Light Dome','Soft light'],['23_kessler_cineslider_5ft','Kessler CineSlider','Smooth moves'],['21_kessler_pocket_jib_pro','Kessler Pocket Jib','Crane shots']];
 
 /* ---------- packages ---------- */
 const groupOf=p=>p.group||(/^po/i.test(p.id)?'photo':/^vo/i.test(p.id)?'video':p.album?'album':'digital');
-const GROUPS=[['album','With album'],['digital','Digital only'],['photo','Photo only'],['video','Video only'],['custom','Build your own']];
+const GROUPS=[['digital','Digital only'],['album','With album'],['photo','Photo only'],['video','Video only'],['custom','Build your own']];
 const nice=n=>String(n).replace(/\s*\((photo only|video)\)\s*/i,'').replace(/^PO\b/,'Photo').replace(/^VO\b/,'Video');
 /* weddings only: leave other functions out of package text */
 const tidy=t=>String(t).replace(/\b(birthday|puberty ceremony|saree ceremony)\s*(·\s*|$)/ig,'').replace(/^registration/,'Registration');
-const defGroup=()=>'album';
+const defGroup=()=>(GROUPS.find(g=>(O.packages||[]).some(p=>groupOf(p)===g[0]))||['custom'])[0];
 const xp=id=>+(((O.web.extras||[]).find(e=>e.id===id)||{}).price)||0;
 function feat(p){const t=String(p.includes||'');return{photo:p.photo!==false,video:!!p.video,album:!!p.album,sheets:+p.sheets||0,hours:+((t.match(/(\d+)\s*hours?/i)||[])[1])||0,
   two:/two candid/i.test(t),hl:!!p.video&&/highlight/i.test(t),groom:/groom|both covered/i.test(t),drone:/drone/i.test(t)}}
@@ -382,44 +390,87 @@ const styleName=()=>((STYLES.find(x=>x.id===S.style)||{}).name)||'';
 /* ---------- sections ---------- */
 function secEvent(){
   return`<section class="s" id="plan"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow"><span class="step">1</span>Your wedding</div><h2>Tell us about your day</h2><p>Pick your tradition. Your photos, your film and your timeline are planned around it.</p></div>
-  <div class="styles">${styles().map(s=>`<button class="style${S.style===s.id?' on':''}" data-style="${esc(s.id)}" aria-pressed="${S.style===s.id}"><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></button>`).join('')}</div>
-  <div class="card" style="margin-top:10px"><div class="g2">
-    <label class="f">Date<input type="date" id="fd" value="${esc(S.date)}"></label>
-    <label class="f">Venue or town<input id="fv" value="${esc(S.venue)}" placeholder="e.g. Vajira Pillaiyar Kovil, Colombo"></label>
-  </div>${availBox()}</div></div></section>`}
-/* free / busy dates (ccf_public_busy: dates only, no names). If the check is not available, nothing is shown. */
-function availBox(){const A=S.av;if(!S.date||!A||A.d!==S.date||A.st==='err')return'';
-  if(A.st==='wait')return`<div class="avl mut">Checking ${esc(fmtDate(S.date))}…</div>`;
-  const busy=new Set(A.busy),day=k=>{const x=new Date(S.date+'T00:00');x.setDate(x.getDate()+k);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
-  const ks=[-3,-2,-1,0,1,2,3].map(day),free=!busy.has(S.date);
-  return`<div class="avl"><div class="days">${ks.map(k=>{const x=new Date(k+'T00:00');return`<button class="dy${k===S.date?' on':''}${busy.has(k)?' bz':''}" data-day="${k}" aria-label="${esc(fmtDate(k))}${busy.has(k)?', booked':', free'}"><small>${x.toLocaleDateString('en-GB',{weekday:'short'})}</small><b>${x.getDate()}</b></button>`}).join('')}</div>
-  <p class="${free?'ok':'no'}">${free?`Good news: <b>${esc(fmtDate(S.date))}</b> is free right now. It is held for you once you reserve.`:`We already have a wedding on <b>${esc(fmtDate(S.date))}</b>. <a href="${waLink('Hi, is there any chance you are free on '+fmtDate(S.date)+'?')}" target="_blank" rel="noopener">Message us</a> and we will check, or pick a free day nearby.`}</p></div>`}
-async function checkDate(){const d=S.date;if(!d){S.av=null;return}S.av={d,st:'wait'};rerender();
-  try{const x=new Date(d+'T00:00');const f=new Date(x);f.setDate(f.getDate()-3);const t=new Date(x);t.setDate(t.getDate()+3);const iso=y=>y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
-    const L=await rpc('ccf_public_busy',{p_from:iso(f),p_to:iso(t)});if(S.date===d)S.av={d,st:'ok',busy:(L||[]).map(String)}}
-  catch(e){if(S.date===d)S.av={d,st:'err'}}rerender()}
+  <div class="sh rv"><div class="eyebrow"><span class="step">1</span>Your date</div><h2>${DR?'Your wedding date':'When is your wedding?'}</h2>${DR?'':'<p>Tell us your date first. We check it and answer here on this page, within 1 hour.</p>'}</div>
+  <div class="card" id="dateCard" aria-live="polite">${dateBox()}</div></div></section>`}
+/* date request: the couple asks once, the studio (or after 1 hour the app) answers, and only this link shows the answer */
+let DR=null,drErr='',drBusy=false,drT=0;
+const drUrl=()=>location.href.replace(/[?#].*$/,'')+'?d='+encodeURIComponent(DR.token);
+const drFree=()=>!!DR&&DR.status==='free';
+const canAsk=()=>!!S.date&&!!client()&&S.phone.replace(/\D/g,'').length>=9;
+const todayIso=()=>{const x=new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+function dateBox(){
+  const st=DR&&DR.status,dt=`<b>${esc(fmtDate(S.date))}</b>`;
+  if(st==='load')return'<p class="mut" style="margin:0">Opening your request…</p>';
+  if(st==='err')return`<p style="margin:0 0 14px">We couldn’t open your request just now. Please check your internet and try again.</p><button class="cta maroon" data-dr="retry">Try again</button>`;
+  if(st==='waiting'){const by=new Date(DR.replyBy),late=by<=new Date();
+    return`<div class="drs"><span class="badge a">Checking</span><h3>${esc(fmtDate(S.date))}</h3>
+    <p>Thank you${S.bride||S.groom?', '+esc(client()):''}. We are checking this date for you. ${late?'Our answer will show here in a moment.':`Our answer will be here by <b>${by.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit',hour12:true})}</b>.`}</p>
+    <p class="mut">Save your private link and open it again to see the answer. Meanwhile, have a look at our photos and packages below.</p>
+    <div class="drb"><a class="cta maroon" href="https://wa.me/?text=${encodeURIComponent('Our wedding date request – Candid Cine Frame\n'+drUrl())}" target="_blank" rel="noopener">Save link on WhatsApp</a><button class="cta dark" data-copy="${esc(drUrl())}">Copy link</button></div></div>`}
+  if(st==='free')return`<div class="drs"><span class="badge g">✓ Free</span><h3>${esc(fmtDate(S.date))}</h3><p>Good news, we are free on your date and would love to be there. Choose your package next. The date becomes yours when you reserve it.</p><div class="drb"><a class="cta maroon" href="#pk">Choose your package</a></div></div>`;
+  if(st==='booked')return`<div class="drs"><span class="badge g">✓ Reserved</span><h3>${esc(fmtDate(S.date))}</h3><p>This date is reserved for you. Your planner link has everything from here.</p></div>`;
+  if(st==='taken'||st==='gone')return`<div class="drs"><span class="badge a">Not available</span><h3>${esc(fmtDate(S.date))}</h3><p>${st==='gone'?`We are sorry, ${dt} has just been reserved.`:`We are sorry, we are not free on ${dt}.`} If your date can move, ask us about another one.</p><div class="drb"><button class="cta maroon" data-dr="new">Ask about another date</button><a class="cta dark" href="${waLink('Hi, we asked about '+fmtDate(S.date)+' for our wedding. Can you help us?')}" target="_blank" rel="noopener">Message us</a></div></div>`;
+  return`<div class="g2">
+    <label class="f">Wedding date<input type="date" id="fd" min="${todayIso()}" value="${esc(S.date)}"></label>
+    <label class="f">Venue or town (optional)<input id="fv" value="${esc(S.venue)}" placeholder="e.g. Vajira Pillaiyar Kovil, Colombo"></label>
+    <label class="f">Bride’s name<input data-k="bride" value="${esc(S.bride)}" autocomplete="off"></label>
+    <label class="f">Groom’s name<input data-k="groom" value="${esc(S.groom)}" autocomplete="off"></label>
+    <label class="f" style="grid-column:1/-1">WhatsApp number<input data-k="phone" type="tel" inputmode="tel" value="${esc(S.phone)}" placeholder="+94 77 … or +971 …" autocomplete="tel"></label></div>
+  ${drErr?`<div class="err" role="alert">${esc(drErr)}</div>`:''}
+  <button class="cta maroon" id="askDate" data-dr="ask" style="margin-top:18px;width:100%;justify-content:center" ${canAsk()&&!drBusy?'':'disabled'}>${drBusy?'Sending…':'Check my date'}</button>
+  <p class="mut sm" style="margin:10px 0 0">You only fill this in once.</p>`}
+const store={get(){try{return localStorage.getItem('ccfDate')||''}catch(e){return''}},set(v){try{v?localStorage.setItem('ccfDate',v):localStorage.removeItem('ccfDate')}catch(e){}}};
+function setUrl(){const u=new URL(location.href);if(DR&&DR.token)u.searchParams.set('d',DR.token);else u.searchParams.delete('d');history.replaceState(null,'',u)}
+async function askDate(){if(!canAsk()||drBusy)return;drBusy=true;drErr='';rerender();
+  try{const d=await rpc('ccf_date_ask',{p:{date:S.date,bride:S.bride,groom:S.groom,phone:S.phone,venue:S.venue}});
+    if(d.error){drErr=d.error==='limit'?'You have asked about a few dates today. Please message us on WhatsApp and we will help you.':d.error==='date needed'?'Please choose a wedding date from today onwards.':'Please add your names and WhatsApp number.'}
+    else{DR={token:d.token,status:'waiting',replyBy:d.replyBy};store.set(d.token);setUrl()}}
+  catch(e){drErr='Couldn’t send just now. Please try again, or message us on WhatsApp.'}
+  drBusy=false;rerender();watchDate()}
+async function openDate(){const tok=DR.token,was=DR.status;
+  try{const d=await rpc('ccf_date_status',{p_token:tok});if(!DR||DR.token!==tok)return;
+    if(d.error){DR=null;store.set('');setUrl();rerender();return}
+    if(was==='load'||was==='err'){S.date=d.date;for(const k of['bride','groom','phone','venue'])if(!S[k])S[k]=d[k]||''}
+    DR={token:tok,status:d.status,replyBy:d.replyBy};if(d.status!==was)rerender()}
+  catch(e){if(DR&&DR.token===tok&&was==='load'){DR.status='err';rerender()}}
+  watchDate()}
+/* look again every minute while waiting, and when the couple comes back to the page. Never while they are typing or paying. */
+function watchDate(){clearTimeout(drT);if(DR&&DR.status==='waiting')drT=setTimeout(()=>document.hidden?watchDate():openDate(),60000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DR&&(DR.status==='waiting'||DR.status==='free')&&!S.busy&&!S.done)openDate()});
 function styles(){const W=(O.web.styles||[]).filter(s=>s.name);return W.length?W.map((s,i)=>({id:s.id||'s'+i,name:s.name,sub:s.sub||''})):STYLES}
 function moments(){const W=O.web.moments||{};
   return(S.style&&(W[S.style]||MOMENTS[S.style]))||J}
-function secFilm(){const L=moments();if(!L)return'';
-  return`<section class="s" style="padding-top:20px"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">Your ceremony, in photos and film${S.style?' · '+esc(styleName()):''}</div><h2>Every moment that matters</h2></div>
-  <div class="moments">${L.map((m,i)=>{const k=m.startsWith('★'),[t,d]=m.replace('★','').split('|');return`<div class="mo${k?' key':''}"><span class="n">${String(i+1).padStart(2,'0')}${k?' · THE MOMENT':''}</span><b>${t}</b><small>${d||''}</small></div>`}).join('')}</div>
-  <p class="quote-line rv">“Every important ritual, captured in photos and film.”</p>
-  <p class="mut sm" style="max-width:660px">We photograph each of these moments as it happens. In the film we trim the long mantras and in-between steps so it flows. Every priest runs the wedding a little differently, so we go through your order with you before the day.</p>
+/* what we want couples to remember when they compare quotes: a question for every studio, and our answer */
+const WHY=[
+  ['How many weddings will you take on our day?','One. Your day is ours alone.','We never take two weddings on the same day. The whole team is there for you only, whichever package you choose.'],
+  ['Will you stop or direct our rituals?','Never.','We know what comes next, so we are in the right place before it happens. We guide you only for the portraits.'],
+  ['Where will your lights stand?','Well back.','Small, cool LED lights, so your mandapam decoration is never blocked.'],
+  ['What if a memory card fails?','There is a second.','Photos are written to two cards at once, then backed up twice the same day.'],
+  ['Will we see our album and film before they are finished?','Yes, both.','You pick your photos online, then preview the album and the film before we deliver.']];
+const SHOTS=[['smile-garlands','Bride smiling in a flower garland',1200,960],['temple-walk','Couple walking through a temple hall',800,1000],['nalangu','Bride putting sandalwood on the groom’s face',1200,800],['bride-gold','Bride in a pink saree and gold jewellery',800,1200],['garland-moment','Groom garlanding the bride',800,1199],['hands','Bride and groom holding hands',1200,800],['temple-night','Bride in front of a gopuram at dusk',800,1000],['moon-window','Couple sitting in a round window',1200,960],['bougainvillea','Bride under pink bougainvillea',800,1000],['close-couple','Smiling couple close together',800,1000]];
+const reel=(id,h,p,body)=>`<div class="reel rv" id="${id}"><div class="top"><div><h3>${h}</h3><p>${p}</p></div><div class="nav"><button data-slide="-1" aria-label="Back">←</button><button data-slide="1" aria-label="Next">→</button></div></div>${body}</div>`;
+function secWhy(){
+  const asks=(x,y)=>`<ol class="asks" start="${x+1}">${WHY.slice(x,y).map(([q,a,d])=>`<li class="rv"><div class="q">${q}</div><div class="a"><b>${a}</b><span>${d}</span></div></li>`).join('')}</ol>`;
+  /* the owner's two chosen films first, then any added in Settings */
+  const L=[...FILMS,...(O.web.films||[]).filter(f=>f.url).map(f=>({...f,img:f.img||thumb(f.url)}))];
+  return`<section class="s why" id="why"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">Before you choose</div><h2>Five questions to ask any studio</h2><p>Your day happens once. Ask everyone who gives you a quote, and ask us too. Here are our answers.</p></div>
+  ${asks(0,1)}
+  ${reel('photos','See the real quality','Our own photos, from real weddings and couple shoots.',`<div class="strip" tabindex="0" role="group" aria-label="Wedding photos">${SHOTS.map(([f,alt,w,h])=>`<img loading="lazy" src="${PH}${f}.webp" width="${w}" height="${h}" alt="${alt}">`).join('')}</div>`)}
+  ${asks(1,3)}
+  ${reel('work','Watch our films','Tap one to play it.',`<div class="films${L.length<3?' two':''}">${L.map(f=>`<button class="fm" data-film="${esc(f.url)}"><div class="th">${f.img?`<img loading="lazy" src="${esc(f.img)}" alt="">`:''}<span class="play"></span>${f.dur?`<span class="dur">${esc(f.dur)}</span>`:''}</div><b>${esc(f.title||'Wedding film')}</b><small>${esc([f.venue,f.note].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`)}
+  ${asks(3,5)}
+  <div class="links"><a class="cta" href="https://www.instagram.com/candidcineframe/" target="_blank" rel="noopener">More on Instagram ↗</a><a class="cta" href="https://www.candidcineframe.com/" target="_blank" rel="noopener">candidcineframe.com ↗</a></div>
+  <p class="sm" style="margin-top:14px;color:#E3DED6">Want to hold the albums and see the films on our 4K screen? Visit our showroom at 118A/1 Galle Road, Wellawatte.</p>
   </div></section>`}
-function nearF(f){const v=S.venue.trim().toLowerCase();if(!v)return false;return v.split(/[\s,]+/).filter(w=>w.length>2).some(w=>String(f.venue||'').toLowerCase().includes(w))}
-function secWork(){const F=[...(O.web.films||[]).filter(f=>f.url).map(f=>({...f,img:f.img||thumb(f.url)})),...FILMS];
-  const L=F.map((f,i)=>({f,i,n:nearF(f)})).sort((a,b)=>(b.n-a.n)||(a.i-b.i));
-  return`<section class="s" id="work" style="background:var(--sand)"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">Our latest work</div><h2>See the real quality</h2><p>${L.some(x=>x.n)?'A few of our photos and films. Films from your venue or area come first.':'A few of our photos and films. Add your venue above and films from there move to the front.'}</p></div>
-  <div class="mosaic rv"><div class="w t" role="img" aria-label="Bride smiling in a flower garland" style="background-image:url(${PH}smile-garlands.webp)"></div><div class="t" role="img" aria-label="Couple walking through a temple hall" style="background-image:url(${PH}temple-walk.webp)"></div><div class="t" role="img" aria-label="Bride in a pink saree and gold jewellery" style="background-image:url(${PH}bride-gold.webp)"></div><div class="t" role="img" aria-label="Groom garlanding the bride" style="background-image:url(${PH}garland-moment.webp)"></div><div class="w" role="img" aria-label="Bride putting sandalwood on the groom’s face" style="background-image:url(${PH}nalangu.webp)"></div><div class="t" role="img" aria-label="Bride in front of a gopuram at dusk" style="background-image:url(${PH}temple-night.webp)"></div><div class="w" role="img" aria-label="Bride and groom holding hands" style="background-image:url(${PH}hands.webp)"></div><div class="w t" role="img" aria-label="Couple sitting in a round window" style="background-image:url(${PH}moon-window.webp)"></div><div class="t" role="img" aria-label="Bride under pink bougainvillea" style="background-image:url(${PH}bougainvillea.webp)"></div><div class="t" role="img" aria-label="Smiling couple close together" style="background-image:url(${PH}close-couple.webp)"></div></div>
-  <h3 style="font-size:28px;margin:30px 0 12px">Our films</h3>
-  <div class="films">${L.map(({f,n})=>`<button class="fm" data-film="${esc(f.url)}"><div class="th" style="background-image:url(${esc(f.img||'')})">${n?'<span class="near">Your venue</span>':''}<span class="play"></span>${f.dur?`<span class="dur">${esc(f.dur)}</span>`:''}</div><b>${esc(f.title||'Wedding film')}</b><small>${esc([f.venue,f.note].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><a class="cta dark" href="https://www.instagram.com/candidcineframe/" target="_blank" rel="noopener">More on Instagram ↗</a><a class="cta dark" href="https://www.candidcineframe.com/" target="_blank" rel="noopener" style="background:#fff;color:var(--ink);border:1px solid var(--line)">candidcineframe.com ↗</a></div>
-  <p class="mut sm" style="margin-top:14px">Want to hold the albums and see the films on our 4K screen? Visit our showroom at 118A/1 Galle Road, Wellawatte.</p>
-  </div></section>`}
+function secOrder(){const L=moments(),[HB,HG]=HOMES[S.style]||HOME_J;
+  const row=(h,A)=>`<div class="mrow"><h4>${h}</h4><div class="moments" tabindex="0" role="group" aria-label="${h}">${A.map((m,i)=>{const k=m.startsWith('★'),[t,d]=m.replace('★','').split('|');return`<div class="mo${k?' key':''}"><span class="n">${String(i+1).padStart(2,'0')}${k?' · THE MOMENT':''}</span><b>${t}</b><small>${d||''}</small></div>`}).join('')}</div></div>`;
+  return`<div class="order rv"><h3>Every moment that matters</h3>
+  <p class="mut">Pick your tradition to see the usual order. Your photos, your film and your timeline are planned around it, and you can set it in your planner.${S.style?'':' This is the Jaffna order.'}</p>
+  <div class="styles">${styles().map(s=>`<button class="style${S.style===s.id?' on':''}" data-style="${esc(s.id)}" aria-pressed="${S.style===s.id}"><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></button>`).join('')}</div>
+  <div class="homes">${row('At the bride’s home',HB)}${row('At the groom’s home',HG)}</div>
+  ${row('The ceremony',L)}${row('After the ceremony',AFTER)}
+  <p class="mut sm" style="max-width:660px">We photograph each of these moments as it happens. In the film we trim the long mantras and in-between steps so it flows. Every priest runs the wedding a little differently, so we go through your order with you before the day.</p></div>`}
 /* YouTube and Google Drive links play inside the page; plain .mp4 files play in the video player */
 function embedOf(u){u=String(u||'');const y=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);if(y)return`https://www.youtube-nocookie.com/embed/${y[1]}?autoplay=1&rel=0&playsinline=1`;const d=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/open\?id=([\w-]+)/);if(d)return`https://drive.google.com/file/d/${d[1]}/preview`;return''}
 /* short explainer videos (owner adds them in GLO Studio → CCF → Settings → Client link → Short videos).
@@ -439,10 +490,34 @@ function secPkgs(q){
   <div class="sh rv"><div class="eyebrow"><span class="step">2</span>Packages</div><h2>Choose your package</h2><p>Swipe to compare. Tap one to choose it, then make it yours below.</p></div>
   <div class="oneday rv"><b>One wedding a day</b><span>Silver, Gold or Platinum, our whole team on your day is yours alone.</span></div>
   <div class="seg" style="margin-bottom:14px">${groups.map(g=>`<button class="${S.group===g[0]?'on':''}" data-group="${g[0]}">${g[1]}</button>`).join('')}</div>
+  ${guide()}
   ${isCu?cuForm(q):`<div class="pkgs">${P.map(p=>`<button class="pkg${feat(p)?' feat':''}${S.pkg===p.id?' on':''}" data-pkg="${esc(p.id)}" aria-pressed="${S.pkg===p.id}"><span class="ck">${S.pkg===p.id?'✓':''}</span>${feat(p)?'<span class="tag">Most loved</span>':''}
     <h3>${esc(nice(p.name))}</h3><div class="pr">${rs(p.price)}</div><ul>${String(p.includes||'').split('\n').filter(Boolean).map(x=>`<li>${esc(tidy(x))}</li>`).join('')}</ul>${vidFor(p)?`<span class="pvid" data-film="${esc(vidFor(p).url)}">Watch the short video</span>`:''}</button>`).join('')}</div>`}
+  ${words()}
   ${extrasCard(q)}
   </div></section>`}
+/* digital or album? The price table is worked out from the live packages (album package "gold" pairs with digital "dgold") */
+function guide(){if(S.group!=='digital'&&S.group!=='album')return'';
+  const by=id=>(O.packages||[]).find(p=>p.id===id);
+  const L=(O.packages||[]).filter(a=>groupOf(a)==='album').map(a=>[a,by('d'+a.id)]).filter(x=>x[1]);if(!L.length)return'';
+  const opt=(g,t,d,w)=>`<button class="go${S.group===g?' on':''}" data-group="${g}" aria-pressed="${S.group===g}"><b>${t}</b><span>${d}</span><small>${w}</small></button>`;
+  return`<div class="guide"><h3>Which one should I choose?</h3><div class="gos">
+    ${opt('digital','Digital only','Your edited photos and your film, as digital files. No printed album.','Best if you mostly share your photos by phone.')}
+    ${opt('album','With album','The same hours and the same team, plus a printed wedding album.','Best if you want an album to hold and keep for years.')}</div>
+    <table><thead><tr><th>Package</th><th>Digital only</th><th>With album</th></tr></thead><tbody>
+    ${L.map(([a,d])=>`<tr><td><b>${esc(nice(a.name))}</b><small>${a.sheets?`Album: ${+a.sheets} sheets`:'Printed album'}${(+a.frames||0)>(+d.frames||0)?', plus a frame':''}</small></td><td>${rs(d.price)}</td><td>${rs(a.price)}<small>+ ${rs(a.price-d.price)}</small></td></tr>`).join('')}</tbody></table></div>`}
+/* plain words for the terms used in the packages; opened notes stay open when the page redraws */
+const NOTES=new Set();
+document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.note;if(k)e.target.open?NOTES.add(k):NOTES.delete(k)},true);
+function words(){
+  const sh=[...new Set((O.packages||[]).filter(p=>p.album&&+p.sheets).map(p=>+p.sheets))].sort((a,b)=>a-b);
+  const n=(k,t,d,b)=>`<details class="det nt" data-note="${k}"${NOTES.has(k)?' open':''}><summary><div>${t}<small>${d}</small></div><span class="pl">+</span></summary><div class="body">${b}</div></details>`;
+  return`<div class="words"><h3>What do these words mean?</h3>
+  ${sh.length?n('sheet',`What is a ${sh[0]}-sheet album?`,'Sheets and pages',`<p>One sheet gives you two album pages. So ${sh.map(x=>`${x} sheets is ${x*2} pages`).join(', ')}. More sheets means more photos, or bigger photos on each page.</p>${+O.extraSheet?`<p>You can add sheets to any album package for ${rs(O.extraSheet)} each.</p>`:''}`):''}
+  ${n('4k','What is the difference between HD and 4K?','How sharp your film looks',`<p>A 4K picture has four times as many dots as Full HD. On a big TV you see more detail in the jewellery, the saree work and the faces. On a small phone screen the two look much closer.</p>`)}
+  ${n('cinema','Why use a cinema camera?','Cinema cameras and photo cameras',`<p>A photo camera is made first for still pictures. We use the Canon EOS R5 for your photos.</p><p>A cinema camera is made for filming. For your wedding that means:</p><ul><li>It is built and cooled for long recordings, like a full ceremony.</li><li>It gives a cleaner picture in a dim temple or hall.</li><li>It takes proper microphones, so the priest and your vows are clear.</li></ul>`)}
+  ${n('ours','How are your cameras different from a Sony FX3?','Canon EOS C400 and C80',`<p>The Sony FX3 and FX5 are good cinema cameras, and many wedding teams use them. We chose the Canon EOS C400 and C80 for these reasons:</p><ul><li><b>Bright sun to dark hall.</b> Ours have light-reducing filters built in. The FX3 and FX5 need a filter fitted to the lens.</li><li><b>More detail.</b> Ours can record in 6K, the FX5 in 5K and the FX3 in 4K. Extra detail helps when we make your 4K film.</li><li><b>One look.</b> Both our cameras are full-frame 6K cameras from the same Canon family, so the colours match from every angle.</li></ul><p>The camera is only part of it. Light, sound and knowing the ritual matter just as much. <a href="#craft">See how we work</a></p>`)}
+  </div>`}
 function extrasCard(q){const isCu=S.group==='custom';const sel=!isCu&&q?q.p:null;
   const hasDrone=sel&&/drone/i.test(sel.includes||'');
   const ex=(O.web.extras||[]).filter(e=>!(hasDrone&&/drone/i.test(e.id+' '+e.name))).filter(e=>!isCu||!(+e.price>0));
@@ -477,8 +552,6 @@ function secQuote(q){
       <a class="cta" href="#book" style="margin-top:18px">Reserve my date</a></div></div>
   </div></section>`}
 const HON=[
-  ['📷','Candid during the rituals','We never stop or direct a ritual. What happens is what we capture, from the right place, before it happens.'],
-  ['💡','Light that respects your mandapam','Small, cool LED lights instead of old 1000-watt halogens. We place them well back, so your decoration is never blocked and no one feels the heat.'],
   ['✨','Guided for bridal portraits','Bridal and couple portraits are a mix: some guided poses for the best light and angles, and natural moments whenever they happen.'],
   ['🎬','A ceremony film, not CCTV','We keep every important ritual and edit out the waiting, so your film flows like a story. No hours of unedited footage.'],
   ['🙏','Aseervatham as its own clip','Guest blessings come as a separate clip, filmed calmly from a distance, so your guests are never held up.'],
@@ -488,7 +561,9 @@ function secHonest(){return`<section class="s" style="background:var(--sand)"><d
   <div class="hon">${HON.map(([i,t,d])=>`<div class="ho rv"><div class="ic">${i}</div><b>${t}</b><p>${d}</p></div>`).join('')}</div></div></section>`}
 function secBook(q){
   if(S.done)return doneView();
-  const can=q&&client()&&S.phone.replace(/\D/g,'').length>=9;
+  const can=q&&drFree()&&client()&&S.phone.replace(/\D/g,'').length>=9;
+  if(!drFree())return`<section class="s" id="book"><div class="wrap"><div class="sh rv"><div class="eyebrow"><span class="step">4</span>Reserve</div><h2>Reserve your date</h2></div>
+  <div class="card"><p style="margin:0 0 16px">${!DR?'Check your date with us first. Once we say it is free, you can reserve it here.':DR.status==='waiting'?'You can reserve here as soon as we confirm your date. Your package choice stays while this page is open.':DR.status==='booked'?'Your date is already reserved. Thank you.':DR.status==='load'||DR.status==='err'?'We need to open your date request first.':'This date is not available. Ask us about another date to go on.'}</p>${DR&&DR.status==='booked'?'':'<a class="cta maroon" href="#plan">'+(DR&&DR.status==='waiting'?'See my date request':'Go to my date')+'</a>'}</div></div></section>`;
   const B=String(O.bank||'').split('·').map(x=>x.trim()).filter(Boolean);
   const advIn=S.adv||(q?q.adv:0);
   return`<section class="s" id="book"><div class="wrap">
@@ -531,8 +606,20 @@ function doneView(){const d=S.done;
     <div class="pin">${esc(d.pin)}</div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a class="cta" href="${esc(link)}">Open my planner</a><a class="cta dark" style="background:#2A2020" href="https://wa.me/?text=${encodeURIComponent(sh)}" target="_blank" rel="noopener">Save on WhatsApp</a><button class="cta dark" style="background:#2A2020" onclick="window.print()">Save receipt</button></div></div>
   </div></section>`}
-function secAfter(){return`<section class="s" style="padding-top:20px"><div class="wrap"><div class="sh rv"><div class="eyebrow">After you book</div><h2>From now to your photos and film</h2></div>
-  <div class="after"><div><b>Your planner opens</b><span>Add family, places, vendors and timings, a little at a time.</span></div><div><b>We plan together</b><span>Your ritual order, a map of the day and a clear timeline.</span></div><div><b>Balance, ${O.balanceDays||14} days before</b><span>Then we lock the timetable with you and the crew.</span></div><div><b>Your day</b><span>One wedding, one team: yours.</span></div><div><b>Photos, album, film</b><span>Pick photos online, preview the album and film, then we deliver.</span></div></div></div></section>`}
+/* the planner is the main advantage after booking. Only parts that every couple has: chat, vendor links and approvals are switched on by the owner, so they are not promised here */
+const PLANNER=[
+  ['Your day, hour by hour','Give us the thali time. Your planner makes a first plan for both homes and the hall, and you can change it any time.'],
+  ['The faces that matter','Add your family’s names and photos, so we know who is who before we arrive.'],
+  ['Your family helps too','Share the link and PIN with parents, brothers and sisters. Everyone sees the same plan.'],
+  ['Places, cars and drivers','Maps for every place, and a list for each driver to send on WhatsApp.'],
+  ['What you love','Save photos, pages and songs you like, so we understand your taste.'],
+  ['Photos, film and payments','After the wedding, your galleries open in the same place.']];
+function secAfter(){return`<section class="s" id="after" style="padding-top:20px"><div class="wrap"><div class="sh rv"><div class="eyebrow">After you book</div><h2>Plan your wedding</h2></div>
+  <div class="planr rv"><div class="plt"><h3>Your planner opens</h3><p>Our journey together starts the day you book. You get your own private wedding planner, free with every package.</p><p>It is where we get to know you, your families and your plans, long before the day. When your biggest day comes, we arrive as people you know, and you are free to enjoy it.</p></div>
+  <ul class="plf">${PLANNER.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul></div>
+  <h3 class="jh">How we go from here to your day</h3>
+  <div class="after"><div><b>We get to know you</b><span>You fill in your planner a little at a time. Nothing is compulsory.</span></div><div><b>We plan together</b><span>Your ritual order, a map of the day and a clear timeline.</span></div><div><b>Balance, ${O.balanceDays||14} days before</b><span>Then we lock the timetable with you and the crew.</span></div><div><b>Your day</b><span>One wedding, one team: yours. You enjoy it, we look after the rest.</span></div><div><b>Photos, album, film</b><span>Pick photos online, preview the album and film, then we deliver.</span></div></div>
+  ${secOrder()}</div></section>`}
 function craft(){
   $('#craftBody').innerHTML=`
   <details class="det"><summary><div>Cameras &amp; lenses<small>Photo and cinema cameras, fast primes</small></div><span class="pl">+</span></summary><div class="body">
@@ -542,13 +629,14 @@ function craft(){
   <details class="det"><summary><div>Sound<small>Your vows and voices, clearly</small></div><span class="pl">+</span></summary><div class="body"><p>Wireless microphones and a separate sound recorder capture the priest, the vows, the speeches and the nadaswaram, so your film carries your own voices, not just music.</p></div></details>
   <details class="det"><summary><div>Crew communication<small>Every camera in place before each ritual</small></div><span class="pl">+</span></summary><div class="body"><p>Our crew wear wireless headsets, so the lead can move cameras before the next ritual begins. That is how we are already in position when the thali is tied.</p></div></details>
   <details class="det"><summary><div>Safety of your photos &amp; films<small>Two cards, two backups</small></div><span class="pl">+</span></summary><div class="body"><div class="safe"><div><b>Two cards in every camera</b>Photos are written to two cards at once: RAW on one, JPEG on the other.</div><div><b>Double backup</b>Everything is copied to two separate drives the same day.</div><div><b>Timecode sync</b>All cameras share one clock, so nothing is lost between angles.</div></div></div></details>
-  <details class="det"><summary><div>Our story<small>The team behind GLO Digital, since 2004</small></div><span class="pl">+</span></summary><div class="body"><p>We started in 2004 as GLO Digital in Wellawatte and began filming weddings in 2013. We were among the first in Sri Lankan Tamil weddings to shoot on Sony cinema-style cameras with Zeiss Loxia manual lenses, back when most teams adapted old lenses, and we have always shot weddings like a film production. In 2026 we became Candid Cine Frame: same people, same care, a new name.</p></div></details>`}
+  <details class="det"><summary><div>Our story<small>Wellawatte, Colombo, since 2004</small></div><span class="pl">+</span></summary><div class="body"><p>We started in 2004 in Wellawatte and began filming weddings in 2013. We were among the first in Sri Lankan Tamil weddings to shoot on Sony cinema-style cameras with Zeiss Loxia manual lenses, back when most teams adapted old lenses, and we have always shot weddings like a film production. In 2026 we became Candid Cine Frame: same people, same care, a new name.</p></div></details>`}
 
 /* ---------- render ---------- */
 function render(){
   if(!S.group)S.group=defGroup();
+  lastG=S.group;
   const q=quote();
-  $('#app').innerHTML=secEvent()+secFilm()+secWork()+secHow()+secPkgs(q)+secQuote(q)+secHonest()+secBook(q)+(S.done?'':secAfter());
+  $('#app').innerHTML=secWhy()+secEvent()+secHow()+secPkgs(q)+secQuote(q)+secHonest()+secBook(q)+(S.done&&S.done.enquiry?'':secAfter());
   const sum=$('#sum');sum.classList.toggle('show',!!q&&!S.done);
   if(q){$('#sumT').textContent=rs(q.total)+(q.R.length?' +':'');$('#sumS').textContent=`${q.custom?'Your own package':nice(q.p.name)} · advance ${rs(q.adv)}`}
   reveal();
@@ -556,7 +644,8 @@ function render(){
 let io=null,shown=false;function reveal(){if(shown||!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));return}
   io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e))}
-function rerender(){const y=scrollY;render();scrollTo(0,y)}
+let lastG=null;
+function rerender(){const y=scrollY,X=['.strip','.films',...(lastG===S.group?['.pkgs']:[])].map(k=>[k,($(k)||{}).scrollLeft||0]);render();X.forEach(([k,x])=>{if($(k))$(k).scrollLeft=x});scrollTo(0,y)}
 
 /* ---------- slip: shrink the photo before sending ---------- */
 function shrink(file,max,qual){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',qual))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
@@ -573,8 +662,8 @@ async function book(){const q=quote();if(!q||S.busy)return;S.busy=true;S.err='';
     }else{
       const adv=+String(($('#fa')||{}).value||S.adv||q.adv).replace(/[^\d.]/g,'')||0;
       if(!S.slip&&!confirm('No slip added. Book now and send the slip later on WhatsApp?')){S.busy=false;rerender();return}
-      const d=await rpc('ccf_public_book',{p:{client:client(),phone:S.phone,email:S.email,type:S.type,style:styleName(),note:S.note,events:ev,pkg:q.p.id,qty:q.qty,sheets:q.sheets,advance:adv,slip:S.slip}});
-      if(d.error)throw new Error(d.error);S.done=d;
+      const d=await rpc('ccf_public_book',{p:{client:client(),phone:S.phone,email:S.email,type:S.type,style:styleName(),note:S.note,events:ev,pkg:q.p.id,qty:q.qty,sheets:q.sheets,advance:adv,slip:S.slip,dateToken:DR&&DR.token}});
+      if(d.error)throw new Error(d.error);S.done=d;if(DR)DR.status='booked';
     }
     S.busy=false;render();setTimeout(()=>$('#book').scrollIntoView({behavior:'smooth'}),60);
   }catch(e){S.busy=false;S.err='Couldn’t save just now ('+(e.message||e)+'). Please try again, or message us on WhatsApp.';rerender()}
@@ -583,9 +672,10 @@ async function book(){const q=quote();if(!q||S.busy)return;S.busy=true;S.err='';
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const f=e.target.closest('[data-film]');if(f){const u=f.dataset.film,em=embedOf(u),v=$('#pv'),fr=$('#pf');v.hidden=!!em;fr.hidden=!em;if(em){fr.src=em}else{v.src=u;v.play().catch(()=>{})}$('#player').classList.add('open');return}
+  const sl=e.target.closest('[data-slide]');if(sl){const t=sl.closest('.reel').querySelector('.strip,.films');t.scrollBy({left:sl.dataset.slide*t.clientWidth*.8,behavior:'smooth'});return}
   if(e.target.closest('[data-close]')||e.target.id==='player'){const v=$('#pv');v.pause();v.removeAttribute('src');v.load();$('#pf').removeAttribute('src');$('#player').classList.remove('open');return}
   const b=e.target.closest('button');if(!b||!O)return;
-  if(b.dataset.day){S.date=b.dataset.day;checkDate();return}
+  if(b.dataset.dr){const k=b.dataset.dr;if(k==='ask')askDate();else if(k==='retry'){DR.status='load';rerender();openDate()}else if(k==='new'){DR=null;S.date='';store.set('');setUrl();rerender()}return}
   if(b.dataset.copy){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='Copied ✓'});return}
   if(b.id==='go'){book();return}
   if(b.dataset.style){S.style=S.style===b.dataset.style?'':b.dataset.style}
@@ -602,10 +692,9 @@ document.addEventListener('click',e=>{
   rerender();
 });
 const keep={fb:'bride',fg:'groom',fp:'phone',fe:'email',fnote:'note'};
-document.addEventListener('input',e=>{const t=e.target;if(keep[t.id]){S[keep[t.id]]=t.value;const q=quote(),g=$('#go');if(g)g.disabled=!(q&&client()&&S.phone.replace(/\D/g,'').length>=9);const r=$('#refName');if(r)r.textContent=client()||'your names'}else if(t.id==='fa')S.adv=+t.value.replace(/[^\d]/g,'')||0});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S[t.dataset.k]=t.value;const g=$('#askDate');if(g)g.disabled=!canAsk()||drBusy}else if(t.id==='fd'){S.date=t.value;const g=$('#askDate');if(g)g.disabled=!canAsk()||drBusy}else if(t.id==='fv'){S.venue=t.value}else if(keep[t.id]){S[keep[t.id]]=t.value;const q=quote(),g=$('#go');if(g)g.disabled=!(q&&drFree()&&client()&&S.phone.replace(/\D/g,'').length>=9);const r=$('#refName');if(r)r.textContent=client()||'your names'}else if(t.id==='fa')S.adv=+t.value.replace(/[^\d]/g,'')||0});
 document.addEventListener('change',async e=>{const t=e.target;
-  if(t.id==='fd'){S.date=t.value;checkDate()}else if(t.id==='fv'){S.venue=t.value;rerender()}
-  else if(t.id==='fslip'&&t.files[0]){try{let d=await shrink(t.files[0],1400,.7);if(d.length>500000)d=await shrink(t.files[0],1000,.55);S.slip={data:d,name:t.files[0].name}}catch(x){S.err='Could not read that photo. Try a screenshot.'}rerender()}});
+  if(t.id==='fslip'&&t.files[0]){try{let d=await shrink(t.files[0],1400,.7);if(d.length>500000)d=await shrink(t.files[0],1000,.55);S.slip={data:d,name:t.files[0].name}}catch(x){S.err='Could not read that photo. Try a screenshot.'}rerender()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#player').classList.contains('open'))$('[data-close]').click()});
 addEventListener('scroll',()=>$('#bar').classList.toggle('solid',scrollY>60),{passive:true});
 
@@ -621,8 +710,9 @@ async function load(){
     O=await rpc('ccf_public_offer',{});O.web=O.web||{};
     if(qs.get('pkg')&&O.packages.some(p=>p.id===qs.get('pkg'))){S.pkg=qs.get('pkg');S.group=groupOf(O.packages.find(p=>p.id===S.pkg))}
     if(qs.get('style'))S.style=qs.get('style');
-    render();craft();reveal();setTimeout(()=>{shown=true},2500);
-    $('#foot').innerHTML=`<img src="ccf-logo-slate.png" alt="" style="height:36px;margin-bottom:14px"><b>${esc(O.name||'Candid Cine Frame')}</b> · from the team behind GLO Digital, since 2004<br>${esc(O.address||'')} · showroom 118A/1 Galle Road, Colombo 06<br>WhatsApp <a href="https://wa.me/${waNum()}" target="_blank" rel="noopener">${esc(O.whatsapp||'')}</a> · <a href="https://www.instagram.com/candidcineframe/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.candidcineframe.com/" target="_blank" rel="noopener">candidcineframe.com</a>${O.notes?`<p style="margin-top:18px;font-size:13px;max-width:720px">${esc(O.notes)}</p>`:''}`;
+    const tk=qs.get('d')||store.get();if(tk){DR={token:tk,status:'load'};store.set(tk);setUrl()}
+    render();craft();if(DR)openDate();reveal();setTimeout(()=>{shown=true},2500);
+    $('#foot').innerHTML=`<img src="ccf-logo-slate.png" alt="" style="height:36px;margin-bottom:14px"><b>${esc(O.name||'Candid Cine Frame')}</b> · since 2004<br>${esc(O.address||'')} · showroom 118A/1 Galle Road, Colombo 06<br>WhatsApp <a href="https://wa.me/${waNum()}" target="_blank" rel="noopener">${esc(O.whatsapp||'')}</a> · <a href="https://www.instagram.com/candidcineframe/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.candidcineframe.com/" target="_blank" rel="noopener">candidcineframe.com</a>${O.notes?`<p style="margin-top:18px;font-size:13px;max-width:720px">${esc(O.notes)}</p>`:''}`;
   }catch(err){
     $('#app').innerHTML=`<div class="load">Couldn’t load our packages just now. Please message us on <a href="https://wa.me/94778889768" target="_blank" rel="noopener">WhatsApp</a> and we’ll send them straight away.</div>`;
   }
