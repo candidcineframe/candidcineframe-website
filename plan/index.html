@@ -174,7 +174,7 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 
 /* extras */
 .ex{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.ex:first-child{border-top:0}
-.ex .t{flex:1;min-width:0}.ex .t b{display:block;font-weight:600}.ex .t small{color:var(--mute);font-size:14px}
+.fnw{margin:0 0 14px}.ex .t{flex:1;min-width:0}.ex .t b{display:block;font-weight:600}.ex .t small{color:var(--mute);font-size:14px}
 .stp{display:flex;align-items:center;background:var(--sand);border-radius:99px;flex:none}
 .stp button{width:40px;height:40px;border:0;background:none;font:500 22px var(--f);color:var(--maroon);cursor:pointer}
 .stp span{min-width:30px;text-align:center;font-weight:600}
@@ -322,7 +322,7 @@ const rs=n=>'Rs '+Math.round(+n||0).toLocaleString('en-LK');
 const qs=new URLSearchParams(location.search);
 let O=null;
 const S={type:'Wedding',style:'',date:'',venue:'',group:null,pkg:null,qty:{},sheets:0,
-  bride:'',groom:'',phone:'',email:'',note:'',adv:0,slip:null,busy:false,err:''};
+  bride:'',groom:'',phone:'',email:'',note:'',fn:{},adv:0,slip:null,busy:false,err:''};
 
 /* ---------- content (owner can override in GLO Studio → CCF → Settings → Client link) ---------- */
 const STYLES=[
@@ -386,12 +386,13 @@ function priceOf(p,qty,sheets){
   return{p,L,R,total,adv,bal:total-adv,pct,qty,sheets};
 }
 function quote(){
-  if(S.group==='custom'){const c=custom();if(!c)return null;const qty={...c.qty};for(const e of (O.web.extras||[]))if(!(+e.price>0)&&S.qty[e.id])qty[e.id]=1;const q=priceOf(c.p,qty,c.sheets);q.custom=true;return q}
+  if(S.group==='custom'){const c=custom();if(!c)return null;const qty={...c.qty};for(const e of (O.web.extras||[]))if((!(+e.price>0)||FN[e.id])&&S.qty[e.id])qty[e.id]=1;const q=priceOf(c.p,qty,c.sheets);q.custom=true;return q}
   const p=(O.packages||[]).find(x=>x.id===S.pkg);if(!p)return null;return priceOf(p,S.qty,S.sheets);
 }
 const waNum=()=>String(O.whatsapp||'+94778889768').replace(/\D/g,'');
 const waLink=t=>`https://wa.me/${waNum()}?text=${encodeURIComponent(t)}`;
 function fmtDate(d){try{return new Date(d+'T00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}catch(e){return d}}
+const and=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' and '+L[L.length-1];
 const client=()=>[S.bride,S.groom].map(x=>x.trim()).filter(Boolean).join(' & ');
 const styleName=()=>((STYLES.find(x=>x.id===S.style)||{}).name)||'';
 
@@ -554,14 +555,21 @@ function words(){
   ${n('range','What is dynamic range, and why does it matter?','Bright and dark in one picture',`<p>It is how much a camera can see in the brightest and the darkest parts of the same picture.</p><p>A Tamil wedding has both: a white veshti in the sun, gold on the saree, and faces lit by lamps inside a dark hall. With too little range, the veshti turns into a plain white patch, or the faces go dark.</p><p>Our cinema cameras have a wide range, so we can keep the folds of the veshti, the shine of the gold and the faces, all in one picture.</p>`)}
   ${n('cinema','Why did we choose professional cinema cameras?','What they do for your film',`<p>We take your photos with the Canon EOS R5 and film with the Canon EOS C400 and C80, which are made for filming.</p><ul><li><b>The whole ceremony.</b> They have cooling inside, made for long recordings.</li><li><b>Bright sun to dark hall.</b> They keep detail in the bright and the dark parts of the picture, and light-reducing filters are built in.</li><li><b>Clear voices.</b> Professional microphones plug straight in.</li><li><b>One look.</b> Both are full-frame 6K cameras from the same Canon family, so the colours match from one angle to the next.</li><li><b>Safety.</b> On your wedding day we record your film to two cards at the same time, and we make two backup copies after it.</li></ul><p>The camera is only part of it. Light, sound and knowing the ritual matter just as much. <a href="#craft">See how we work</a></p>`)}
   </div>`}
+/* other functions of the same wedding. They live with the extras in GLO Studio Settings: price 0 = the owner quotes it, any other price joins the total */
+const FN={reception:'On the wedding day or another day',ponnurukku:'The gold melting ceremony for your thali',preshoot:'Couple photos before the wedding day'};
+const fns=()=>(O.web.extras||[]).filter(e=>FN[e.id]);
+const fnNote=()=>fns().filter(e=>S.qty[e.id]&&(S.fn[e.id]||'').trim()).map(e=>`${e.name}: ${S.fn[e.id].trim()}`).join('\n');
+function fnCard(){const F=fns();if(!F.length)return'';
+  return`<div class="card" style="margin-top:14px" id="fns"><h3 style="font-size:28px;margin-bottom:6px">Other functions</h3><p class="mut" style="margin:0 0 6px">Tick what you would like us to cover with your wedding.</p>
+    ${F.map(e=>{const on=S.qty[e.id],pr=+e.price>0;return`<div class="ex"><div class="t"><b>${esc(e.name)}</b><small>${FN[e.id]}<br>${pr?rs(e.price):'Vasanth will give you the price'}</small></div><button class="tog${on?' on':''}" data-tog="${esc(e.id)}" aria-pressed="${!!on}" aria-label="${esc(e.name)}"></button></div>${on?`<label class="f fnw">Date and place, if you know them<input data-fn="${esc(e.id)}" maxlength="80" value="${esc(S.fn[e.id]||'')}" placeholder="e.g. 12 May, Colombo" autocomplete="off"></label>`:''}`}).join('')}</div>`}
 function extrasCard(q){const isCu=S.group==='custom';const sel=!isCu&&q?q.p:null;
   const hasDrone=sel&&/drone/i.test(sel.includes||'');
-  const ex=(O.web.extras||[]).filter(e=>!(hasDrone&&/drone/i.test(e.id+' '+e.name))).filter(e=>!isCu||!(+e.price>0));
+  const ex=(O.web.extras||[]).filter(e=>!FN[e.id]).filter(e=>!(hasDrone&&/drone/i.test(e.id+' '+e.name))).filter(e=>!isCu||!(+e.price>0));
   if(!sel&&!isCu)return'';
   return`<div class="card" style="margin-top:8px"><h3 style="font-size:28px;margin-bottom:6px">Make it yours</h3>
     ${sel&&sel.album?`<div class="ex"><div class="t"><b>Extra album sheets</b><small>${rs(O.extraSheet)} a sheet · ${sel.sheets||'—'} sheets included</small></div><div class="stp"><button data-sh="-1" aria-label="Fewer">−</button><span>${S.sheets}</span><button data-sh="1" aria-label="More">+</button></div></div>`:''}
     ${ex.map(e=>+e.price>0?`<div class="ex"><div class="t"><b>${esc(e.name)}</b><small>${rs(e.price)}${e.unit?' per '+esc(e.unit):''}</small></div><div class="stp"><button data-ex="${esc(e.id)}" data-d="-1" aria-label="Less">−</button><span>${S.qty[e.id]||0}</span><button data-ex="${esc(e.id)}" data-d="1" aria-label="More">+</button></div></div>`
-      :`<div class="ex"><div class="t"><b>${esc(e.name)}</b><small>Depends on your plan · we’ll price it for you</small></div><button class="tog${S.qty[e.id]?' on':''}" data-tog="${esc(e.id)}" aria-label="${esc(e.name)}"></button></div>`).join('')}</div>`}
+      :`<div class="ex"><div class="t"><b>${esc(e.name)}</b><small>Depends on your plan · we’ll price it for you</small></div><button class="tog${S.qty[e.id]?' on':''}" data-tog="${esc(e.id)}" aria-label="${esc(e.name)}"></button></div>`).join('')}</div>`+fnCard()}
 function cuForm(q){const chips=k=>`<div class="chips">${CUL[k].map(([v,l])=>`<button class="chip${CU[k]===v?' on':''}" data-cu="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
   const step=(k,l,sub,min,max)=>`<div class="ex"><div class="t"><b>${l}</b><small>${sub}</small></div><div class="stp"><button data-cus="${k}" data-d="-1" data-min="${min}" data-max="${max}" aria-label="Less">−</button><span>${CU[k]}</span><button data-cus="${k}" data-d="1" data-min="${min}" data-max="${max}" aria-label="More">+</button></div></div>`;
   const tog=(k,l,sub)=>`<div class="ex"><div class="t"><b>${l}</b><small>${sub}</small></div><button class="tog${CU[k]?' on':''}" data-cut="${k}" aria-label="${l}"></button></div>`;
@@ -580,6 +588,7 @@ function secQuote(q){
   <div class="qwrap"><div class="card">${q?`<div class="lines">${q.L.map(([n,a])=>`<div><span>${esc(n)}</span><span>${rs(a)}</span></div>`).join('')}
       ${q.R.map(n=>`<div class="rq"><span>${esc(n)}</span><span>we’ll price it</span></div>`).join('')}
       <div class="tl"><span>Total</span><span>${rs(q.total)}${q.R.length?' +':''}</span></div>
+      ${q.R.length?`<p class="mut sm" style="margin:4px 0 10px">The total does not include ${esc(and(q.R))}. Vasanth will give you the price before you pay anything.</p>`:''}
       <div><span>Advance, after we confirm${q.pct?' (50%)':''}</span><span>${rs(q.adv)}</span></div>
       <div class="mut"><span>Balance, ${O.balanceDays||14} days before the event</span><span>${rs(q.bal)}</span></div></div>`
       :`<p class="mut" style="margin:0">Choose a package above to see your price.</p>`}</div>
@@ -599,7 +608,7 @@ function faq(){const A=O.advance||{},E=(O.web.extras||[]),pr=E.filter(e=>+e.pric
   ['one','Will you take another wedding on our day?','Not with Gold or Platinum. Yours is the only wedding we take that day.</p><p>★ With Basic and Silver, a separate team may cover a second wedding that day. Your own team stays with you. For photo only and video only, please ask us about your date.'],
   ['conf','When is our date reserved?','You choose a package and send us your request. There is nothing to pay at that point.</p><p>Vasanth confirms every booking personally. Then we hold your date, and your private link shows how to pay the advance, by bank transfer or at our showroom.</p><p>Your date is reserved once we have received the advance. Your receipt and your wedding planner then show on the same link.</p><p>For some dates, we would like to talk to you first. We will contact you on WhatsApp.'],
   pr.length&&['more','What do extras cost?',`<ul>${pr.map(e=>`<li>${esc(e.name)}: ${rs(e.price)}${e.unit?' per '+esc(e.unit):''}</li>`).join('')}</ul>`],
-  as.length&&['out','What is priced separately?',`${as.map(e=>esc(e.name)).join(', and ')}. Add it to your quote and we will tell you the price.`],
+  as.length&&['out','What is priced separately?',`${esc(and(as.map(e=>e.name)))}. Add it to your quote and we will tell you the price.`],
   ['rev','Can we ask for changes to our film?','Yes. One round of corrections is included.'],
   ['del','When will we see our film and album?','You see the first preview of your film within 60 days of your wedding day.</p><p>For the album, the 60 days start when you have chosen your photos. The sooner you choose, the sooner you see it.</p><p>After each preview, you tell us your corrections and we finish the work.'],
   ['keep','How long do you keep our files?','We keep your finished photos and film for at least 2 years. We delete the original raw files within 30 days after everything is delivered and you confirm it. Please save your own copies too.'],
@@ -616,13 +625,13 @@ function secBook(q){
   if(!drFree())return wrap('Ask to book',`Nothing to pay now. Vasanth confirms every booking personally.`,`<div class="card"><p style="margin:0 0 16px">${!DR?'Check your date with us first. Then choose your package and send us your request here.':st==='talk'?'We would like to talk to you about this date first. We will contact you on WhatsApp.':st==='waiting'?'You can send your request here as soon as we answer about your date. Your package choice stays while this page is open.':st==='load'||st==='err'?'We need to open your date request first.':'This date is not available. Ask us about another date to go on.'}</p><a class="cta maroon" href="#plan">${/waiting|talk/.test(st||'')?'See my date request':'Go to my date'}</a></div>`);
   const no=q&&shut(q.p),can=q&&!no;
   return wrap('Ask to book','Nothing to pay now. Vasanth will confirm this with you personally, and only then will you see how to pay the advance.',`<div class="card">
-    <div class="ord"><div class="row"><span>Couple</span><b>${esc(client())}</b></div><div class="row"><span>Date</span><b>${esc(fmtDate(S.date))}</b></div><div class="row"><span>WhatsApp</span><b>${esc(S.phone)}</b></div><div class="row"><span>Package</span><b>${q?esc((q.custom?'Your own, on ':'')+nice(q.p.name)):'Not chosen yet'}</b></div>${q?`<div class="row"><span>Total</span><b>${rs(q.total)}${q.R.length?' +':''}</b></div>`:''}</div>
+    <div class="ord"><div class="row"><span>Couple</span><b>${esc(client())}</b></div><div class="row"><span>Date</span><b>${esc(fmtDate(S.date))}</b></div><div class="row"><span>WhatsApp</span><b>${esc(S.phone)}</b></div><div class="row"><span>Package</span><b>${q?esc((q.custom?'Your own, on ':'')+nice(q.p.name)):'Not chosen yet'}</b></div>${q?`<div class="row"><span>Total</span><b>${rs(q.total)}${q.R.length?' +':''}</b></div>${q.L.slice(1).map(x=>`<div class="row"><span>${esc(x[0])}</span><b>included</b></div>`).join('')}${q.R.map(n=>`<div class="row"><span>${esc(n)}</span><b>price to come</b></div>`).join('')}`:''}</div>
     <label class="f">Email (optional)<input id="fe" type="email" value="${esc(S.email)}" autocomplete="email"></label>
-    <label class="f" style="margin-top:14px">Anything we should know? (optional)<textarea id="fnote" rows="2">${esc(S.note)}</textarea></label>
+    <label class="f" style="margin-top:14px">Anything we should know? (optional)<textarea id="fnote" rows="2" maxlength="300">${esc(S.note)}</textarea></label>
   ${S.err?`<div class="err" role="alert">${esc(S.err)}</div>`:''}
   <button class="cta maroon" id="go" style="margin-top:20px;width:100%;justify-content:center" ${can&&!S.busy?'':'disabled'}>${S.busy?'Sending…':'Send my request'}</button>
   ${no?`<p class="mut sm" style="margin:10px 0 0">For this package on this date, please <a href="${waLink('Hi, we would like '+nice(q.p.name)+' on '+fmtDate(S.date)+'. Can we talk about it?')}" target="_blank" rel="noopener">talk to us</a>, or <a href="#pk">choose another package</a>.</p>`:!q?'<p class="mut sm" style="margin:10px 0 0">Please <a href="#pk">choose a package</a> first.</p>':''}</div>`)}
-const orderRows=(d,more='')=>`<div class="ord"><div class="row"><span>Couple</span><b>${esc(client())}</b></div><div class="row"><span>Date</span><b>${esc(fmtDate(S.date))}</b></div><div class="row"><span>Package</span><b>${esc(nice(d.pkg||''))}</b></div>${(d.extras||[]).map(x=>`<div class="row"><span>${esc(x.desc)}${x.qty>1?' × '+x.qty:''}</span><b>${rs(x.amt)}</b></div>`).join('')}<div class="row"><span>Total</span><b>${rs(d.total)}${(d.ask||[]).length?' +':''}</b></div>${(d.ask||[]).length?`<div class="row"><span>We’ll price</span><b>${esc(d.ask.join(', '))}</b></div>`:''}<div class="row"><span>Advance</span><b>${rs(d.adv)}</b></div>${more}</div>`;
+const orderRows=(d,more='')=>`<div class="ord"><div class="row"><span>Couple</span><b>${esc(client())}</b></div><div class="row"><span>Date</span><b>${esc(fmtDate(S.date))}</b></div><div class="row"><span>Package</span><b>${esc(nice(d.pkg||''))}</b></div>${(d.extras||[]).map(x=>`<div class="row"><span>${esc(x.desc)}${x.qty>1?' × '+x.qty:''}</span><b>${rs(x.amt)}</b></div>`).join('')}<div class="row"><span>Total</span><b>${rs(d.total)}${(d.ask||[]).length?' +':''}</b></div>${(d.ask||[]).map(n=>`<div class="row"><span>${esc(n)}</span><b>price to come</b></div>`).join('')}<div class="row"><span>Advance</span><b>${rs(d.adv)}</b></div>${more}</div>`;
 const keepLink=()=>`<p class="mut sm" style="margin:18px 0 10px">Keep your private link. The next step shows there. Anyone who opens it can see your booking, so share it only with people you trust.</p><div class="drb"><a class="cta maroon" href="https://wa.me/?text=${encodeURIComponent('Our wedding booking – Candid Cine Frame\n'+drUrl())}" target="_blank" rel="noopener">Save link on WhatsApp</a><button class="cta dark" data-copy="${esc(drUrl())}">Copy link</button></div>`;
 /* the four stages after the request. Bank details arrive from the server only once the studio has confirmed */
 function orderView(st){
@@ -696,6 +705,8 @@ function render(){
   const q=quote();
   $('#app').innerHTML=ordered()?secEvent()+secBook(q)+secAfter()+secHonest()+secWhy()+secTrad():secWhy()+secEvent()+secHow()+secPkgs(q)+secQuote(q)+secAfter()+secHonest()+secBook(q)+secTrad();
   const sum=$('#sum');sum.classList.toggle('show',!!q&&!ordered());
+  const od=ordered(),al=document.querySelectorAll('#bar .pill,.hero a.cta[href="#plan"],.hero a.cta[href="#book"]');al.forEach(e=>{e.textContent=od?'My booking':DR&&e.matches('.pill')?'My date':'Check my date';e.setAttribute('href',od?'#book':'#plan')});
+  document.querySelectorAll('.hero a[href="#pk"]').forEach(e=>e.style.display=od?'none':'');
   jump();
   if(q){$('#sumT').textContent=rs(q.total)+(q.R.length?' +':'');$('#sumS').textContent=`${q.custom?'Your own package':nice(q.p.name)} · advance ${rs(q.adv)}`}
   reveal();
@@ -717,7 +728,7 @@ async function send(fn,p,sent){S.busy=true;S.err='';rerender();
   catch(e){S.busy=false;S.err='Couldn’t send just now ('+(e.message||e)+'). Please try again, or message us on WhatsApp.';rerender()}
   const ok=!S.err;await openDate();rerender();if(ok)$('#book').scrollIntoView({behavior:'smooth'})}
 function book(){const q=quote();if(!q||S.busy||!drFree()||shut(q.p))return;
-  send('ccf_date_request',{dateToken:DR.token,pkg:q.p.id,qty:q.qty,sheets:q.sheets,style:styleName(),type:S.type,email:S.email,note:S.note},()=>{})}
+  send('ccf_date_request',{dateToken:DR.token,pkg:q.p.id,qty:q.qty,sheets:q.sheets,style:styleName(),type:S.type,email:S.email,note:[fnNote(),S.note.trim()].filter(Boolean).join('\n')},()=>{})}
 function pay(){if(S.busy||!S.slip||!DR||DR.status!=='confirmed')return;
   send('ccf_date_pay',{dateToken:DR.token,amount:+String(($('#fa')||{}).value||DR.order.adv).replace(/[^\d.]/g,'')||0,slip:S.slip},()=>{S.slip=null})}
 /* ---------- events ---------- */
@@ -743,7 +754,7 @@ document.addEventListener('click',e=>{
   rerender();
 });
 const keep={fe:'email',fnote:'note'};
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S[t.dataset.k]=t.value;const g=$('#askDate');if(g)g.disabled=!canAsk()||drBusy}else if(t.id==='fd'){S.date=t.value;$('#fdT').textContent=dmy(t.value);$('#fdT').classList.toggle('e',!t.value);const g=$('#askDate');if(g)g.disabled=!canAsk()||drBusy}else if(t.id==='fv'){S.venue=t.value}else if(keep[t.id]){S[keep[t.id]]=t.value}else if(t.id==='fa')S.adv=+t.value.replace(/[^\d]/g,'')||0});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S[t.dataset.k]=t.value;const g=$('#askDate');if(g)g.disabled=!canAsk()||drBusy}else if(t.id==='fd'){S.date=t.value;$('#fdT').textContent=dmy(t.value);$('#fdT').classList.toggle('e',!t.value);const g=$('#askDate');if(g)g.disabled=!canAsk()||drBusy}else if(t.id==='fv'){S.venue=t.value}else if(t.dataset.fn){S.fn[t.dataset.fn]=t.value}else if(keep[t.id]){S[keep[t.id]]=t.value}else if(t.id==='fa')S.adv=+t.value.replace(/[^\d]/g,'')||0});
 document.addEventListener('change',async e=>{const t=e.target;
   if(t.id==='fslip'&&t.files[0]){try{let d=await shrink(t.files[0],1400,.7);if(d.length>500000)d=await shrink(t.files[0],1000,.55);S.slip={data:d,name:t.files[0].name}}catch(x){S.err='Could not read that photo. Try a screenshot.'}rerender()}});
 document.addEventListener('keydown',e=>{if(e.target.id==='fd'&&/^\d$/.test(e.key))e.target.classList.add('raw')});
