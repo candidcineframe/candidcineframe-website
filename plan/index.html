@@ -402,6 +402,8 @@ function secEvent(){
 let DR=null,drErr='',drBusy=false,drT=0;
 const drUrl=()=>location.href.replace(/[?#].*$/,'')+'?d='+encodeURIComponent(DR.token);
 const drFree=()=>!!DR&&DR.status==='free';
+/* a day that already has a wedding: "talk" keeps booking closed until the studio has spoken to the couple. If the studio then opens it, Gold and Platinum stay closed, because they promise the only wedding that day. The server checks both again. */
+const shut=p=>!!DR&&DR.only===false&&!!p&&oneDay(p)==='one';
 const canAsk=()=>!!S.date&&!!client()&&S.phone.replace(/\D/g,'').length>=9;
 const todayIso=()=>{const x=new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 /* the phone's own date picker, but always shown day first, with the month as a word so a swapped day and month is easy to see */
@@ -415,6 +417,8 @@ function dateBox(){
     <p>Thank you${S.bride||S.groom?', '+esc(client()):''}. We are checking this date for you. ${late?'Our answer will show here in a moment.':`Our answer will be here by <b>${by.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit',hour12:true})}</b>.`}</p>
     <p class="mut">Save your private link and open it again to see the answer. Meanwhile, have a look at our photos and packages below.</p>
     <div class="drb"><a class="cta maroon" href="https://wa.me/?text=${encodeURIComponent('Our wedding date request – Candid Cine Frame\n'+drUrl())}" target="_blank" rel="noopener">Save link on WhatsApp</a><button class="cta dark" data-copy="${esc(drUrl())}">Copy link</button></div><button class="chg" data-dr="new">Wrong date? Ask about another one</button></div>`}
+  if(st==='talk')return`<div class="drs"><span class="badge a">Let’s talk</span><h3>${esc(fmtDate(S.date))}</h3><p>We would like to talk to you about this date. We will contact you on WhatsApp.</p><p class="mut">You can also message us first. Meanwhile, have a look at our photos and packages below.</p><div class="drb"><a class="cta maroon" href="${waLink('Hi, we asked about '+fmtDate(S.date)+' for our wedding. Can we talk about it?')}" target="_blank" rel="noopener">Message us</a><button class="cta dark" data-dr="new">Ask about another date</button></div></div>`;
+  if(st==='free'&&DR.only===false)return`<div class="drs"><span class="badge g">✓ Open for you</span><h3>${esc(fmtDate(S.date))}</h3><p>You can now reserve this date. Please choose any package except Gold and Platinum. If you would like one of those, please talk to us.</p><div class="drb"><a class="cta maroon" href="#pk">Choose your package</a></div><button class="chg" data-dr="new">Wrong date? Ask about another one</button></div>`;
   if(st==='free')return`<div class="drs"><span class="badge g">✓ Free</span><h3>${esc(fmtDate(S.date))}</h3><p>Good news, we are free on your date and would love to be there. Choose your package next. The date becomes yours when you reserve it.</p><div class="drb"><a class="cta maroon" href="#pk">Choose your package</a></div><button class="chg" data-dr="new">Wrong date? Ask about another one</button></div>`;
   if(st==='booked')return`<div class="drs"><span class="badge g">✓ Reserved</span><h3>${esc(fmtDate(S.date))}</h3><p>This date is reserved for you. Your planner link has everything from here.</p></div>`;
   if(st==='taken'||st==='gone')return`<div class="drs"><span class="badge a">Not available</span><h3>${esc(fmtDate(S.date))}</h3><p>${st==='gone'?`We are sorry, ${dt} has just been reserved.`:`We are sorry, we are not free on ${dt}.`} If your date can move, ask us about another one.</p><div class="drb"><button class="cta maroon" data-dr="new">Ask about another date</button><a class="cta dark" href="${waLink('Hi, we asked about '+fmtDate(S.date)+' for our wedding. Can you help us?')}" target="_blank" rel="noopener">Message us</a></div></div>`;
@@ -439,12 +443,12 @@ async function openDate(){const tok=DR.token,was=DR.status;
   try{const d=await rpc('ccf_date_status',{p_token:tok});if(!DR||DR.token!==tok)return;
     if(d.error){DR=null;store.set('');setUrl();rerender();return}
     if(was==='load'||was==='err'){S.date=d.date;for(const k of['bride','groom','phone','venue'])if(!S[k])S[k]=d[k]||''}
-    DR={token:tok,status:d.status,replyBy:d.replyBy};if(d.status!==was)rerender()}
+    const o=DR.only,free=was==='free'||DR.wasFree;DR={token:tok,status:d.status,replyBy:d.replyBy,only:d.only_wedding,wasFree:free};if(d.status!==was||d.only_wedding!==o)rerender()}
   catch(e){if(DR&&DR.token===tok&&was==='load'){DR.status='err';rerender()}}
   watchDate()}
 /* look again every minute while waiting, and when the couple comes back to the page. Never while they are typing or paying. */
-function watchDate(){clearTimeout(drT);if(DR&&DR.status==='waiting')drT=setTimeout(()=>document.hidden?watchDate():openDate(),60000)}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DR&&(DR.status==='waiting'||DR.status==='free')&&!S.busy&&!S.done)openDate()});
+function watchDate(){clearTimeout(drT);if(DR&&(DR.status==='waiting'||DR.status==='talk'))drT=setTimeout(()=>document.hidden?watchDate():openDate(),60000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DR&&/waiting|talk|free|taken/.test(DR.status)&&!S.busy&&!S.done)openDate()});
 function styles(){const W=(O.web.styles||[]).filter(s=>s.name);return W.length?W.map((s,i)=>({id:s.id||'s'+i,name:s.name,sub:s.sub||''})):STYLES}
 function moments(){const W=O.web.moments||{};
   return(S.style&&(W[S.style]||MOMENTS[S.style]))||J}
@@ -500,7 +504,7 @@ function secPkgs(q){
   <div class="seg" style="margin-bottom:14px">${groups.map(g=>`<button class="${S.group===g[0]?'on':''}" data-group="${g[0]}">${g[1]}</button>`).join('')}</div>
   ${guide()}
   ${isCu?cuForm(q):`<div class="pkgs">${P.map((p,i)=>`<button class="pkg${feat(p)?' feat':''}${S.pkg===p.id?' on':''}" data-pkg="${esc(p.id)}" aria-pressed="${S.pkg===p.id}"><span class="ck">${S.pkg===p.id?'✓':''}</span>${feat(p)?'<span class="tag">Most loved</span>':''}
-    <h3>${esc(nice(p.name))}${oneDay(p)==='star'?'<sup class="star" aria-label="see the note below">★</sup>':''}</h3><div class="pr">${rs(p.price)}</div>${oneDay(p)==='one'?'<span class="own">One wedding a day</span>':''}${adds(P,i)?`<p class="adds">${adds(P,i)}</p>`:''}<ul>${String(p.includes||'').split('\n').filter(Boolean).map(x=>`<li>${esc(tidy(x))}</li>`).join('')}</ul>${vidFor(p)?`<span class="pvid" data-film="${esc(vidFor(p).url)}">Watch the short video</span>`:''}</button>`).join('')}</div>${P.some(p=>oneDay(p)==='star')?'<p class="mut sm starn">★ <a href="#faq" data-ask="one">Will you take another wedding on our day?</a></p>':''}${compare(P)}`}
+    <h3>${esc(nice(p.name))}${oneDay(p)==='star'?'<sup class="star" aria-label="see the note below">★</sup>':''}</h3><div class="pr">${rs(p.price)}</div>${shut(p)?'<span class="own">Please ask us for this date</span>':oneDay(p)==='one'?'<span class="own">One wedding a day</span>':''}${adds(P,i)?`<p class="adds">${adds(P,i)}</p>`:''}<ul>${String(p.includes||'').split('\n').filter(Boolean).map(x=>`<li>${esc(tidy(x))}</li>`).join('')}</ul>${vidFor(p)?`<span class="pvid" data-film="${esc(vidFor(p).url)}">Watch the short video</span>`:''}</button>`).join('')}</div>${P.some(p=>oneDay(p)==='star')?'<p class="mut sm starn">★ <a href="#faq" data-ask="one">Will you take another wedding on our day?</a></p>':''}${compare(P)}`}
   ${words()}
   ${extrasCard(q)}
   </div></section>`}
@@ -587,7 +591,7 @@ function faq(){const A=O.advance||{},E=(O.web.extras||[]),pr=E.filter(e=>+e.pric
   return[
   ['adv','How much is the advance?',`${rs(+A.amt||50000)} reserves your date. For a photo only package it is ${+A.pct||50}% of the price. The balance is due ${O.balanceDays||14} days before the wedding.`],
   ['one','Will you take another wedding on our day?','Not with Gold or Platinum. Yours is the only wedding we take that day.</p><p>★ With Basic and Silver, a separate team may cover a second wedding that day. Your own team stays with you. For photo only and video only, please ask us about your date.'],
-  ['conf','When is our date reserved?','When you confirm your booking here and get your order number. We then check your bank slip. If you choose to pay at our showroom, we call you first, and the date is reserved once you book with us there.'],
+  ['conf','When is our date reserved?','When you confirm your booking here and get your order number. We then check your bank slip. If you choose to pay at our showroom, we call you first, and the date is reserved once you book with us there.</p><p>For some dates, we would like to talk to you first. We will contact you on WhatsApp before you can book.'],
   pr.length&&['more','What do extras cost?',`<ul>${pr.map(e=>`<li>${esc(e.name)}: ${rs(e.price)}${e.unit?' per '+esc(e.unit):''}</li>`).join('')}</ul>`],
   as.length&&['out','What is priced separately?',`${as.map(e=>esc(e.name)).join(', and ')}. Add it to your quote and we will tell you the price.`],
   ['rev','Can we ask for changes to our film?','Yes. One round of corrections is included.'],
@@ -601,9 +605,9 @@ function secHonest(){return`<section class="s" id="faq" style="background:var(--
   <div class="hon">${HON.map(([i,t,d])=>`<div class="ho rv"><div class="ic">${i}</div><b>${t}</b><p>${d}</p></div>`).join('')}</div></div></section>`}
 function secBook(q){
   if(S.done)return doneView();
-  const can=q&&drFree()&&client()&&S.phone.replace(/\D/g,'').length>=9;
+  const no=q&&shut(q.p),can=q&&!no&&drFree()&&client()&&S.phone.replace(/\D/g,'').length>=9;
   if(!drFree())return`<section class="s" id="book"><div class="wrap"><div class="sh rv"><div class="eyebrow"><span class="step">4</span>Reserve</div><h2>Reserve your date</h2></div>
-  <div class="card"><p style="margin:0 0 16px">${!DR?'Check your date with us first. Once we say it is free, you can reserve it here.':DR.status==='waiting'?'You can reserve here as soon as we confirm your date. Your package choice stays while this page is open.':DR.status==='booked'?'Your date is already reserved. Thank you.':DR.status==='load'||DR.status==='err'?'We need to open your date request first.':'This date is not available. Ask us about another date to go on.'}</p>${DR&&DR.status==='booked'?'':'<a class="cta maroon" href="#plan">'+(DR&&DR.status==='waiting'?'See my date request':'Go to my date')+'</a>'}</div></div></section>`;
+  <div class="card"><p style="margin:0 0 16px">${!DR?'Check your date with us first. Once we say it is free, you can reserve it here.':DR.status==='talk'?'We would like to talk to you about this date before you reserve it. We will contact you on WhatsApp.':DR.status==='waiting'?'You can reserve here as soon as we confirm your date. Your package choice stays while this page is open.':DR.status==='booked'?'Your date is already reserved. Thank you.':DR.status==='load'||DR.status==='err'?'We need to open your date request first.':'This date is not available. Ask us about another date to go on.'}${DR&&DR.wasFree&&/talk|gone|taken/.test(DR.status)?' If you have already sent an advance, please message us and we will sort it out with you.':''}</p>${DR&&DR.status==='booked'?'':'<a class="cta maroon" href="#plan">'+(DR&&/waiting|talk/.test(DR.status)?'See my date request':'Go to my date')+'</a>'}</div></div></section>`;
   const B=String(O.bank||'').split('·').map(x=>x.trim()).filter(Boolean);
   const advIn=S.adv||(q?q.adv:0);
   return`<section class="s" id="book"><div class="wrap">
@@ -625,7 +629,7 @@ function secBook(q){
     <input type="file" id="fslip" accept="image/*" hidden>`:''}
   ${S.err?`<div class="err">${esc(S.err)}</div>`:''}
   <button class="cta maroon" id="go" style="margin-top:20px;width:100%;justify-content:center" ${can&&!S.busy?'':'disabled'}>${S.busy?'Saving…':S.how==='bank'?'Confirm my booking':'Send my details'}</button>
-  ${!q?'<p class="mut sm" style="margin:10px 0 0">Choose a package first.</p>':!can?'<p class="mut sm" style="margin:10px 0 0">Add both names and your WhatsApp number.</p>':''}
+  ${no?`<p class="mut sm" style="margin:10px 0 0">For this package on this date, please <a href="${waLink('Hi, we would like '+nice(q.p.name)+' on '+fmtDate(S.date)+'. Can we talk about it?')}" target="_blank" rel="noopener">talk to us</a>, or <a href="#pk">choose another package</a>.</p>`:!q?'<p class="mut sm" style="margin:10px 0 0">Choose a package first.</p>':!can?'<p class="mut sm" style="margin:10px 0 0">Add both names and your WhatsApp number.</p>':''}
   </div></div></section>`}
 function doneView(){const d=S.done;
   if(d.enquiry)return`<section class="s" id="book"><div class="wrap done"><div class="big">✓</div><h2 style="font-size:44px">Thank you${S.bride?', '+esc(S.bride.split(' ')[0]):''}</h2><p class="mut">We have your details and your choices. We’ll call you on ${esc(S.phone)} to fix a time at our showroom.</p></div></section>`;
@@ -696,7 +700,7 @@ function shrink(file,max,qual){return new Promise((res,rej)=>{const r=new FileRe
 
 /* ---------- book ---------- */
 async function rpc(fn,body){const r=await fetch(CFG.supabaseUrl+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
-async function book(){const q=quote();if(!q||S.busy)return;S.busy=true;S.err='';rerender();
+async function book(){const q=quote();if(!q||S.busy||shut(q.p))return;S.busy=true;S.err='';rerender();
   const ev=[{date:S.date,name:S.type,venue:S.venue}];
   try{
     if(S.how==='cash'){
@@ -707,7 +711,7 @@ async function book(){const q=quote();if(!q||S.busy)return;S.busy=true;S.err='';
       const adv=+String(($('#fa')||{}).value||S.adv||q.adv).replace(/[^\d.]/g,'')||0;
       if(!S.slip&&!confirm('No slip added. Book now and send the slip later on WhatsApp?')){S.busy=false;rerender();return}
       const d=await rpc('ccf_public_book',{p:{client:client(),phone:S.phone,email:S.email,type:S.type,style:styleName(),note:S.note,events:ev,pkg:q.p.id,qty:q.qty,sheets:q.sheets,advance:adv,slip:S.slip,dateToken:DR&&DR.token}});
-      if(d.error)throw new Error(d.error);S.done=d;if(DR)DR.status='booked';
+      if(d.error){openDate();throw new Error(d.error)}S.done=d;if(DR)DR.status='booked';
     }
     S.busy=false;render();setTimeout(()=>$('#book').scrollIntoView({behavior:'smooth'}),60);
   }catch(e){S.busy=false;S.err='Couldn’t save just now ('+(e.message||e)+'). Please try again, or message us on WhatsApp.';rerender()}
