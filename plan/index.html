@@ -64,15 +64,13 @@ section .cta:not(.dark):not(.maroon),.card .cta:not(.dark):not(.maroon){backgrou
 .scrollhint:after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;background:#fff;border-radius:2px;animation:sh 1.8s infinite}
 @keyframes sh{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 
-/* promise band */
-.promise{background:var(--pale);color:var(--ink);padding:64px 0}
-.promise .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
-@media(max-width:820px){.promise .grid{grid-template-columns:1fr;gap:24px}}
-.promise h2{font-size:clamp(36px,6vw,60px);color:var(--ink)}.promise h2 em{color:var(--maroon)}
-.promise p{color:var(--mute);font-size:18px;margin:14px 0 0}
-.ptiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pt{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.pt:first-child{grid-column:span 2}.pt b{display:block;font:500 26px var(--d);color:var(--maroon)}.pt span{font-size:14.5px;color:var(--mute)}
+/* five questions */
+.why{background:var(--wine);color:#fff}
+.why .eyebrow{color:#E3CFA4}.why .sh h2{color:#fff;max-width:15ch}.why .sh p{color:#E3DED6}
+.asks{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.2)}
+.asks li{display:grid;grid-template-columns:1fr 1.1fr;gap:4px 40px;align-items:center;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.asks .q{font-size:21px;color:#E3DED6}.asks .a b{display:block;font:500 clamp(34px,5vw,50px)/1.1 var(--d)}.asks .a span{display:block;margin-top:6px;font-size:16px;color:#E3DED6}
+@media(max-width:700px){.asks li{grid-template-columns:1fr;padding:20px 0}.asks .q{font-size:16px}}
 
 /* sections */
 section.s{padding:72px 0}
@@ -168,7 +166,7 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 .note{background:var(--goldsoft);border-radius:14px;padding:12px 15px;font-size:14.5px;color:var(--ink);margin-top:14px}
 
 /* honest promises */
-.hon{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.hon{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
 .ho{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .ho .ic{width:44px;height:44px;border-radius:14px;background:var(--pale);display:grid;place-items:center;color:var(--maroon);font-size:21px;margin-bottom:14px}
 .ho b{display:block;font:500 25px/1.1 var(--d)}.ho p{margin:8px 0 0;color:var(--mute);font-size:15.5px}
@@ -257,7 +255,7 @@ footer b{color:var(--ink)}footer a{color:var(--maroon)}
 .load{padding:90px 0;text-align:center;color:var(--mute)}
 @media(max-width:560px){.hero .stats{flex-wrap:nowrap;gap:16px}.hero .stats b{font-size:20px;white-space:nowrap}.hero .stats span{font-size:11.5px}}
 @media(max-width:560px) and (max-height:720px){.hero h1{font-size:34px}.hero p.lead2{display:none}.hero .stats{margin:14px 0}}
-@media print{.bar,.sum,.hero,.promise,section.s:not(#book),.craft,footer{display:none!important}}
+@media print{.bar,.sum,.hero,section.s:not(#book),.craft,footer{display:none!important}}
 </style>
 </head>
 <body>
@@ -274,18 +272,6 @@ footer b{color:var(--ink)}footer a{color:var(--maroon)}
   </div></div>
   <span class="scrollhint" aria-hidden="true"></span>
 </section>
-
-<section class="promise"><div class="wrap grid">
-  <div class="rv"><div class="eyebrow">Our promise</div><h2>One wedding a day.<br><em>Your day is ours alone.</em></h2>
-    <p>We never take two weddings on the same day. Whichever package you choose, the whole team on your day is there for you only.</p></div>
-  <div class="ptiles rv">
-    <div class="pt"><b>Photos</b><span>Natural candid photos of the real moments, and guided bridal and couple portraits.</span></div>
-    <div class="pt"><b>Film</b><span>4K cinema cameras, prime lenses and proper sound, not phone-style shooting.</span></div>
-    <div class="pt"><b>Rituals</b><span>Jaffna, Colombo, Indian, Iyer and more. We know what comes next.</span></div>
-    <div class="pt"><b>Light</b><span>Small LED lights, kept back so your mandapam decoration stays clear.</span></div>
-    <div class="pt"><b>Safe</b><span>Two memory cards in every camera and a double backup the same day.</span></div>
-  </div>
-</div></section>
 
 <main id="app"><div class="load">Loading…</div></main>
 
@@ -406,6 +392,16 @@ async function checkDate(){const d=S.date;if(!d){S.av=null;return}S.av={d,st:'wa
 function styles(){const W=(O.web.styles||[]).filter(s=>s.name);return W.length?W.map((s,i)=>({id:s.id||'s'+i,name:s.name,sub:s.sub||''})):STYLES}
 function moments(){const W=O.web.moments||{};
   return(S.style&&(W[S.style]||MOMENTS[S.style]))||J}
+/* what we want couples to remember when they compare quotes: a question for every studio, and our answer */
+const WHY=[
+  ['How many weddings will you take on our day?','One.','Yours. The whole team is there for you only, whichever package you choose.'],
+  ['Will you stop or direct our rituals?','Never.','We know what comes next, so we are in the right place before it happens. We guide you only for the portraits.'],
+  ['Where will your lights stand?','Well back.','Small, cool LED lights, so your mandapam decoration is never blocked.'],
+  ['What if a memory card fails?','There is a second.','Photos are written to two cards at once, then backed up twice the same day.'],
+  ['Will we see our album and film before they are finished?','Yes, both.','You pick your photos online, then preview the album and the film before we deliver.']];
+function secWhy(){return`<section class="s why" id="why"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">Before you choose</div><h2>Five questions to ask any studio</h2><p>Your day happens once. Ask everyone who gives you a quote, and ask us too. Here are our answers.</p></div>
+  <ol class="asks">${WHY.map(([q,a,d])=>`<li class="rv"><div class="q">${q}</div><div class="a"><b>${a}</b><span>${d}</span></div></li>`).join('')}</ol></div></section>`}
 function secFilm(){const L=moments();if(!L)return'';
   return`<section class="s" style="padding-top:20px"><div class="wrap">
   <div class="sh rv"><div class="eyebrow">Your ceremony, in photos and film${S.style?' · '+esc(styleName()):''}</div><h2>Every moment that matters</h2></div>
@@ -481,8 +477,6 @@ function secQuote(q){
       <a class="cta" href="#book" style="margin-top:18px">Reserve my date</a></div></div>
   </div></section>`}
 const HON=[
-  ['📷','Candid during the rituals','We never stop or direct a ritual. What happens is what we capture, from the right place, before it happens.'],
-  ['💡','Light that respects your mandapam','Small, cool LED lights instead of old 1000-watt halogens. We place them well back, so your decoration is never blocked and no one feels the heat.'],
   ['✨','Guided for bridal portraits','Bridal and couple portraits are a mix: some guided poses for the best light and angles, and natural moments whenever they happen.'],
   ['🎬','A ceremony film, not CCTV','We keep every important ritual and edit out the waiting, so your film flows like a story. No hours of unedited footage.'],
   ['🙏','Aseervatham as its own clip','Guest blessings come as a separate clip, filmed calmly from a distance, so your guests are never held up.'],
@@ -552,7 +546,7 @@ function craft(){
 function render(){
   if(!S.group)S.group=defGroup();
   const q=quote();
-  $('#app').innerHTML=secEvent()+secFilm()+secWork()+secHow()+secPkgs(q)+secQuote(q)+secHonest()+secBook(q)+(S.done?'':secAfter());
+  $('#app').innerHTML=secEvent()+secWhy()+secFilm()+secWork()+secHow()+secPkgs(q)+secQuote(q)+secHonest()+secBook(q)+(S.done?'':secAfter());
   const sum=$('#sum');sum.classList.toggle('show',!!q&&!S.done);
   if(q){$('#sumT').textContent=rs(q.total)+(q.R.length?' +':'');$('#sumS').textContent=`${q.custom?'Your own package':nice(q.p.name)} · advance ${rs(q.adv)}`}
   reveal();
