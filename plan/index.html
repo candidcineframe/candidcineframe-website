@@ -143,6 +143,12 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 .pkg li:before{content:"";position:absolute;left:2px;top:13px;width:12px;height:7px;border-left:2px solid var(--maroon);border-bottom:2px solid var(--maroon);transform:rotate(-45deg)}
 .pkg .ck{position:absolute;top:18px;right:18px;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-size:15px}
 .pkg.on .ck{background:var(--green);border-color:var(--green)}
+.guide{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px}.guide h3{font-size:26px;margin-bottom:14px}
+.gos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.go{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;font-size:15px}.go.on{border-color:var(--maroon);background:var(--pale)}
+.go b{display:block;font:500 21px/1.2 var(--d);margin-bottom:4px}.go span,.go small{display:block}.go small{color:var(--mute);font-size:14px;margin-top:3px}
+.guide table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}.guide th{font:600 13px var(--f);color:var(--mute);text-align:right;padding:6px 0}.guide td{border-top:1px solid var(--line);padding:7px 0 7px 8px;text-align:right;vertical-align:top;white-space:nowrap}
+.guide th:first-child,.guide td:first-child{text-align:left;padding-left:0;white-space:normal}.guide td small{display:block;color:var(--mute);font-size:13px}
 .oneday{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;background:var(--goldsoft);border-radius:18px;padding:14px 18px;margin:6px 0 18px;color:var(--ink)}
 .oneday b{font:500 24px var(--d);white-space:nowrap}
 
@@ -333,11 +339,11 @@ const GEAR=[['01_canon_eos_c400','Canon EOS C400','Cinema camera'],['02_canon_eo
 
 /* ---------- packages ---------- */
 const groupOf=p=>p.group||(/^po/i.test(p.id)?'photo':/^vo/i.test(p.id)?'video':p.album?'album':'digital');
-const GROUPS=[['album','With album'],['digital','Digital only'],['photo','Photo only'],['video','Video only'],['custom','Build your own']];
+const GROUPS=[['digital','Digital only'],['album','With album'],['photo','Photo only'],['video','Video only'],['custom','Build your own']];
 const nice=n=>String(n).replace(/\s*\((photo only|video)\)\s*/i,'').replace(/^PO\b/,'Photo').replace(/^VO\b/,'Video');
 /* weddings only: leave other functions out of package text */
 const tidy=t=>String(t).replace(/\b(birthday|puberty ceremony|saree ceremony)\s*(·\s*|$)/ig,'').replace(/^registration/,'Registration');
-const defGroup=()=>'album';
+const defGroup=()=>(GROUPS.find(g=>(O.packages||[]).some(p=>groupOf(p)===g[0]))||['custom'])[0];
 const xp=id=>+(((O.web.extras||[]).find(e=>e.id===id)||{}).price)||0;
 function feat(p){const t=String(p.includes||'');return{photo:p.photo!==false,video:!!p.video,album:!!p.album,sheets:+p.sheets||0,hours:+((t.match(/(\d+)\s*hours?/i)||[])[1])||0,
   two:/two candid/i.test(t),hl:!!p.video&&/highlight/i.test(t),groom:/groom|both covered/i.test(t),drone:/drone/i.test(t)}}
@@ -439,10 +445,21 @@ function secPkgs(q){
   <div class="sh rv"><div class="eyebrow"><span class="step">2</span>Packages</div><h2>Choose your package</h2><p>Swipe to compare. Tap one to choose it, then make it yours below.</p></div>
   <div class="oneday rv"><b>One wedding a day</b><span>Silver, Gold or Platinum, our whole team on your day is yours alone.</span></div>
   <div class="seg" style="margin-bottom:14px">${groups.map(g=>`<button class="${S.group===g[0]?'on':''}" data-group="${g[0]}">${g[1]}</button>`).join('')}</div>
+  ${guide()}
   ${isCu?cuForm(q):`<div class="pkgs">${P.map(p=>`<button class="pkg${feat(p)?' feat':''}${S.pkg===p.id?' on':''}" data-pkg="${esc(p.id)}" aria-pressed="${S.pkg===p.id}"><span class="ck">${S.pkg===p.id?'✓':''}</span>${feat(p)?'<span class="tag">Most loved</span>':''}
     <h3>${esc(nice(p.name))}</h3><div class="pr">${rs(p.price)}</div><ul>${String(p.includes||'').split('\n').filter(Boolean).map(x=>`<li>${esc(tidy(x))}</li>`).join('')}</ul>${vidFor(p)?`<span class="pvid" data-film="${esc(vidFor(p).url)}">Watch the short video</span>`:''}</button>`).join('')}</div>`}
   ${extrasCard(q)}
   </div></section>`}
+/* digital or album? The price table is worked out from the live packages (album package "gold" pairs with digital "dgold") */
+function guide(){if(S.group!=='digital'&&S.group!=='album')return'';
+  const by=id=>(O.packages||[]).find(p=>p.id===id);
+  const L=(O.packages||[]).filter(a=>groupOf(a)==='album').map(a=>[a,by('d'+a.id)]).filter(x=>x[1]);if(!L.length)return'';
+  const opt=(g,t,d,w)=>`<button class="go${S.group===g?' on':''}" data-group="${g}" aria-pressed="${S.group===g}"><b>${t}</b><span>${d}</span><small>${w}</small></button>`;
+  return`<div class="guide"><h3>Which one should I choose?</h3><div class="gos">
+    ${opt('digital','Digital only','Your edited photos and your film, as digital files. No printed album.','Best if you mostly share your photos by phone.')}
+    ${opt('album','With album','The same hours and the same team, plus a printed wedding album.','Best if you want an album to hold and keep for years.')}</div>
+    <table><thead><tr><th>Package</th><th>Digital only</th><th>With album</th></tr></thead><tbody>
+    ${L.map(([a,d])=>`<tr><td><b>${esc(nice(a.name))}</b><small>${a.sheets?`Album: ${+a.sheets} sheets`:'Printed album'}${(+a.frames||0)>(+d.frames||0)?', plus a frame':''}</small></td><td>${rs(d.price)}</td><td>${rs(a.price)}<small>+ ${rs(a.price-d.price)}</small></td></tr>`).join('')}</tbody></table></div>`}
 function extrasCard(q){const isCu=S.group==='custom';const sel=!isCu&&q?q.p:null;
   const hasDrone=sel&&/drone/i.test(sel.includes||'');
   const ex=(O.web.extras||[]).filter(e=>!(hasDrone&&/drone/i.test(e.id+' '+e.name))).filter(e=>!isCu||!(+e.price>0));
