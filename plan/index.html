@@ -164,8 +164,12 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 .guide th:first-child,.guide td:first-child{text-align:left;padding-left:0;white-space:normal}.guide td small{display:block;color:var(--mute);font-size:13px}
 .words{margin:14px 0}.words h3{font-size:26px;margin-bottom:8px}.det.nt{border-color:var(--line)}.det.nt:last-child{border-bottom:1px solid var(--line)}.det.nt summary{font-size:20px;line-height:1.25;padding:14px 0}.det.nt summary small{font-size:14px}
 .det.nt .body{padding-bottom:16px;max-width:680px}.det.nt p{margin:0 0 10px}.det.nt ul{margin:0 0 10px;padding-left:20px}.det.nt li{margin-bottom:6px}
-.oneday{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;background:var(--goldsoft);border-radius:18px;padding:14px 18px;margin:6px 0 18px;color:var(--ink)}
-.oneday b{font:500 24px var(--d);white-space:nowrap}
+.pkg .adds{margin:8px 0 2px;color:var(--maroon);font:600 14.5px/1.4 var(--f)}
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px}.cmp th,.cmp td{padding:8px 3px;border-top:1px solid var(--line);text-align:center;vertical-align:top;font-weight:400;overflow-wrap:break-word}.cmp thead th{border:0;font-weight:700}.cmp tbody th{text-align:left;color:var(--mute);padding-left:0}.cmp tbody tr:first-child td{font-weight:700;font-variant-numeric:tabular-nums}@media(max-width:480px){.cmp{font-size:12px}.cmp th,.cmp td{padding:7px 1px}}
+.hb{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hb .cta{margin:0}@media(max-width:420px){.hb{flex-wrap:nowrap}.hb .cta{flex:1;justify-content:center;padding-left:8px;padding-right:8px;font-size:15.5px;white-space:nowrap}}.cta.gh{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}.jump{gap:10px;justify-content:center}.jump .cta{flex:1;justify-content:center;white-space:nowrap;padding:12px 10px}
+.pshots{display:flex;flex-wrap:wrap;gap:16px;margin:22px 0 0;justify-content:center}.pshots img{width:calc(50% - 8px);max-width:280px;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(40,55,70,.14)}.pshots figcaption{flex-basis:100%;text-align:center;color:var(--mute);font-size:14.5px}
+.who{max-width:760px;margin:18px 0 0;color:var(--mute);font-size:15.5px}.who b{color:var(--ink)}
+.dt{position:relative;display:block}.dt #fd:not(.raw){color:transparent;-webkit-text-fill-color:transparent}.dt #fd:not(.raw)::-webkit-datetime-edit,.dt #fd:not(.raw)::-webkit-date-and-time-value{color:transparent;opacity:0}.dt i{position:absolute;left:17px;top:0;bottom:0;display:flex;align-items:center;font:400 17px var(--f);color:var(--ink);pointer-events:none}.dt i.e{color:var(--mute)}.dt:has(.raw) i{display:none}
 
 /* extras */
 .ex{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.ex:first-child{border-top:0}
@@ -283,9 +287,9 @@ footer b{color:var(--ink)}footer a{color:var(--maroon)}
   <div class="in"><div class="wrap">
     <h1>Thank you for considering us</h1>
     <p class="lead">It would be our honour to witness your happiest day through our lenses.</p>
-    <p class="lead2">Photos and films by a team that knows every ritual.</p>
+    <p class="lead2">Photos and films by a team that understands your wedding traditions.</p>
     <ul class="stats"><li><b>1,000+</b><span>weddings covered</span></li><li><b>Since 2004</b><span>in Wellawatte, Colombo</span></li><li><b>One</b><span>wedding a day</span></li></ul>
-    <a class="cta" href="#plan">Check my date &amp; see prices</a>
+    <div class="hb"><a class="cta" href="#plan">Check my date</a><a class="cta gh" href="#pk">See packages</a></div>
   </div></div>
   <span class="scrollhint" aria-hidden="true"></span>
 </section>
@@ -300,6 +304,7 @@ footer b{color:var(--ink)}footer a{color:var(--maroon)}
 <footer><div class="wrap" id="foot"></div></footer>
 
 <div class="sum" id="sum"><div class="tot"><b id="sumT">—</b><small id="sumS"></small></div><a class="cta" href="#book" id="sumGo">Reserve my date</a></div>
+<nav class="sum jump" id="jump" aria-label="Shortcuts"><a class="cta" href="#plan" id="jDate">Check my date</a><a class="cta gh" href="#pk">See packages</a></nav>
 <div class="player" id="player"><button class="x" aria-label="Close" data-close>✕</button><video id="pv" controls playsinline></video><iframe id="pf" title="Film" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden></iframe></div>
 
 <script>window.GLO_CONFIG={supabaseUrl:'https://ajwmbvwpyaojattengty.supabase.co',supabaseKey:'sb_publishable_Xh-OR3qS7L5ebuQOkIDHVw_vcOD1E3g'};</script>
@@ -325,7 +330,7 @@ const STYLES=[
   {id:'upcountry',name:'Up-country Tamil',sub:'Indian-origin families, hill-country traditions'},
   {id:'batticaloa',name:'Batticaloa',sub:'East-coast customs and kovil weddings'}];
 /* key moments always in the film (★ = the heart of the day). The priest's order differs; we confirm it with you. */
-const J=['Groom’s arrival|The Tolan’s welcome, garland and arati','Ganapathi puja|The coconut breaks, the ceremony begins','Navadhanyam|Nine grains, the ladies’ arati','Kappu|The yellow thread on his hand','Bride’s entry|With the Tholi and her parents','Kanyadhanam|Her parents give her hand','Thali blessings|The thali goes round for blessings','Koorai saree|The groom’s gift; she returns in it','★Thali tying|At the auspicious time, from every angle','Kumkum &amp; garlands|Her first kumkum as his wife','Paal-pazham|Milk and banana, three times each','Metti on the ammi|The toe ring on the grinding stone','Ring game|Who finds the ring in the pot?','Parents’ blessings|Often the most emotional moment','Final arati|The rituals are complete'];
+const J=['Groom’s arrival|The Tolan’s welcome, garland and arati','Ganapathi puja|The coconut breaks, the ceremony begins','Navadhanyam|Nine grains, the ladies’ arati','Kappu|The yellow thread on his hand','Bride’s entry|With the Tholi and her parents','Kanyadhanam|Her parents give her hand','Thali blessings|The thali goes round for blessings','Koorai saree|The groom’s gift; she returns in it','★Thali tying|At the auspicious time, from more than one angle','Kumkum &amp; garlands|Her first kumkum as his wife','Paal-pazham|Milk and banana, three times each','Metti on the ammi|The toe ring on the grinding stone','Ring game|Who finds the ring in the pot?','Parents’ blessings|Often the most emotional moment','Final arati|The rituals are complete'];
 const IND=['Groom’s arrival|Welcome, garland and arati','Ganesh puja|The ceremony begins','Pandakal|The ladies plant the sacred branch','Kumbam arati|Lamp, grains and betel leaves','Navadhanyam|Nine grains for a good life','Kappu|The yellow thread','Bride’s entry|With her family','Kanyadhanam|Her parents give her hand','Thali blessings|Blessed by the guests','Saree change|She returns in the groom’s saree','★Thali tying|Seated on her father’s lap','Kumkum &amp; garlands|Her first kumkum as his wife','Paal-pazham|Milk and banana','Metti &amp; ammi|Toe ring on the grinding stone','Blessings &amp; arati|Parents and elders bless them'];
 const IYER=['Groom’s arrival|Welcome with nadaswaram','Ganapathi puja|The ceremony begins','Kasi Yatra|The pretend journey and the umbrella','Maalai maatral|Garlands exchanged three times','Oonjal|The swing and the coloured rice balls','Kanyadhanam|Her father gives her hand','Koorai saree|She returns in the nine-yard saree','★Mangalya dharanam|The thali tied at the Muhurtham','Saptapadi|Seven steps around the fire','Ammi &amp; Arundhati|The grinding stone and the star','Komatha puja|The cow’s blessing','Paal-pazham|Milk and banana','Blessings|Elders bless the couple'];
 /* the homes follow the style of wedding (owner, 24 Dec 2026): [bride's home, groom's home] */
@@ -398,6 +403,8 @@ const drUrl=()=>location.href.replace(/[?#].*$/,'')+'?d='+encodeURIComponent(DR.
 const drFree=()=>!!DR&&DR.status==='free';
 const canAsk=()=>!!S.date&&!!client()&&S.phone.replace(/\D/g,'').length>=9;
 const todayIso=()=>{const x=new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+/* the phone's own date picker, but always shown day first */
+const dmy=d=>d?d.split('-').reverse().join('/'):'DD/MM/YYYY';
 function dateBox(){
   const st=DR&&DR.status,dt=`<b>${esc(fmtDate(S.date))}</b>`;
   if(st==='load')return'<p class="mut" style="margin:0">Opening your request…</p>';
@@ -411,7 +418,7 @@ function dateBox(){
   if(st==='booked')return`<div class="drs"><span class="badge g">✓ Reserved</span><h3>${esc(fmtDate(S.date))}</h3><p>This date is reserved for you. Your planner link has everything from here.</p></div>`;
   if(st==='taken'||st==='gone')return`<div class="drs"><span class="badge a">Not available</span><h3>${esc(fmtDate(S.date))}</h3><p>${st==='gone'?`We are sorry, ${dt} has just been reserved.`:`We are sorry, we are not free on ${dt}.`} If your date can move, ask us about another one.</p><div class="drb"><button class="cta maroon" data-dr="new">Ask about another date</button><a class="cta dark" href="${waLink('Hi, we asked about '+fmtDate(S.date)+' for our wedding. Can you help us?')}" target="_blank" rel="noopener">Message us</a></div></div>`;
   return`<div class="g2">
-    <label class="f">Wedding date<input type="date" id="fd" min="${todayIso()}" value="${esc(S.date)}"></label>
+    <label class="f">Wedding date<span class="dt"><input type="date" id="fd" min="${todayIso()}" value="${esc(S.date)}"><i id="fdT" class="${S.date?'':'e'}" aria-hidden="true">${dmy(S.date)}</i></span></label>
     <label class="f">Venue or town (optional)<input id="fv" value="${esc(S.venue)}" placeholder="e.g. Vajira Pillaiyar Kovil, Colombo"></label>
     <label class="f">Bride’s name<input data-k="bride" value="${esc(S.bride)}" autocomplete="off"></label>
     <label class="f">Groom’s name<input data-k="groom" value="${esc(S.groom)}" autocomplete="off"></label>
@@ -442,10 +449,10 @@ function moments(){const W=O.web.moments||{};
   return(S.style&&(W[S.style]||MOMENTS[S.style]))||J}
 /* what we want couples to remember when they compare quotes: a question for every studio, and our answer */
 const WHY=[
-  ['How many weddings will you take on our day?','One. Your day is ours alone.','We never take two weddings on the same day. The whole team is there for you only, whichever package you choose.'],
-  ['Will you stop or direct our rituals?','Never.','Your moments stay real. We know what comes next, and our crew talk on wireless headsets, so every camera is ready before it happens. We guide you only for the portraits.'],
-  ['Where will your lights stand?','Well back.','Small, cool LED lights, so your mandapam decoration is never blocked.'],
-  ['Do you record our film to two cards at the same time?','Always.','If one card fails, your day is still safe on the other. We do the same for your photos, and back everything up twice the same day. If we can see a risk, we plan for it. We never take chances with your wedding day.'],
+  ['How many weddings will you take on our day?','One. Our team is dedicated to your wedding day.','We take one wedding a day. That is the same for every package, from Basic to Platinum, and for photo only and video only.'],
+  ['Will you stop or direct our rituals?','No. The rituals are yours.','Your moments stay real. We know the usual order, and our crew talk on wireless headsets, so our cameras are ready when it happens. We guide you for the portraits.'],
+  ['Where will your lights stand?','Well back.','We use small, cool LED lights and position them carefully, to keep your mandapam decoration in view.'],
+  ['Do you record our film to two cards at the same time?','Yes, for your ceremony.','If one card fails, the other still has it. Your photos go to two cards as well, and after the wedding we make two backup copies. If we can see a risk, we plan for it. We take extra care to protect your wedding memories.'],
   ['Will we see our album and film before they are finished?','Yes, both.','You pick your photos online, then preview the album and the film before we deliver.']];
 const SHOTS=[['smile-garlands','Bride smiling in a flower garland',1200,960],['temple-walk','Couple walking through a temple hall',800,1000],['nalangu','Bride putting sandalwood on the groom’s face',1200,800],['bride-gold','Bride in a pink saree and gold jewellery',800,1200],['garland-moment','Groom garlanding the bride',800,1199],['hands','Bride and groom holding hands',1200,800],['temple-night','Bride in front of a gopuram at dusk',800,1000],['moon-window','Couple sitting in a round window',1200,960],['bougainvillea','Bride under pink bougainvillea',800,1000],['close-couple','Smiling couple close together',800,1000]];
 const reel=(id,h,p,body)=>`<div class="reel rv" id="${id}"><div class="top"><div><h3>${h}</h3><p>${p}</p></div><div class="nav"><button data-slide="-1" aria-label="Back">←</button><button data-slide="1" aria-label="Next">→</button></div></div>${body}</div>`;
@@ -454,7 +461,7 @@ function secWhy(){
   /* the owner's two chosen films first, then any added in Settings */
   const L=[...FILMS,...(O.web.films||[]).filter(f=>f.url).map(f=>({...f,img:f.img||thumb(f.url)}))];
   return`<section class="s why" id="why"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">Before you choose</div><h2>Five questions worth asking</h2><p>After more than 1,000 weddings, we know what keeps a wedding day safe and calm. Whoever you choose, these are worth asking. Here are our answers.</p></div>
+  <div class="sh rv"><div class="eyebrow">Before you choose</div><h2>Five questions worth asking</h2><p>After more than 1,000 weddings, we know what helps a wedding day stay calm. Whoever you choose, these are worth asking. Here are our answers.</p></div>
   ${asks(0,1)}
   ${reel('photos','See the real quality','Our own photos, from real weddings and couple shoots.',`<div class="strip" tabindex="0" role="group" aria-label="Wedding photos">${SHOTS.map(([f,alt,w,h])=>`<img loading="lazy" src="${PH}${f}.webp" width="${w}" height="${h}" alt="${alt}">`).join('')}</div>`)}
   ${asks(1,3)}
@@ -463,6 +470,7 @@ function secWhy(){
   <div class="links"><a class="cta" href="https://www.instagram.com/candidcineframe/" target="_blank" rel="noopener">More on Instagram ↗</a><a class="cta" href="https://www.candidcineframe.com/" target="_blank" rel="noopener">candidcineframe.com ↗</a></div>
   <p class="sm" style="margin-top:14px;color:#E3DED6">Want to hold the albums and see the films on our 4K screen? Visit our showroom at 118A/1 Galle Road, Wellawatte.</p>
   </div></section>`}
+function secTrad(){return`<section class="s" id="trad"><div class="wrap">${secOrder()}</div></section>`}
 function secOrder(){const L=moments(),[HB,HG]=HOMES[S.style]||HOME_J;
   const row=(h,A)=>`<div class="mrow"><h4>${h}</h4><div class="moments" tabindex="0" role="group" aria-label="${h}">${A.map((m,i)=>{const k=m.startsWith('★'),[t,d]=m.replace('★','').split('|');return`<div class="mo${k?' key':''}"><span class="n">${String(i+1).padStart(2,'0')}${k?' · THE MOMENT':''}</span><b>${t}</b><small>${d||''}</small></div>`}).join('')}</div></div>`;
   return`<div class="order rv"><h3>Every moment that matters</h3>
@@ -470,7 +478,7 @@ function secOrder(){const L=moments(),[HB,HG]=HOMES[S.style]||HOME_J;
   <div class="styles">${styles().map(s=>`<button class="style${S.style===s.id?' on':''}" data-style="${esc(s.id)}" aria-pressed="${S.style===s.id}"><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></button>`).join('')}</div>
   <div class="homes">${row('At the bride’s home',HB)}${row('At the groom’s home',HG)}</div>
   ${row('The ceremony',L)}${row('After the ceremony',AFTER)}
-  <p class="mut sm" style="max-width:660px">We photograph each of these moments as it happens. In the film we trim the long mantras and in-between steps so it flows. Every priest runs the wedding a little differently, so we go through your order with you before the day.</p></div>`}
+  <p class="mut sm" style="max-width:660px">We plan our photos around these moments. In the film we trim the long mantras and in-between steps so it flows. Every priest runs the wedding a little differently, so we go through your order with you before the day.</p></div>`}
 /* YouTube and Google Drive links play inside the page; plain .mp4 files play in the video player */
 function embedOf(u){u=String(u||'');const y=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);if(y)return`https://www.youtube-nocookie.com/embed/${y[1]}?autoplay=1&rel=0&playsinline=1`;const d=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/open\?id=([\w-]+)/);if(d)return`https://drive.google.com/file/d/${d[1]}/preview`;return''}
 /* short explainer videos (owner adds them in GLO Studio → CCF → Settings → Client link → Short videos).
@@ -488,11 +496,10 @@ function secPkgs(q){
   const feat=p=>/gold/i.test(p.name)&&!/digital/i.test(p.name);
   return`<section class="s" id="pk"><div class="wrap">
   <div class="sh rv"><div class="eyebrow"><span class="step">2</span>Packages</div><h2>Choose your package</h2><p>Our package prices are all here to see. Swipe to compare, tap one to choose it, then make it yours below.</p></div>
-  <div class="oneday rv"><b>One wedding a day</b><span>Silver, Gold or Platinum, our whole team on your day is yours alone.</span></div>
   <div class="seg" style="margin-bottom:14px">${groups.map(g=>`<button class="${S.group===g[0]?'on':''}" data-group="${g[0]}">${g[1]}</button>`).join('')}</div>
   ${guide()}
-  ${isCu?cuForm(q):`<div class="pkgs">${P.map(p=>`<button class="pkg${feat(p)?' feat':''}${S.pkg===p.id?' on':''}" data-pkg="${esc(p.id)}" aria-pressed="${S.pkg===p.id}"><span class="ck">${S.pkg===p.id?'✓':''}</span>${feat(p)?'<span class="tag">Most loved</span>':''}
-    <h3>${esc(nice(p.name))}</h3><div class="pr">${rs(p.price)}</div><ul>${String(p.includes||'').split('\n').filter(Boolean).map(x=>`<li>${esc(tidy(x))}</li>`).join('')}</ul>${vidFor(p)?`<span class="pvid" data-film="${esc(vidFor(p).url)}">Watch the short video</span>`:''}</button>`).join('')}</div>`}
+  ${isCu?cuForm(q):`<div class="pkgs">${P.map((p,i)=>`<button class="pkg${feat(p)?' feat':''}${S.pkg===p.id?' on':''}" data-pkg="${esc(p.id)}" aria-pressed="${S.pkg===p.id}"><span class="ck">${S.pkg===p.id?'✓':''}</span>${feat(p)?'<span class="tag">Most loved</span>':''}
+    <h3>${esc(nice(p.name))}</h3><div class="pr">${rs(p.price)}</div>${adds(P,i)?`<p class="adds">${adds(P,i)}</p>`:''}<ul>${String(p.includes||'').split('\n').filter(Boolean).map(x=>`<li>${esc(tidy(x))}</li>`).join('')}</ul>${vidFor(p)?`<span class="pvid" data-film="${esc(vidFor(p).url)}">Watch the short video</span>`:''}</button>`).join('')}</div>${compare(P)}`}
   ${words()}
   ${extrasCard(q)}
   </div></section>`}
@@ -509,15 +516,30 @@ function guide(){if(S.group!=='digital'&&S.group!=='album')return'';
 /* plain words for the terms used in the packages; opened notes stay open when the page redraws */
 const NOTES=new Set();
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.note;if(k)e.target.open?NOTES.add(k):NOTES.delete(k)},true);
+const note=(k,t,d,b)=>`<details class="det nt" data-note="${k}"${NOTES.has(k)?' open':''}><summary><div>${t}${d?`<small>${d}</small>`:''}</div><span class="pl">+</span></summary><div class="body">${b}</div></details>`;
+/* what a package holds, read from its live text in GLO Studio, so the compare table and "on top of" lines follow any change there */
+function feats(p){const L=String(p.includes||'').split('\n').map(x=>x.trim()).filter(Boolean),f=r=>L.find(x=>r.test(x))||'';
+  return{hours:+(f(/\d+\s*hours?/i).match(/(\d+)\s*hours?/i)||[])[1]||0,crew:/bigger crew/i.test(p.includes||''),two:/two candid/i.test(p.includes||''),both:/both\b.*covered|sides\b.*covered/i.test(p.includes||''),
+    film:(L.find(x=>/\bfilm\b/i.test(x)&&!/deliver/i.test(x))||'').replace(/ of the real day/i,''),drone:/drone/i.test(p.includes||''),crane:/crane/i.test(p.includes||''),sheets:+p.sheets||0,frames:+p.frames||0}}
+const short=p=>nice(p.name).replace(/\s*(digital|combo)\s*/ig,' ').trim();
+function adds(P,i){if(S.group!=='digital'&&S.group!=='album')return'';const a=feats(P[i]);
+  if(!i)return a.hours?`One team for ${a.hours} hours. Good for a short wedding.`:'';
+  const b=feats(P[i-1]),L=[];
+  if(a.hours>b.hours)L.push(`${a.hours-b.hours} more hours`);if(a.crew&&!b.crew)L.push('a bigger crew');if(a.two&&!b.two)L.push('two candid photographers');if(a.both&&!b.both)L.push('both families covered');
+  if(a.film&&a.film!==b.film)L.push('a '+a.film.replace(/^(Full|Short)/,x=>x.toLowerCase()).replace(' + ',', a '));if(a.drone&&!b.drone)L.push(a.crane?'drone and crane shots':'drone shots');
+  if(a.sheets>b.sheets&&b.sheets)L.push(`${a.sheets-b.sheets} more album sheets`);if(a.frames>b.frames)L.push(b.frames?'one more frame':'a frame');
+  if(!L.length)return'';const z=L.pop();return`On top of ${esc(short(P[i-1]))}: ${esc(L.length?L.join(', ')+' and '+z:z)}.`}
+function compare(P){if((S.group!=='digital'&&S.group!=='album')||P.length<2)return'';const F=P.map(feats),y=v=>v?'✓':'–';
+  const R=[['Price, Rs',P.map(p=>Number(p.price).toLocaleString('en-US'))],['Hours',F.map(f=>f.hours||'–')],['Team',F.map(f=>f.crew?'Bigger crew':'One team')],['Candid photo&shy;graphers',F.map(f=>f.two?'Two':'–'),F.some(f=>f.two)],['Both families covered',F.map(f=>y(f.both))],['Film, in 4K',F.map(f=>f.film.replace(/\s*4K\s*/i,' ').replace(/ film/ig,'').replace(/^\s*wedding/i,'Wedding').trim()||'–')],['Drone and crane',F.map(f=>y(f.drone))],['Album sheets',F.map(f=>f.sheets||'–'),F.some(f=>f.sheets)],['Frames',F.map(f=>f.frames||'–')]].filter(r=>r[2]!==false);
+  return note('cmp','Compare packages side by side','',`<table class="cmp"><thead><tr><th></th>${P.map(p=>`<th>${esc(short(p))}</th>`).join('')}</tr></thead><tbody>${R.map(([t,V])=>`<tr><th>${t}</th>${V.map(v=>`<td>${esc(String(v))}</td>`).join('')}</tr>`).join('')}</tbody></table>`)}
 function words(){
   const sh=[...new Set((O.packages||[]).filter(p=>p.album&&+p.sheets).map(p=>+p.sheets))].sort((a,b)=>a-b);
-  const n=(k,t,d,b)=>`<details class="det nt" data-note="${k}"${NOTES.has(k)?' open':''}><summary><div>${t}<small>${d}</small></div><span class="pl">+</span></summary><div class="body">${b}</div></details>`;
+  const n=note;
   return`<div class="words"><h3>What do these words mean?</h3>
   ${sh.length?n('sheet',`What is a ${sh[0]}-sheet album?`,'Sheets and pages',`<p>One sheet gives you two album pages. So ${sh.map(x=>`${x} sheets is ${x*2} pages`).join(', ')}. More sheets means more photos, or bigger photos on each page.</p>${+O.extraSheet?`<p>You can add sheets to any album package for ${rs(O.extraSheet)} each.</p>`:''}`):''}
   ${n('4k','Why do we film in 4K if we watch on a phone?','Made for the years ahead',`<p>Memories of the day fade. Your film stays with you.</p><p>On a small phone, HD and 4K look much the same today. But you will watch your film again in 10 or 15 years, on the bigger, sharper screens of that time. A 4K picture has four times as many dots as Full HD, so the jewellery, the saree work and the faces stay clear when the picture is big.</p><p>Detail that was not filmed on the day cannot be added back later. So every Basic, Silver, Gold and Platinum film is in 4K.</p>`)}
   ${n('range','What is dynamic range, and why does it matter?','Bright and dark in one picture',`<p>It is how much a camera can see in the brightest and the darkest parts of the same picture.</p><p>A Tamil wedding has both: a white veshti in the sun, gold on the saree, and faces lit by lamps inside a dark hall. With too little range, the veshti turns into a plain white patch, or the faces go dark.</p><p>Our cinema cameras have a wide range, so we can keep the folds of the veshti, the shine of the gold and the faces, all in one picture.</p>`)}
-  ${n('cinema','Why use a cinema camera?','The right camera for each job',`<p>A photo camera is made first for still pictures. We use the Canon EOS R5 for your photos.</p><p>A cinema camera is made for filming. We use the Canon EOS C400 and C80 for your film. So your photos and your film each get the camera made for them.</p>`)}
-  ${n('ours','How is that different from a Sony A7 IV, A7S III or FX3?','What our cameras do for you',`<p>These are good cameras, and many wedding teams film with them. The A7 IV and A7S III are photo cameras that also film well. We chose the Canon EOS C400 and C80 because of what they give you:</p><ul><li><b>The whole ceremony.</b> They have cooling inside, made for long recordings.</li><li><b>Clear voices.</b> Professional microphones plug straight in. The A7 IV and A7S III need an extra part for that.</li><li><b>Bright sun to dark hall.</b> Light-reducing filters are built in. The Sony cameras need a filter fitted to the lens.</li><li><b>One look.</b> Both are full-frame 6K cameras from the same Canon family, so the colours match from every angle.</li></ul><p>And we always record your film to two cards at the same time. Being able to do that with every film is one of the reasons we chose these cameras.</p><p>The camera is only part of it. Light, sound and knowing the ritual matter just as much. <a href="#craft">See how we work</a></p>`)}
+  ${n('cinema','Why did we choose professional cinema cameras?','What they do for your film',`<p>We take your photos with the Canon EOS R5 and film with the Canon EOS C400 and C80, which are made for filming.</p><ul><li><b>The whole ceremony.</b> They have cooling inside, made for long recordings.</li><li><b>Bright sun to dark hall.</b> They keep detail in the bright and the dark parts of the picture, and light-reducing filters are built in.</li><li><b>Clear voices.</b> Professional microphones plug straight in.</li><li><b>One look.</b> Both are full-frame 6K cameras from the same Canon family, so the colours match from one angle to the next.</li><li><b>Safety.</b> They can record your ceremony to two cards at the same time, and we make two backup copies after the wedding.</li></ul><p>The camera is only part of it. Light, sound and knowing the ritual matter just as much. <a href="#craft">See how we work</a></p>`)}
   </div>`}
 function extrasCard(q){const isCu=S.group==='custom';const sel=!isCu&&q?q.p:null;
   const hasDrone=sel&&/drone/i.test(sel.includes||'');
@@ -530,7 +552,7 @@ function extrasCard(q){const isCu=S.group==='custom';const sel=!isCu&&q?q.p:null
 function cuForm(q){const chips=k=>`<div class="chips">${CUL[k].map(([v,l])=>`<button class="chip${CU[k]===v?' on':''}" data-cu="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
   const step=(k,l,sub,min,max)=>`<div class="ex"><div class="t"><b>${l}</b><small>${sub}</small></div><div class="stp"><button data-cus="${k}" data-d="-1" data-min="${min}" data-max="${max}" aria-label="Less">−</button><span>${CU[k]}</span><button data-cus="${k}" data-d="1" data-min="${min}" data-max="${max}" aria-label="More">+</button></div></div>`;
   const tog=(k,l,sub)=>`<div class="ex"><div class="t"><b>${l}</b><small>${sub}</small></div><button class="tog${CU[k]?' on':''}" data-cut="${k}" aria-label="${l}"></button></div>`;
-  return`<div class="card"><p class="mut" style="margin:0 0 14px">Choose what you want. We price it from our packages, so you always get the best deal.</p>
+  return`<div class="card"><p class="mut" style="margin:0 0 14px">Choose what you want. We price it from our packages.</p>
   <label class="f" style="margin-bottom:8px">Photography</label>${chips('photo')}
   <label class="f" style="margin:16px 0 8px">Film</label>${chips('video')}
   <div style="margin-top:10px">${tog('album','Printed album','Our handmade wedding album')}${CU.album?step('sheets','Album sheets','More sheets, more photos',10,80):''}
@@ -554,11 +576,23 @@ function secQuote(q){
   </div></section>`}
 const HON=[
   ['✨','Guided for bridal portraits','Bridal and couple portraits are a mix: some guided poses for the best light and angles, and natural moments whenever they happen.'],
-  ['🎬','A film that flows like a story','We keep every important ritual and edit out the waiting, so you will enjoy watching it again and again. It is an edited film, not hours of raw footage.'],
-  ['🙏','Aseervatham as its own clip','Guest blessings come as a separate clip, filmed calmly from a distance, so your guests are never held up.'],
+  ['🎬','A film that flows like a story','We keep the important rituals and edit out the waiting, so you will enjoy watching it again and again. It is an edited film, not hours of raw footage.'],
+  ['🙏','Aseervatham as its own clip','Guest blessings come as a separate clip, filmed calmly from a distance, so your guests are not held up.'],
   ['👥','Honest about crowds','We don’t film group videos any more; we take those as photos. When guests stand in front of the cameras we can’t promise every face will be seen, so we cover the key moments from more than one angle.']];
-function secHonest(){return`<section class="s" style="background:var(--sand)"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">How we work</div><h2>What to expect, honestly</h2><p>So there are no surprises when you see your photos and film.</p></div>
+/* only terms that are in GLO Studio settings or on this page already. Delivery days, refunds, date changes and crew numbers wait for the owner */
+function faq(){const A=O.advance||{},E=(O.web.extras||[]),pr=E.filter(e=>+e.price>0),as=E.filter(e=>!(+e.price>0));
+  return[
+  ['adv','How much is the advance?',`${rs(+A.amt||50000)} reserves your date. For a photo only package it is ${+A.pct||50}% of the price. The balance is due ${O.balanceDays||14} days before the wedding.`],
+  ['conf','When is our date reserved?','When you confirm your booking here and get your order number. We then check your bank slip. If you choose to pay at our showroom, we call you first, and the date is reserved once you book with us there.'],
+  pr.length&&['more','What do extras cost?',`<ul>${pr.map(e=>`<li>${esc(e.name)}: ${rs(e.price)}${e.unit?' per '+esc(e.unit):''}</li>`).join('')}</ul>`],
+  as.length&&['out','What is priced separately?',`${as.map(e=>esc(e.name)).join(', and ')}. Add it to your quote and we will tell you the price.`],
+  ['rev','Can we ask for changes to our film?','Yes. One round of corrections is included.'],
+  ['del','When will we get our photos, film and album?','It depends on when you choose your photos and your music. The sooner you choose, the sooner we can finish. Ask us for the expected dates before you book.'],
+  ['can','What if we need to cancel or move the date?','Please ask us for these terms before you pay the advance, so you know them first.']].filter(Boolean)}
+function secHonest(){return`<section class="s" id="faq" style="background:var(--sand)"><div class="wrap">
+  <div class="sh rv"><div class="eyebrow">Booking and delivery</div><h2>Good to know before you book</h2></div>
+  <div class="card">${faq().map(([k,t,b])=>note('f-'+k,t,'',b.startsWith('<')?b:`<p>${b}</p>`)).join('')}</div>
+  <h3 class="jh">What to expect, honestly</h3>
   <div class="hon">${HON.map(([i,t,d])=>`<div class="ho rv"><div class="ic">${i}</div><b>${t}</b><p>${d}</p></div>`).join('')}</div></div></section>`}
 function secBook(q){
   if(S.done)return doneView();
@@ -615,21 +649,23 @@ const PLANNER=[
   ['Places, cars and drivers','Maps for every place, and a list for each driver to send on WhatsApp.'],
   ['What you love','Save photos, pages and songs you like, so we understand your taste.'],
   ['Photos, film and payments','After the wedding, your galleries open in the same place.']];
-function secAfter(){return`<section class="s" id="after" style="padding-top:20px"><div class="wrap"><div class="sh rv"><div class="eyebrow">After you book</div><h2>Plan your wedding</h2></div>
-  <div class="planr rv"><div class="plt"><h3>Your planner opens</h3><p>Our journey together starts the day you book. You get your own private wedding planner, free with every package.</p><p>It is where we get to know you, your families and your plans, long before the day. When your biggest day comes, we arrive as people you know, and you are free to enjoy it.</p></div>
+function secAfter(){return`<section class="s" id="after" style="padding-top:20px"><div class="wrap"><div class="sh rv"><div class="eyebrow">Free with every package</div><h2>Your wedding planner</h2></div>
+  <div class="planr rv"><div class="plt"><h3>It opens the day you book</h3><p>Our journey together starts that day, with your own private wedding planner.</p><p>It is where we get to know you, your families and your plans, long before the day. When your biggest day comes, we arrive as people you know, and you are free to enjoy it.</p></div>
   <ul class="plf">${PLANNER.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul></div>
+  <figure class="pshots rv"><img loading="lazy" src="${PH}planner-home.webp" width="585" height="1266" alt="Planner home screen with the wedding date and auspicious times"><img loading="lazy" src="${PH}planner-plan.webp" width="585" height="1266" alt="Planner list with what you love, your families and the wedding day"><figcaption>Inside the planner. This is a sample with made-up names.</figcaption></figure>
+  <p class="who"><b>Who can see it?</b> Your planner opens only with your private link and your PIN. Anyone you give both to sees the same planner, with your family photos, wedding details and payments, so share them only with people you trust. Our team can see it too.</p>
   <h3 class="jh">How we go from here to your day</h3>
-  <div class="after"><div><b>We get to know you</b><span>You fill in your planner a little at a time. Nothing is compulsory.</span></div><div><b>We plan together</b><span>Your ritual order, a map of the day and a clear timeline.</span></div><div><b>Balance, ${O.balanceDays||14} days before</b><span>Then we lock the timetable with you and the crew.</span></div><div><b>Your day</b><span>One wedding, one team: yours. You enjoy it, we look after the photos and film.</span></div><div><b>Photos, album, film</b><span>Pick photos online, preview the album and film, then we deliver.</span></div></div>
-  ${secOrder()}</div></section>`}
+  <div class="after"><div><b>We get to know you</b><span>You fill in your planner a little at a time. Nothing is compulsory.</span></div><div><b>We plan together</b><span>Your ritual order, a map of the day and a clear timeline.</span></div><div><b>Balance, ${O.balanceDays||14} days before</b><span>Then we lock the timetable with you and the crew.</span></div><div><b>Your day</b><span>You enjoy it, we look after the photos and film.</span></div><div><b>Photos, album, film</b><span>Pick photos online, preview the album and film, then we deliver.</span></div></div>
+  </div></section>`}
 function craft(){
   $('#craftBody').innerHTML=`
   <details class="det"><summary><div>Cameras &amp; lenses<small>Photo and cinema cameras, fast primes</small></div><span class="pl">+</span></summary><div class="body">
-    <p>Fast prime lenses give your photos a soft look even in temple light, and long lenses let us catch candid moments from a distance without getting in the way. We film on 4K cinema cameras with timecode, so every angle lines up perfectly in the edit.</p>
+    <p>Fast prime lenses give your photos a soft look even in temple light, and long lenses let us catch candid moments from a distance without getting in the way. We film on 4K cinema cameras with timecode, so the angles line up in the edit.</p>
     <div class="gear">${GEAR.map(([f,n,d])=>`<div class="gi"><img loading="lazy" src="${M}gadgets/${f}.webp" alt="${esc(n)}"><b>${esc(n)}</b><small>${esc(d)}</small></div>`).join('')}</div></div></details>
-  <details class="det"><summary><div>Lighting<small>Small, cool LEDs, placed well back</small></div><span class="pl">+</span></summary><div class="body"><p>We use small, lightweight LED lights that stay cool and use little power, so nobody on the mandapam feels the heat of a lamp. We place them far back, so your decorator’s work is seen in full, in every photo and every shot.</p></div></details>
+  <details class="det"><summary><div>Lighting<small>Small, cool LEDs, placed well back</small></div><span class="pl">+</span></summary><div class="body"><p>We use small, lightweight LED lights that stay cool and use little power, and we position them carefully, well back, to keep your decorator’s work in view.</p></div></details>
   <details class="det"><summary><div>Sound<small>Your vows and voices, clearly</small></div><span class="pl">+</span></summary><div class="body"><p>Wireless microphones and a separate sound recorder capture the priest, the vows, the speeches and the nadaswaram, so your film carries your own voices, not just music.</p></div></details>
-  <details class="det"><summary><div>Crew communication<small>Every camera in place before each ritual</small></div><span class="pl">+</span></summary><div class="body"><p>Our crew wear wireless headsets, so the lead can move cameras before the next ritual begins. That is how we are already in position when the thali is tied.</p></div></details>
-  <details class="det"><summary><div>Safety of your photos &amp; films<small>Two cards, two backups</small></div><span class="pl">+</span></summary><div class="body"><div class="safe"><div><b>Two cards in every camera</b>Photos are written to two cards at once: RAW on one, JPEG on the other. Your film is recorded to two cards at once too.</div><div><b>Double backup</b>Everything is copied to two separate drives the same day.</div><div><b>Timecode sync</b>All cameras share one clock, so nothing is lost between angles.</div></div></div></details>
+  <details class="det"><summary><div>Crew communication<small>Cameras ready before the next ritual</small></div><span class="pl">+</span></summary><div class="body"><p>Our crew wear wireless headsets, so the lead can move cameras before the next ritual begins. That helps us be in position before the thali is tied.</p></div></details>
+  <details class="det"><summary><div>Safety of your photos &amp; films<small>Two cards, two backups</small></div><span class="pl">+</span></summary><div class="body"><div class="safe"><div><b>Photos on two cards</b>The full-quality RAW file goes to one card and a JPEG copy to the other. If the RAW card fails we still have the JPEG, which is a good picture with less room for editing.</div><div><b>Film on two cards</b>We record your ceremony to two cards at the same time. Some special modes, such as slow motion on our C80, record to one card.</div><div><b>Double backup</b>After the wedding, everything is copied to two separate drives.</div><div><b>Timecode sync</b>Matching timecode on our cameras helps us line up the angles in the edit.</div></div></div></details>
   <details class="det"><summary><div>Our story<small>Wellawatte, Colombo, since 2004</small></div><span class="pl">+</span></summary><div class="body"><p>We started in 2004 in Wellawatte and began filming weddings in 2013. We were among the first in Sri Lankan Tamil weddings to shoot on Sony cinema-style cameras with Zeiss Loxia manual lenses, and we have always shot weddings like a film production. In 2026 we became Candid Cine Frame: same people, same care, a new name.</p></div></details>`}
 
 /* ---------- render ---------- */
@@ -637,8 +673,9 @@ function render(){
   if(!S.group)S.group=defGroup();
   lastG=S.group;
   const q=quote();
-  $('#app').innerHTML=secWhy()+secEvent()+secHow()+secPkgs(q)+secQuote(q)+secHonest()+secBook(q)+(S.done&&S.done.enquiry?'':secAfter());
+  $('#app').innerHTML=secWhy()+secEvent()+secHow()+secPkgs(q)+secQuote(q)+secAfter()+secHonest()+secBook(q)+secTrad();
   const sum=$('#sum');sum.classList.toggle('show',!!q&&!S.done);
+  jump();
   if(q){$('#sumT').textContent=rs(q.total)+(q.R.length?' +':'');$('#sumS').textContent=`${q.custom?'Your own package':nice(q.p.name)} · advance ${rs(q.adv)}`}
   reveal();
 }
@@ -693,11 +730,17 @@ document.addEventListener('click',e=>{
   rerender();
 });
 const keep={fb:'bride',fg:'groom',fp:'phone',fe:'email',fnote:'note'};
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S[t.dataset.k]=t.value;const g=$('#askDate');if(g)g.disabled=!canAsk()||drBusy}else if(t.id==='fd'){S.date=t.value;const g=$('#askDate');if(g)g.disabled=!canAsk()||drBusy}else if(t.id==='fv'){S.venue=t.value}else if(keep[t.id]){S[keep[t.id]]=t.value;const q=quote(),g=$('#go');if(g)g.disabled=!(q&&drFree()&&client()&&S.phone.replace(/\D/g,'').length>=9);const r=$('#refName');if(r)r.textContent=client()||'your names'}else if(t.id==='fa')S.adv=+t.value.replace(/[^\d]/g,'')||0});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){S[t.dataset.k]=t.value;const g=$('#askDate');if(g)g.disabled=!canAsk()||drBusy}else if(t.id==='fd'){S.date=t.value;$('#fdT').textContent=dmy(t.value);$('#fdT').classList.toggle('e',!t.value);const g=$('#askDate');if(g)g.disabled=!canAsk()||drBusy}else if(t.id==='fv'){S.venue=t.value}else if(keep[t.id]){S[keep[t.id]]=t.value;const q=quote(),g=$('#go');if(g)g.disabled=!(q&&drFree()&&client()&&S.phone.replace(/\D/g,'').length>=9);const r=$('#refName');if(r)r.textContent=client()||'your names'}else if(t.id==='fa')S.adv=+t.value.replace(/[^\d]/g,'')||0});
 document.addEventListener('change',async e=>{const t=e.target;
   if(t.id==='fslip'&&t.files[0]){try{let d=await shrink(t.files[0],1400,.7);if(d.length>500000)d=await shrink(t.files[0],1000,.55);S.slip={data:d,name:t.files[0].name}}catch(x){S.err='Could not read that photo. Try a screenshot.'}rerender()}});
+document.addEventListener('keydown',e=>{if(e.target.id==='fd'&&/^\d$/.test(e.key))e.target.classList.add('raw')});
+document.addEventListener('focusout',e=>{if(e.target.id==='fd')e.target.classList.remove('raw')});
+document.addEventListener('click',e=>{if(e.target.id==='fd'&&e.target.showPicker)try{e.target.showPicker()}catch(x){}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#player').classList.contains('open'))$('[data-close]').click()});
-addEventListener('scroll',()=>$('#bar').classList.toggle('solid',scrollY>60),{passive:true});
+addEventListener('scroll',()=>{$('#bar').classList.toggle('solid',scrollY>60);jump()},{passive:true});
+/* the fixed button: from the end of the opening until a package is chosen; it steps aside over the date form and while someone types */
+function jump(){const c=$('#dateCard'),k=c&&c.getBoundingClientRect(),t=k&&k.top<innerHeight*.8&&k.bottom>innerHeight*.35||document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName);$('#jump').classList.toggle('show',!!O&&!t&&!S.done&&!$('#sum').classList.contains('show')&&scrollY>innerHeight*.7);$('#jDate').textContent=DR?'My date':'Check my date'}
+addEventListener('focusin',()=>O&&jump());addEventListener('focusout',()=>setTimeout(()=>O&&jump(),50));
 
 /* hero photos: tall set on phones, wide set on computers; they fade slowly, and stay still if the phone asks for less motion */
 addEventListener('load',()=>{const L=[...document.querySelectorAll('#heroS .sl')];if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
