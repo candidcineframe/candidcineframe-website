@@ -149,6 +149,8 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 .go b{display:block;font:500 21px/1.2 var(--d);margin-bottom:4px}.go span,.go small{display:block}.go small{color:var(--mute);font-size:14px;margin-top:3px}
 .guide table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}.guide th{font:600 13px var(--f);color:var(--mute);text-align:right;padding:6px 0}.guide td{border-top:1px solid var(--line);padding:7px 0 7px 8px;text-align:right;vertical-align:top;white-space:nowrap}
 .guide th:first-child,.guide td:first-child{text-align:left;padding-left:0;white-space:normal}.guide td small{display:block;color:var(--mute);font-size:13px}
+.words{margin:14px 0}.words h3{font-size:26px;margin-bottom:8px}.det.nt{border-color:var(--line)}.det.nt:last-child{border-bottom:1px solid var(--line)}.det.nt summary{font-size:20px;line-height:1.25;padding:14px 0}.det.nt summary small{font-size:14px}
+.det.nt .body{padding-bottom:16px;max-width:680px}.det.nt p{margin:0 0 10px}.det.nt ul{margin:0 0 10px;padding-left:20px}.det.nt li{margin-bottom:6px}
 .oneday{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;background:var(--goldsoft);border-radius:18px;padding:14px 18px;margin:6px 0 18px;color:var(--ink)}
 .oneday b{font:500 24px var(--d);white-space:nowrap}
 
@@ -448,6 +450,7 @@ function secPkgs(q){
   ${guide()}
   ${isCu?cuForm(q):`<div class="pkgs">${P.map(p=>`<button class="pkg${feat(p)?' feat':''}${S.pkg===p.id?' on':''}" data-pkg="${esc(p.id)}" aria-pressed="${S.pkg===p.id}"><span class="ck">${S.pkg===p.id?'✓':''}</span>${feat(p)?'<span class="tag">Most loved</span>':''}
     <h3>${esc(nice(p.name))}</h3><div class="pr">${rs(p.price)}</div><ul>${String(p.includes||'').split('\n').filter(Boolean).map(x=>`<li>${esc(tidy(x))}</li>`).join('')}</ul>${vidFor(p)?`<span class="pvid" data-film="${esc(vidFor(p).url)}">Watch the short video</span>`:''}</button>`).join('')}</div>`}
+  ${words()}
   ${extrasCard(q)}
   </div></section>`}
 /* digital or album? The price table is worked out from the live packages (album package "gold" pairs with digital "dgold") */
@@ -460,6 +463,19 @@ function guide(){if(S.group!=='digital'&&S.group!=='album')return'';
     ${opt('album','With album','The same hours and the same team, plus a printed wedding album.','Best if you want an album to hold and keep for years.')}</div>
     <table><thead><tr><th>Package</th><th>Digital only</th><th>With album</th></tr></thead><tbody>
     ${L.map(([a,d])=>`<tr><td><b>${esc(nice(a.name))}</b><small>${a.sheets?`Album: ${+a.sheets} sheets`:'Printed album'}${(+a.frames||0)>(+d.frames||0)?', plus a frame':''}</small></td><td>${rs(d.price)}</td><td>${rs(a.price)}<small>+ ${rs(a.price-d.price)}</small></td></tr>`).join('')}</tbody></table></div>`}
+/* plain words for the terms used in the packages; opened notes stay open when the page redraws */
+const NOTES=new Set();
+document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.note;if(k)e.target.open?NOTES.add(k):NOTES.delete(k)},true);
+function words(){
+  const sh=[...new Set((O.packages||[]).filter(p=>p.album&&+p.sheets).map(p=>+p.sheets))].sort((a,b)=>a-b);
+  const hd=(O.packages||[]).filter(p=>/\bHD\b/.test(p.includes||'')).map(p=>nice(p.name));
+  const n=(k,t,d,b)=>`<details class="det nt" data-note="${k}"${NOTES.has(k)?' open':''}><summary><div>${t}<small>${d}</small></div><span class="pl">+</span></summary><div class="body">${b}</div></details>`;
+  return`<div class="words"><h3>What do these words mean?</h3>
+  ${sh.length?n('sheet',`What is a ${sh[0]}-sheet album?`,'Sheets and pages',`<p>One sheet gives you two album pages. So ${sh.map(x=>`${x} sheets is ${x*2} pages`).join(', ')}. More sheets means more photos, or bigger photos on each page.</p>${+O.extraSheet?`<p>You can add sheets to any album package for ${rs(O.extraSheet)} each.</p>`:''}`):''}
+  ${n('4k','What is the difference between HD and 4K?','How sharp your film looks',`<p>A 4K picture has four times as many dots as Full HD. On a big TV you see more detail in the jewellery, the saree work and the faces. On a small phone screen the two look much closer.</p>${hd.length?`<p>${esc(hd.join(' and '))} is filmed in HD. Our wedding films in the Digital only and With album packages are 4K.</p>`:''}`)}
+  ${n('cinema','Why use a cinema camera?','Cinema cameras and photo cameras',`<p>A photo camera is made first for still pictures. We use the Canon EOS R5 for your photos.</p><p>A cinema camera is made for filming. For your wedding that means:</p><ul><li>It is built and cooled for long recordings, like a full ceremony.</li><li>It gives a cleaner picture in a dim temple or hall.</li><li>It takes proper microphones, so the priest and your vows are clear.</li></ul>`)}
+  ${n('ours','How are your cameras different from a Sony FX3?','Canon EOS C400 and C80',`<p>The Sony FX3 and FX5 are good cinema cameras, and many wedding teams use them. We chose the Canon EOS C400 and C80 for these reasons:</p><ul><li><b>Bright sun to dark hall.</b> Ours have light-reducing filters built in. The FX3 and FX5 need a filter fitted to the lens.</li><li><b>More detail.</b> Ours can record in 6K, the FX5 in 5K and the FX3 in 4K. Extra detail helps when we make your 4K film.</li><li><b>One look.</b> Both our cameras are full-frame 6K cameras from the same Canon family, so the colours match from every angle.</li></ul><p>The camera is only part of it. Light, sound and knowing the ritual matter just as much. <a href="#craft">See how we work</a></p>`)}
+  </div>`}
 function extrasCard(q){const isCu=S.group==='custom';const sel=!isCu&&q?q.p:null;
   const hasDrone=sel&&/drone/i.test(sel.includes||'');
   const ex=(O.web.extras||[]).filter(e=>!(hasDrone&&/drone/i.test(e.id+' '+e.name))).filter(e=>!isCu||!(+e.price>0));
