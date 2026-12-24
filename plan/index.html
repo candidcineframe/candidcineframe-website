@@ -320,9 +320,10 @@ const STYLES=[
 const J=['Groom’s arrival|The Tolan’s welcome, garland and arati','Ganapathi puja|The coconut breaks, the ceremony begins','Navadhanyam|Nine grains, the ladies’ arati','Kappu|The yellow thread on his hand','Bride’s entry|With the Tholi and her parents','Kanyadhanam|Her parents give her hand','Thali blessings|The thali goes round for blessings','Koorai saree|The groom’s gift; she returns in it','★Thali tying|At the auspicious time, from every angle','Kumkum &amp; garlands|Her first kumkum as his wife','Paal-pazham|Milk and banana, three times each','Metti on the ammi|The toe ring on the grinding stone','Ring game|Who finds the ring in the pot?','Parents’ blessings|Often the most emotional moment','Final arati|The rituals are complete'];
 const IND=['Groom’s arrival|Welcome, garland and arati','Ganesh puja|The ceremony begins','Pandakal|The ladies plant the sacred branch','Kumbam arati|Lamp, grains and betel leaves','Navadhanyam|Nine grains for a good life','Kappu|The yellow thread','Bride’s entry|With her family','Kanyadhanam|Her parents give her hand','Thali blessings|Blessed by the guests','Saree change|She returns in the groom’s saree','★Thali tying|Seated on her father’s lap','Kumkum &amp; garlands|Her first kumkum as his wife','Paal-pazham|Milk and banana','Metti &amp; ammi|Toe ring on the grinding stone','Blessings &amp; arati|Parents and elders bless them'];
 const IYER=['Groom’s arrival|Welcome with nadaswaram','Ganapathi puja|The ceremony begins','Kasi Yatra|The pretend journey and the umbrella','Maalai maatral|Garlands exchanged three times','Oonjal|The swing and the coloured rice balls','Kanyadhanam|Her father gives her hand','Koorai saree|She returns in the nine-yard saree','★Mangalya dharanam|The thali tied at the Muhurtham','Saptapadi|Seven steps around the fire','Ammi &amp; Arundhati|The grinding stone and the star','Komatha puja|The cow’s blessing','Paal-pazham|Milk and banana','Blessings|Elders bless the couple'];
-/* before and after the ceremony. The homes follow the owner's notes in the planner guide (16 Dec 2026); Paal Arugu is for Jaffna-style weddings. */
-const HOME_B=['Kuthu vilakku|The lamp is lit, and our coverage starts','Prayers|In the prayer room at home','Parents’ blessing|From her father and mother','Veil &amp; bouquet|From her mother, an auntie, friends or the Tholi','Leaving home|To the hall or the photo shoot'];
-const HOME_G=['Kuthu vilakku|The lamp and the niraikudam','Paal Arugu|Milk and arugu grass, with the party from the bride’s home','Prayers &amp; blessing|From his father and mother','Leaving home|To the hall'];
+/* the homes follow the style of wedding (owner, 24 Dec 2026): [bride's home, groom's home] */
+const HOME_J=[['Parents’ blessing|Her father and mother wish her well','Family photos|With everyone at home','The Tholi arrives|She joins the bride','Leaving for the hall|Together with her family'],['Paal Arugu|The blessing with milk and arugu grass']];
+const HOME_I=[['Penn Azhaippu|The bride is invited and welcomed'],['Mappillai Azhaippu|The groom is invited and welcomed']];
+const HOMES={indian:HOME_I,upcountry:HOME_I,iyer:HOME_I};
 const AFTER=['Aseervatham|Guests bless the couple','Group photos|Family and friends with the couple'];
 const MOMENTS={jaffna:J,colombo:J,batticaloa:J,indian:IND,upcountry:IND,iyer:IYER};
 const FILMS=[
@@ -423,12 +424,12 @@ function secWhy(){
   <div class="links"><a class="cta" href="https://www.instagram.com/candidcineframe/" target="_blank" rel="noopener">More on Instagram ↗</a><a class="cta" href="https://www.candidcineframe.com/" target="_blank" rel="noopener">candidcineframe.com ↗</a></div>
   <p class="sm" style="margin-top:14px;color:#E3DED6">Want to hold the albums and see the films on our 4K screen? Visit our showroom at 118A/1 Galle Road, Wellawatte.</p>
   </div></section>`}
-function secOrder(){const L=moments(),jaffna=!/^(indian|upcountry|iyer)$/.test(S.style);
+function secOrder(){const L=moments(),[HB,HG]=HOMES[S.style]||HOME_J;
   const row=(h,A)=>`<div class="mrow"><h4>${h}</h4><div class="moments" tabindex="0" role="group" aria-label="${h}">${A.map((m,i)=>{const k=m.startsWith('★'),[t,d]=m.replace('★','').split('|');return`<div class="mo${k?' key':''}"><span class="n">${String(i+1).padStart(2,'0')}${k?' · THE MOMENT':''}</span><b>${t}</b><small>${d||''}</small></div>`}).join('')}</div></div>`;
   return`<div class="order rv"><h3>Every moment that matters</h3>
-  <p class="mut">Pick your tradition to see the usual order. Your photos, your film and your timeline are planned around it, and you can set it in your planner.</p>
+  <p class="mut">Pick your tradition to see the usual order. Your photos, your film and your timeline are planned around it, and you can set it in your planner.${S.style?'':' This is the Jaffna order.'}</p>
   <div class="styles">${styles().map(s=>`<button class="style${S.style===s.id?' on':''}" data-style="${esc(s.id)}" aria-pressed="${S.style===s.id}"><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></button>`).join('')}</div>
-  <div class="homes">${row('At the bride’s home',HOME_B)}${row('At the groom’s home',HOME_G.filter(m=>jaffna||!/^Paal Arugu/.test(m)))}</div>
+  <div class="homes">${row('At the bride’s home',HB)}${row('At the groom’s home',HG)}</div>
   ${row('The ceremony',L)}${row('After the ceremony',AFTER)}
   <p class="mut sm" style="max-width:660px">We photograph each of these moments as it happens. In the film we trim the long mantras and in-between steps so it flows. Every priest runs the wedding a little differently, so we go through your order with you before the day.</p></div>`}
 /* YouTube and Google Drive links play inside the page; plain .mp4 files play in the video player */
