@@ -1,0 +1,6 @@
+/* The Gadget page in the new colours: stone brown on white. Only colours change here. */
+html:root{--arakku:#7a6650;--kumkum:#6b5740;--manjal:#d6c9b6;--maavilai:#7a6650;--malli:#fff;--sandal:#f8f6f3;--sandal-2:#ece7df;--wash:#ece7df;--pon:#7a6650;--pon-soft:#d6c9b6;--ink:#33291f;--ink-2:#625a4f;--line:#dfd8cd;--line-2:#ece7df}
+body .gx{--stage-bg:radial-gradient(75% 85% at 66% 52%,#fff 0%,#f8f6f3 50%,#ece7df 100%)}
+body .site-header{background:#fffffff5}@media(max-width:1023px){body .gx-rail{background:#fffffff5}}body .film-modal::backdrop{background:#fffffff2}
+body .gx-iris{background:radial-gradient(circle,#fff 0,#ece7df 42%,#b3a999 78%,#7a6650 100%)}
+.thoranam{display:none!important}
