@@ -97,14 +97,16 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 
 /* ceremony moments timeline */
 .film-line{position:relative;margin-top:8px}
-.moments{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 22px 14px;margin:0 -22px;scrollbar-width:none}
+.moments{display:flex;gap:12px;overflow-x:auto;scroll-padding:0 22px;scroll-snap-type:x proximity;padding:6px 22px 14px;margin:0 -22px;scrollbar-width:none}
 .moments::-webkit-scrollbar{display:none}
 .mo{flex:none;scroll-snap-align:start;width:170px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;position:relative}
 .mo .n{font:600 12px var(--f);color:var(--gold);letter-spacing:.1em}
 .mo b{display:block;font:500 21px/1.1 var(--d);margin-top:6px}
 .mo small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
 .mo.key{background:var(--maroon);border-color:var(--maroon);color:#fff}.mo.key small{color:#E7EDF2}.mo.key .n{color:#F1E7D6}
-.quote-line{font:italic 500 clamp(24px,3.6vw,34px)/1.2 var(--d);color:var(--maroon);margin:22px 0 0;max-width:760px}
+.order{margin-top:44px}.order h3{font:500 clamp(28px,4vw,40px)/1.15 var(--d);margin:0 0 8px}.order>p.mut:first-of-type{max-width:620px;margin:0 0 20px}
+.mrow{min-width:0;margin-top:22px}.mrow h4{font:600 15px var(--f);color:var(--ink);margin:0 0 6px}
+@media(min-width:900px){.homes{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.homes .moments{flex-wrap:wrap;overflow:visible;padding-right:0;margin-right:0}.homes .mo{width:calc(50% - 6px)}}
 
 /* films */
 .films{display:flex;gap:16px;overflow-x:auto;scroll-padding:0 22px;scroll-snap-type:x mandatory;padding:4px 22px 18px;margin:0 -22px;scrollbar-width:none}
@@ -318,6 +320,10 @@ const STYLES=[
 const J=['Groom’s arrival|The Tolan’s welcome, garland and arati','Ganapathi puja|The coconut breaks, the ceremony begins','Navadhanyam|Nine grains, the ladies’ arati','Kappu|The yellow thread on his hand','Bride’s entry|With the Tholi and her parents','Kanyadhanam|Her parents give her hand','Thali blessings|The thali goes round for blessings','Koorai saree|The groom’s gift; she returns in it','★Thali tying|At the auspicious time, from every angle','Kumkum &amp; garlands|Her first kumkum as his wife','Paal-pazham|Milk and banana, three times each','Metti on the ammi|The toe ring on the grinding stone','Ring game|Who finds the ring in the pot?','Parents’ blessings|Often the most emotional moment','Final arati|The rituals are complete'];
 const IND=['Groom’s arrival|Welcome, garland and arati','Ganesh puja|The ceremony begins','Pandakal|The ladies plant the sacred branch','Kumbam arati|Lamp, grains and betel leaves','Navadhanyam|Nine grains for a good life','Kappu|The yellow thread','Bride’s entry|With her family','Kanyadhanam|Her parents give her hand','Thali blessings|Blessed by the guests','Saree change|She returns in the groom’s saree','★Thali tying|Seated on her father’s lap','Kumkum &amp; garlands|Her first kumkum as his wife','Paal-pazham|Milk and banana','Metti &amp; ammi|Toe ring on the grinding stone','Blessings &amp; arati|Parents and elders bless them'];
 const IYER=['Groom’s arrival|Welcome with nadaswaram','Ganapathi puja|The ceremony begins','Kasi Yatra|The pretend journey and the umbrella','Maalai maatral|Garlands exchanged three times','Oonjal|The swing and the coloured rice balls','Kanyadhanam|Her father gives her hand','Koorai saree|She returns in the nine-yard saree','★Mangalya dharanam|The thali tied at the Muhurtham','Saptapadi|Seven steps around the fire','Ammi &amp; Arundhati|The grinding stone and the star','Komatha puja|The cow’s blessing','Paal-pazham|Milk and banana','Blessings|Elders bless the couple'];
+/* before and after the ceremony. The homes follow the owner's notes in the planner guide (16 Dec 2026); Paal Arugu is for Jaffna-style weddings. */
+const HOME_B=['Kuthu vilakku|The lamp is lit, and our coverage starts','Prayers|In the prayer room at home','Parents’ blessing|From her father and mother','Veil &amp; bouquet|From her mother, an auntie, friends or the Tholi','Leaving home|To the hall or the photo shoot'];
+const HOME_G=['Kuthu vilakku|The lamp and the niraikudam','Paal Arugu|Milk and arugu grass, with the party from the bride’s home','Prayers &amp; blessing|From his father and mother','Leaving home|To the hall'];
+const AFTER=['Aseervatham|Guests bless the couple','Group photos|Family and friends with the couple'];
 const MOMENTS={jaffna:J,colombo:J,batticaloa:J,indian:IND,upcountry:IND,iyer:IYER};
 const FILMS=[
   {title:'Seyon & Ashi',venue:'Temple wedding, Sri Lanka',dur:'1:46',url:M+'films/seyon-ashi.mp4',img:M+'photos/story-seyon-ashi.webp'},
@@ -375,8 +381,7 @@ const styleName=()=>((STYLES.find(x=>x.id===S.style)||{}).name)||'';
 /* ---------- sections ---------- */
 function secEvent(){
   return`<section class="s" id="plan"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow"><span class="step">1</span>Your wedding</div><h2>Tell us about your day</h2><p>Pick your tradition. Your photos, your film and your timeline are planned around it.</p></div>
-  <div class="styles">${styles().map(s=>`<button class="style${S.style===s.id?' on':''}" data-style="${esc(s.id)}" aria-pressed="${S.style===s.id}"><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></button>`).join('')}</div>
+  <div class="sh rv"><div class="eyebrow"><span class="step">1</span>Your date</div><h2>When is your wedding?</h2></div>
   <div class="card" style="margin-top:10px"><div class="g2">
     <label class="f">Date<input type="date" id="fd" value="${esc(S.date)}"></label>
     <label class="f">Venue or town<input id="fv" value="${esc(S.venue)}" placeholder="e.g. Vajira Pillaiyar Kovil, Colombo"></label>
@@ -418,13 +423,14 @@ function secWhy(){
   <div class="links"><a class="cta" href="https://www.instagram.com/candidcineframe/" target="_blank" rel="noopener">More on Instagram ↗</a><a class="cta" href="https://www.candidcineframe.com/" target="_blank" rel="noopener">candidcineframe.com ↗</a></div>
   <p class="sm" style="margin-top:14px;color:#E3DED6">Want to hold the albums and see the films on our 4K screen? Visit our showroom at 118A/1 Galle Road, Wellawatte.</p>
   </div></section>`}
-function secFilm(){const L=moments();if(!L)return'';
-  return`<section class="s" style="padding-top:20px"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">Your ceremony, in photos and film${S.style?' · '+esc(styleName()):''}</div><h2>Every moment that matters</h2></div>
-  <div class="moments">${L.map((m,i)=>{const k=m.startsWith('★'),[t,d]=m.replace('★','').split('|');return`<div class="mo${k?' key':''}"><span class="n">${String(i+1).padStart(2,'0')}${k?' · THE MOMENT':''}</span><b>${t}</b><small>${d||''}</small></div>`}).join('')}</div>
-  <p class="quote-line rv">“Every important ritual, captured in photos and film.”</p>
-  <p class="mut sm" style="max-width:660px">We photograph each of these moments as it happens. In the film we trim the long mantras and in-between steps so it flows. Every priest runs the wedding a little differently, so we go through your order with you before the day.</p>
-  </div></section>`}
+function secOrder(){const L=moments(),jaffna=!/^(indian|upcountry|iyer)$/.test(S.style);
+  const row=(h,A)=>`<div class="mrow"><h4>${h}</h4><div class="moments" tabindex="0" role="group" aria-label="${h}">${A.map((m,i)=>{const k=m.startsWith('★'),[t,d]=m.replace('★','').split('|');return`<div class="mo${k?' key':''}"><span class="n">${String(i+1).padStart(2,'0')}${k?' · THE MOMENT':''}</span><b>${t}</b><small>${d||''}</small></div>`}).join('')}</div></div>`;
+  return`<div class="order rv"><h3>Every moment that matters</h3>
+  <p class="mut">Pick your tradition to see the usual order. Your photos, your film and your timeline are planned around it, and you can set it in your planner.</p>
+  <div class="styles">${styles().map(s=>`<button class="style${S.style===s.id?' on':''}" data-style="${esc(s.id)}" aria-pressed="${S.style===s.id}"><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></button>`).join('')}</div>
+  <div class="homes">${row('At the bride’s home',HOME_B)}${row('At the groom’s home',HOME_G.filter(m=>jaffna||!/^Paal Arugu/.test(m)))}</div>
+  ${row('The ceremony',L)}${row('After the ceremony',AFTER)}
+  <p class="mut sm" style="max-width:660px">We photograph each of these moments as it happens. In the film we trim the long mantras and in-between steps so it flows. Every priest runs the wedding a little differently, so we go through your order with you before the day.</p></div>`}
 /* YouTube and Google Drive links play inside the page; plain .mp4 files play in the video player */
 function embedOf(u){u=String(u||'');const y=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);if(y)return`https://www.youtube-nocookie.com/embed/${y[1]}?autoplay=1&rel=0&playsinline=1`;const d=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/open\?id=([\w-]+)/);if(d)return`https://drive.google.com/file/d/${d[1]}/preview`;return''}
 /* short explainer videos (owner adds them in GLO Studio → CCF → Settings → Client link → Short videos).
@@ -535,7 +541,8 @@ function doneView(){const d=S.done;
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a class="cta" href="${esc(link)}">Open my planner</a><a class="cta dark" style="background:#2A2020" href="https://wa.me/?text=${encodeURIComponent(sh)}" target="_blank" rel="noopener">Save on WhatsApp</a><button class="cta dark" style="background:#2A2020" onclick="window.print()">Save receipt</button></div></div>
   </div></section>`}
 function secAfter(){return`<section class="s" style="padding-top:20px"><div class="wrap"><div class="sh rv"><div class="eyebrow">After you book</div><h2>Plan your wedding</h2></div>
-  <div class="after"><div><b>Your planner opens</b><span>Add family, places, vendors and timings, a little at a time.</span></div><div><b>We plan together</b><span>Your ritual order, a map of the day and a clear timeline.</span></div><div><b>Balance, ${O.balanceDays||14} days before</b><span>Then we lock the timetable with you and the crew.</span></div><div><b>Your day</b><span>One wedding, one team: yours.</span></div><div><b>Photos, album, film</b><span>Pick photos online, preview the album and film, then we deliver.</span></div></div></div></section>`}
+  <div class="after"><div><b>Your planner opens</b><span>Add family, places, vendors and timings, a little at a time.</span></div><div><b>We plan together</b><span>Your ritual order, a map of the day and a clear timeline.</span></div><div><b>Balance, ${O.balanceDays||14} days before</b><span>Then we lock the timetable with you and the crew.</span></div><div><b>Your day</b><span>One wedding, one team: yours.</span></div><div><b>Photos, album, film</b><span>Pick photos online, preview the album and film, then we deliver.</span></div></div>
+  ${secOrder()}</div></section>`}
 function craft(){
   $('#craftBody').innerHTML=`
   <details class="det"><summary><div>Cameras &amp; lenses<small>Photo and cinema cameras, fast primes</small></div><span class="pl">+</span></summary><div class="body">
@@ -551,7 +558,7 @@ function craft(){
 function render(){
   if(!S.group)S.group=defGroup();
   const q=quote();
-  $('#app').innerHTML=secEvent()+secWhy()+secFilm()+secHow()+secPkgs(q)+secQuote(q)+secHonest()+secBook(q)+(S.done?'':secAfter());
+  $('#app').innerHTML=secEvent()+secWhy()+secHow()+secPkgs(q)+secQuote(q)+secHonest()+secBook(q)+(S.done&&S.done.enquiry?'':secAfter());
   const sum=$('#sum');sum.classList.toggle('show',!!q&&!S.done);
   if(q){$('#sumT').textContent=rs(q.total)+(q.R.length?' +':'');$('#sumS').textContent=`${q.custom?'Your own package':nice(q.p.name)} · advance ${rs(q.adv)}`}
   reveal();
