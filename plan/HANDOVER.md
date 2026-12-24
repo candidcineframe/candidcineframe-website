@@ -7,11 +7,11 @@
 **After booking:** the private couple page is still at candidcineframe.github.io/glo-studio/couple.html.
 
 ## Logo (owner, 24 and 25 Dec 2026)
-The logo is redrawn as a sharp drawing, same design. Never stretch, recolour or redraw it. Files and the full table: `assets/` and HANDOVER.md, section "Logos", in the repo `candidcineframe/glo-studio`.
-- Small places: the camera with spaced capitals C C F (`ccf-mark.svg`). Some room: camera and full name side by side (`ccf-side.svg`). Large places only: the full logo with the line below (`ccf-logo.png`).
-- Dark backgrounds use the `-white` file, never a colour filter. The slate version is `ccf-side-slate.svg`. The only colour in the logo is the small red mark.
-- No tiny letters that are hard to read. Typed text is always "Candid Cine Frame", three words.
-- This website still shows the old logo files. Change them only when the owner has seen it.
+One official logo everywhere, never redrawn, stretched or recoloured: the full logo from the home page of www.candidcineframe.com (`brand/logo-full.png` there).
+- On this page: `ccf-logo.png` (black) on light, `ccf-logo-white.png` on dark. No slate version. `apple-touch-icon.png` is the Candid Cine Frame icon, the same as `apple-icon.png` on the website. Never a GLO icon.
+- When a logo file changes, raise its `?v=` in the page.
+- Typed text is always "Candid Cine Frame", three words.
+- Turned down by the owner: the small camera with C C F, and the camera with the name beside it on this page.
 
 ## Important
 This repo is the *built* website (exported from the private repo candid-cineframe, site-v2). If the site is rebuilt from source, copy `plan/` (like `projects/` and `online/`) into the source's `public/` folder first or it will be lost.
