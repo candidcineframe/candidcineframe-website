@@ -289,7 +289,7 @@ footer b{color:var(--ink)}footer a{color:var(--maroon)}
     <h1>Thank you for considering us</h1>
     <p class="lead">It would be our honour to witness your happiest day through our lenses.</p>
     <p class="lead2">Photos and films by a team that understands your wedding traditions.</p>
-    <ul class="stats"><li><b>Since 2004</b><span>in Wellawatte, Colombo</span></li><li><b>Your own</b><span>private wedding planner</span></li></ul>
+    <ul class="stats"><li><b>Since 2004</b><span>weddings, from Wellawatte</span></li><li><b>Your own</b><span>private wedding planner</span></li></ul>
     <div class="hb"><a class="cta" href="#plan">Check my date</a><a class="cta gh" href="#pk">See packages</a></div>
   </div></div>
   <span class="scrollhint" aria-hidden="true"></span>
@@ -462,7 +462,7 @@ function secWhy(){
   /* the owner's two chosen films first, then any added in Settings */
   const L=[...FILMS,...(O.web.films||[]).filter(f=>f.url).map(f=>({...f,img:f.img||thumb(f.url)}))];
   return`<section class="s why" id="why"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">Before you choose</div><h2>Five questions worth asking</h2><p>We have filmed and photographed weddings for years, and we know what helps the day stay calm. Whoever you choose, these are worth asking. Here are our answers.</p></div>
+  <div class="sh rv"><div class="eyebrow">Before you choose</div><h2>Five questions worth asking</h2><p>We have worked at weddings since 2004, and we know what helps the day stay calm. Whoever you choose, these are worth asking. Here are our answers.</p></div>
   ${asks(0,1)}
   ${reel('photos','See the real quality','Our own photos, from real weddings and couple shoots.',`<div class="strip" tabindex="0" role="group" aria-label="Wedding photos">${SHOTS.map(([f,alt,w,h])=>`<img loading="lazy" src="${PH}${f}.webp" width="${w}" height="${h}" alt="${alt}">`).join('')}</div>`)}
   ${asks(1,3)}
