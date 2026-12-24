@@ -582,7 +582,7 @@ const HON=[
   ['🎬','A film that flows like a story','We keep the important rituals and edit out the waiting, so you will enjoy watching it again and again. It is an edited film, not hours of raw footage.'],
   ['🙏','Aseervatham as its own clip','Guest blessings come as a separate clip, filmed calmly from a distance, so your guests are not held up.'],
   ['👥','Honest about crowds','We don’t film group videos any more; we take those as photos. When guests stand in front of the cameras we can’t promise every face will be seen, so we cover the key moments from more than one angle.']];
-/* only terms that are in GLO Studio settings or on this page already. Refunds, date changes and crew numbers wait for the owner */
+/* only terms that are in GLO Studio settings or on this page already. Moving the date and crew numbers wait for the owner */
 function faq(){const A=O.advance||{},E=(O.web.extras||[]),pr=E.filter(e=>+e.price>0),as=E.filter(e=>!(+e.price>0));
   return[
   ['adv','How much is the advance?',`${rs(+A.amt||50000)} reserves your date. For a photo only package it is ${+A.pct||50}% of the price. The balance is due ${O.balanceDays||14} days before the wedding.`],
@@ -593,7 +593,7 @@ function faq(){const A=O.advance||{},E=(O.web.extras||[]),pr=E.filter(e=>+e.pric
   ['rev','Can we ask for changes to our film?','Yes. One round of corrections is included.'],
   ['del','When will we see our film and album?','You see the first preview of your film within 60 days of your wedding day.</p><p>For the album, the 60 days start when you have chosen your photos. The sooner you choose, the sooner you see it.</p><p>After each preview, you tell us your corrections and we finish the work.'],
   ['keep','How long do you keep our files?','We keep your finished photos and film for at least 2 years. We delete the original raw files within 30 days after everything is delivered and you confirm it. Please save your own copies too.'],
-  ['can','What if we need to cancel or move the date?','Please ask us for these terms before you pay the advance, so you know them first.']].filter(Boolean)}
+  ['can','What if we need to cancel or move the date?','The advance keeps your date for you, so it is not refundable if you cancel. If your date changes, please talk to us as early as you can.']].filter(Boolean)}
 function secHonest(){return`<section class="s" id="faq" style="background:var(--sand)"><div class="wrap">
   <div class="sh rv"><div class="eyebrow">Booking and delivery</div><h2>Good to know before you book</h2></div>
   <div class="card">${faq().map(([k,t,b])=>note('f-'+k,t,'',b.startsWith('<')?b:`<p>${b}</p>`)).join('')}</div>
@@ -615,6 +615,7 @@ function secBook(q){
     <label class="f">Email (optional)<input id="fe" type="email" value="${esc(S.email)}" autocomplete="email"></label>
     <label class="f" style="grid-column:1/-1">Anything we should know? (optional)<textarea id="fnote" rows="2">${esc(S.note)}</textarea></label></div>
   <h3 style="font-size:26px;margin:22px 0 12px">How would you like to pay the advance?</h3>
+  <p class="mut" style="margin:0 0 12px">The advance keeps your date for you. It is not refundable if you cancel.</p>
   <div class="pay"><button class="${S.how==='bank'?'on':''}" data-how="bank"><b>🏦 Bank transfer</b><small>Pay now, upload the slip, get your receipt</small></button><button class="${S.how==='cash'?'on':''}" data-how="cash"><b>🤝 At our showroom</b><small>Cash, or talk to us first. We’ll call you.</small></button></div>
   ${S.how==='bank'?`<div class="bank">${B.length?`<div class="row"><span>Account name</span><b>${esc(B[0])}</b></div>${B[1]?`<div class="row"><span>Account number</span><b>${esc(B[1].replace(/^A\/C\s*/i,''))}<button class="mini" data-copy="${esc(B[1].replace(/^A\/C\s*/i,''))}">Copy</button></b></div>`:''}${B[2]?`<div class="row"><span>Bank</span><b>${esc(B.slice(2).join(' · '))}</b></div>`:''}`:'<div class="row"><span>Bank details</span><b>we’ll send them on WhatsApp</b></div>'}
     <div class="row"><span>Reference</span><b id="refName">${esc(client()||'your names')}</b></div>
