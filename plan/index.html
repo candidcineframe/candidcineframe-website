@@ -7,7 +7,7 @@
 <title>Candid Cine Frame · Your wedding photos and films</title>
 <meta name="description" content="Tamil Hindu wedding photography and films. See our work, choose your package, get an instant price and reserve your date.">
 <meta property="og:title" content="Candid Cine Frame · Your wedding photos and films">
-<meta property="og:description" content="1,000+ weddings · since 2004 · one wedding a day · Wellawatte, Colombo">
+<meta property="og:description" content="Wedding photos and films · since 2004 · Wellawatte, Colombo">
 <meta property="og:image" content="https://www.candidcineframe.com/media/og.jpg">
 <meta name="theme-color" content="#F6F1EA">
 <link rel="icon" href="ccf-logo.png">
@@ -288,7 +288,7 @@ footer b{color:var(--ink)}footer a{color:var(--maroon)}
     <h1>Thank you for considering us</h1>
     <p class="lead">It would be our honour to witness your happiest day through our lenses.</p>
     <p class="lead2">Photos and films by a team that understands your wedding traditions.</p>
-    <ul class="stats"><li><b>1,000+</b><span>weddings covered</span></li><li><b>Since 2004</b><span>in Wellawatte, Colombo</span></li><li><b>One</b><span>wedding a day</span></li></ul>
+    <ul class="stats"><li><b>Since 2004</b><span>in Wellawatte, Colombo</span></li><li><b>Your own</b><span>private wedding planner</span></li></ul>
     <div class="hb"><a class="cta" href="#plan">Check my date</a><a class="cta gh" href="#pk">See packages</a></div>
   </div></div>
   <span class="scrollhint" aria-hidden="true"></span>
@@ -336,7 +336,7 @@ const IYER=['Groom’s arrival|Welcome with nadaswaram','Ganapathi puja|The cere
 /* the homes follow the style of wedding (owner, 24 Dec 2026): [bride's home, groom's home] */
 const HOME_J=[['Parents’ blessing|Her father and mother wish her well','Family photos|With everyone at home','The Tholi arrives|She joins the bride','Leaving for the hall|Together with her family'],['Paal Arugu|The blessing with milk and arugu grass']];
 const HOME_I=[['Penn Azhaippu|The bride is invited and welcomed'],['Mappillai Azhaippu|The groom is invited and welcomed']];
-const HOMES={indian:HOME_I,upcountry:HOME_I,iyer:HOME_I};
+const HOMES={indian:HOME_I,upcountry:null,iyer:null}; /* null: the owner has not confirmed the home rituals for this style, so they are not shown */
 const AFTER=['Aseervatham|Guests bless the couple','Group photos|Family and friends with the couple'];
 const MOMENTS={jaffna:J,colombo:J,batticaloa:J,indian:IND,upcountry:IND,iyer:IYER};
 const FILMS=[
@@ -449,7 +449,6 @@ function moments(){const W=O.web.moments||{};
   return(S.style&&(W[S.style]||MOMENTS[S.style]))||J}
 /* what we want couples to remember when they compare quotes: a question for every studio, and our answer */
 const WHY=[
-  ['How many weddings will you take on our day?','One. Our team is dedicated to your wedding day.','We take one wedding a day. That is the same for every package, from Basic to Platinum, and for photo only and video only.'],
   ['Will you stop or direct our rituals?','No. The rituals are yours.','Your moments stay real. We know the usual order, and our crew talk on wireless headsets, so our cameras are ready when it happens. We guide you for the portraits.'],
   ['Where will your lights stand?','Well back.','We use small, cool LED lights and position them carefully, to keep your mandapam decoration in view.'],
   ['Do you record our film to two cards at the same time?','Yes, for your ceremony.','If one card fails, the other still has it. Your photos go to two cards as well, and after the wedding we make two backup copies. If we can see a risk, we plan for it. We take extra care to protect your wedding memories.'],
@@ -461,22 +460,21 @@ function secWhy(){
   /* the owner's two chosen films first, then any added in Settings */
   const L=[...FILMS,...(O.web.films||[]).filter(f=>f.url).map(f=>({...f,img:f.img||thumb(f.url)}))];
   return`<section class="s why" id="why"><div class="wrap">
-  <div class="sh rv"><div class="eyebrow">Before you choose</div><h2>Five questions worth asking</h2><p>After more than 1,000 weddings, we know what helps a wedding day stay calm. Whoever you choose, these are worth asking. Here are our answers.</p></div>
-  ${asks(0,1)}
+  <div class="sh rv"><div class="eyebrow">Before you choose</div><h2>Four questions worth asking</h2><p>We have filmed and photographed weddings for years, and we know what helps the day stay calm. Whoever you choose, these are worth asking. Here are our answers.</p></div>
   ${reel('photos','See the real quality','Our own photos, from real weddings and couple shoots.',`<div class="strip" tabindex="0" role="group" aria-label="Wedding photos">${SHOTS.map(([f,alt,w,h])=>`<img loading="lazy" src="${PH}${f}.webp" width="${w}" height="${h}" alt="${alt}">`).join('')}</div>`)}
-  ${asks(1,3)}
+  ${asks(0,2)}
   ${reel('work','Watch our films','You will watch yours on a phone today, and on a big screen with your children in 15 years. We film for both.',`<div class="films${L.length<3?' two':''}">${L.map(f=>`<button class="fm" data-film="${esc(f.url)}"><div class="th">${f.img?`<img loading="lazy" src="${esc(f.img)}" alt="">`:''}<span class="play"></span>${f.dur?`<span class="dur">${esc(f.dur)}</span>`:''}</div><b>${esc(f.title||'Wedding film')}</b><small>${esc([f.venue,f.note].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`)}
-  ${asks(3,5)}
+  ${asks(2,4)}
   <div class="links"><a class="cta" href="https://www.instagram.com/candidcineframe/" target="_blank" rel="noopener">More on Instagram ↗</a><a class="cta" href="https://www.candidcineframe.com/" target="_blank" rel="noopener">candidcineframe.com ↗</a></div>
   <p class="sm" style="margin-top:14px;color:#E3DED6">Want to hold the albums and see the films on our 4K screen? Visit our showroom at 118A/1 Galle Road, Wellawatte.</p>
   </div></section>`}
 function secTrad(){return`<section class="s" id="trad"><div class="wrap">${secOrder()}</div></section>`}
-function secOrder(){const L=moments(),[HB,HG]=HOMES[S.style]||HOME_J;
+function secOrder(){const L=moments(),H=S.style in HOMES?HOMES[S.style]:HOME_J,[HB,HG]=H||[];
   const row=(h,A)=>`<div class="mrow"><h4>${h}</h4><div class="moments" tabindex="0" role="group" aria-label="${h}">${A.map((m,i)=>{const k=m.startsWith('★'),[t,d]=m.replace('★','').split('|');return`<div class="mo${k?' key':''}"><span class="n">${String(i+1).padStart(2,'0')}${k?' · THE MOMENT':''}</span><b>${t}</b><small>${d||''}</small></div>`}).join('')}</div></div>`;
   return`<div class="order rv"><h3>Every moment that matters</h3>
   <p class="mut">Pick your tradition to see the usual order. Your photos, your film and your timeline are planned around it, and you can set it in your planner.${S.style?'':' This is the Jaffna order.'}</p>
   <div class="styles">${styles().map(s=>`<button class="style${S.style===s.id?' on':''}" data-style="${esc(s.id)}" aria-pressed="${S.style===s.id}"><b>${esc(s.name)}</b><small>${esc(s.sub)}</small></button>`).join('')}</div>
-  <div class="homes">${row('At the bride’s home',HB)}${row('At the groom’s home',HG)}</div>
+  ${H?`<div class="homes">${row('At the bride’s home',HB)}${row('At the groom’s home',HG)}</div>`:''}
   ${row('The ceremony',L)}${row('After the ceremony',AFTER)}
   <p class="mut sm" style="max-width:660px">We plan our photos around these moments. In the film we trim the long mantras and in-between steps so it flows. Every priest runs the wedding a little differently, so we go through your order with you before the day.</p></div>`}
 /* YouTube and Google Drive links play inside the page; plain .mp4 files play in the video player */
@@ -536,7 +534,7 @@ function words(){
   const sh=[...new Set((O.packages||[]).filter(p=>p.album&&+p.sheets).map(p=>+p.sheets))].sort((a,b)=>a-b);
   const n=note;
   return`<div class="words"><h3>What do these words mean?</h3>
-  ${sh.length?n('sheet',`What is a ${sh[0]}-sheet album?`,'Sheets and pages',`<p>One sheet gives you two album pages. So ${sh.map(x=>`${x} sheets is ${x*2} pages`).join(', ')}. More sheets means more photos, or bigger photos on each page.</p>${+O.extraSheet?`<p>You can add sheets to any album package for ${rs(O.extraSheet)} each.</p>`:''}`):''}
+  ${sh.length?n('sheet',`What is a ${sh[0]}-sheet album?`,'Album sheets',`<p>The sheets are what your album is made of. More sheets means more photos, or bigger photos.</p>${+O.extraSheet?`<p>You can add sheets to any album package for ${rs(O.extraSheet)} each.</p>`:''}`):''}
   ${n('4k','Why do we film in 4K if we watch on a phone?','Made for the years ahead',`<p>Memories of the day fade. Your film stays with you.</p><p>On a small phone, HD and 4K look much the same today. But you will watch your film again in 10 or 15 years, on the bigger, sharper screens of that time. A 4K picture has four times as many dots as Full HD, so the jewellery, the saree work and the faces stay clear when the picture is big.</p><p>Detail that was not filmed on the day cannot be added back later. So every Basic, Silver, Gold and Platinum film is in 4K.</p>`)}
   ${n('range','What is dynamic range, and why does it matter?','Bright and dark in one picture',`<p>It is how much a camera can see in the brightest and the darkest parts of the same picture.</p><p>A Tamil wedding has both: a white veshti in the sun, gold on the saree, and faces lit by lamps inside a dark hall. With too little range, the veshti turns into a plain white patch, or the faces go dark.</p><p>Our cinema cameras have a wide range, so we can keep the folds of the veshti, the shine of the gold and the faces, all in one picture.</p>`)}
   ${n('cinema','Why did we choose professional cinema cameras?','What they do for your film',`<p>We take your photos with the Canon EOS R5 and film with the Canon EOS C400 and C80, which are made for filming.</p><ul><li><b>The whole ceremony.</b> They have cooling inside, made for long recordings.</li><li><b>Bright sun to dark hall.</b> They keep detail in the bright and the dark parts of the picture, and light-reducing filters are built in.</li><li><b>Clear voices.</b> Professional microphones plug straight in.</li><li><b>One look.</b> Both are full-frame 6K cameras from the same Canon family, so the colours match from one angle to the next.</li><li><b>Safety.</b> They can record your ceremony to two cards at the same time, and we make two backup copies after the wedding.</li></ul><p>The camera is only part of it. Light, sound and knowing the ritual matter just as much. <a href="#craft">See how we work</a></p>`)}
