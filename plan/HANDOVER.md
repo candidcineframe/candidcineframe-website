@@ -6,6 +6,13 @@
 **Owner edits:** GLO Studio → CCF → Settings → packages (prices) and → Client link (extras, sample films, reviews, short videos).
 **After booking:** the private couple page is still at candidcineframe.github.io/glo-studio/couple.html.
 
+## Logo (owner, 24 and 25 Dec 2026)
+One official logo everywhere, never redrawn, stretched or recoloured: the full logo from the home page of www.candidcineframe.com (`brand/logo-full.png` there).
+- On this page: `ccf-logo.png` (black) on light, `ccf-logo-white.png` on dark. No slate version. `apple-touch-icon.png` is the Candid Cine Frame icon, the same as `apple-icon.png` on the website. Never a GLO icon.
+- When a logo file changes, raise its `?v=` in the page.
+- Typed text is always "Candid Cine Frame", three words.
+- Turned down by the owner: the small camera with C C F, and the camera with the name beside it on this page.
+
 ## Important
 This repo is the *built* website (exported from the private repo candid-cineframe, site-v2). If the site is rebuilt from source, copy `plan/` (like `projects/` and `online/`) into the source's `public/` folder first or it will be lost.
 
