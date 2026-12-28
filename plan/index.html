@@ -165,6 +165,9 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 .words{margin:14px 0}.words h3{font-size:26px;margin-bottom:8px}.det.nt{border-color:var(--line)}.det.nt:last-child{border-bottom:1px solid var(--line)}.det.nt summary{font-size:20px;line-height:1.25;padding:14px 0}.det.nt summary small{font-size:14px}
 .det.nt .body{padding-bottom:16px;max-width:680px}.det.nt p{margin:0 0 10px}.det.nt ul{margin:0 0 10px;padding-left:20px}.det.nt li{margin-bottom:6px}
 .pkg .own{display:inline-block;margin-top:8px;background:var(--goldsoft);color:var(--ink);border-radius:99px;padding:4px 12px;font:600 13.5px var(--f)}.pkg .star{font-size:.5em;color:var(--maroon);margin-left:4px;vertical-align:super;line-height:0}.starn{margin:4px 0 14px}.starn a{color:var(--maroon)}.why a[data-ask]{color:#fff}
+/* who comes, hours and what the crew can cover, on every package */
+.pkg .who{display:block;margin:14px 0 2px;padding:12px 14px;background:var(--pale);border-radius:14px;color:var(--ink);font:400 15px/1.4 var(--f)}
+.pkg .who span{display:block}.pkg .who span+span{margin-top:9px}.pkg .who b{display:block;font:600 13px/1.4 var(--f);color:var(--wine)}
 .pkg .adds{margin:8px 0 2px;color:var(--maroon);font:600 14.5px/1.4 var(--f)}
 .cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px}.cmp th,.cmp td{padding:8px 3px;border-top:1px solid var(--line);text-align:center;vertical-align:top;font-weight:400;overflow-wrap:break-word}.cmp thead th{border:0;font-weight:700}.cmp tbody th{text-align:left;color:var(--mute);padding-left:0}.cmp tbody tr:first-child td{font-weight:700;font-variant-numeric:tabular-nums}@media(max-width:480px){.cmp{font-size:12px}.cmp th,.cmp td{padding:7px 1px}}
 .hb{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hb .cta{margin:0}@media(max-width:420px){.hb{flex-wrap:nowrap}.hb .cta{flex:1;justify-content:center;padding-left:8px;padding-right:8px;font-size:15.5px;white-space:nowrap}}.cta.gh{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}.jump{gap:10px;justify-content:center}.jump .cta{flex:1;justify-content:center;white-space:nowrap;padding:12px 10px}
@@ -511,7 +514,8 @@ function secPkgs(q){
   <div class="seg" style="margin-bottom:14px">${groups.map(g=>`<button class="${S.group===g[0]?'on':''}" data-group="${g[0]}">${g[1]}</button>`).join('')}</div>
   ${guide()}
   ${isCu?cuForm(q):`<div class="pkgs">${P.map((p,i)=>`<button class="pkg${feat(p)?' feat':''}${S.pkg===p.id?' on':''}" data-pkg="${esc(p.id)}" aria-pressed="${S.pkg===p.id}"><span class="ck">${S.pkg===p.id?'✓':''}</span>${feat(p)?'<span class="tag">Most loved</span>':''}
-    <h3>${esc(nice(p.name))}${oneDay(p)==='star'?'<sup class="star" aria-label="see the note below">★</sup>':''}</h3><div class="pr">${rs(p.price)}</div>${shut(p)?'<span class="own">Please ask us for this date</span>':oneDay(p)==='one'?'<span class="own">One wedding a day</span>':''}${adds(P,i)?`<p class="adds">${adds(P,i)}</p>`:''}<ul>${String(p.includes||'').split('\n').filter(Boolean).map(x=>`<li>${esc(tidy(x))}</li>`).join('')}</ul>${vidFor(p)?`<span class="pvid" data-film="${esc(vidFor(p).url)}">Watch the short video</span>`:''}</button>`).join('')}</div>${P.some(p=>oneDay(p)==='star')?'<p class="mut sm starn">★ <a href="#faq" data-ask="one">Will you take another wedding on our day?</a></p>':''}${compare(P)}`}
+    <h3>${esc(nice(p.name))}${oneDay(p)==='star'?'<sup class="star" aria-label="see the note below">★</sup>':''}</h3><div class="pr">${rs(p.price)}</div>${shut(p)?'<span class="own">Please ask us for this date</span>':oneDay(p)==='one'?'<span class="own">One wedding a day</span>':''}${adds(P,i)?`<p class="adds">${adds(P,i)}</p>`:''}${who(p)}<ul>${String(p.includes||'').split('\n').filter(x=>x&&!said(p,x)).map(x=>`<li>${esc(tidy(x))}</li>`).join('')}</ul>${vidFor(p)?`<span class="pvid" data-film="${esc(vidFor(p).url)}">Watch the short video</span>`:''}</button>`).join('')}</div>${P.some(p=>oneDay(p)==='star')?'<p class="mut sm starn">★ <a href="#faq" data-ask="one">Will you take another wedding on our day?</a></p>':''}${compare(P)}`}
+  ${isCu?'':quick(P)}
   ${words()}
   ${extrasCard(q)}
   </div></section>`}
@@ -537,14 +541,39 @@ const short=p=>nice(p.name).replace(/\s*(digital|combo)\s*/ig,' ').trim();
 /* the owner's rule, 24 Dec 2026: Gold and Platinum are the only wedding that day; Basic and Silver carry a star, explained in the questions; no promise for the rest */
 const oneDay=p=>/^(photo|video|custom)$/.test(groupOf(p))?'':/gold|platinum/i.test(p.name)?'one':/silver|basic/i.test(p.name)?'star':'';
 function adds(P,i){if(S.group!=='digital'&&S.group!=='album')return'';const a=feats(P[i]);
-  if(!i)return a.hours?`One team for ${a.hours} hours. Good for a short wedding.`:'';
+  if(!i)return a.hours?`Good for a short wedding.`:'';
   const b=feats(P[i-1]),L=[];
-  if(a.hours>b.hours)L.push(`${a.hours-b.hours} more hours`);if(a.crew&&!b.crew)L.push('a bigger crew');if(a.two&&!b.two)L.push('two candid photographers');if(a.both&&!b.both)L.push('both families covered');
+  if(a.hours>b.hours)L.push(`${a.hours-b.hours} more hours`);const n=people(P[i]);if(n&&n>people(P[i-1]))L.push(`${n-people(P[i-1])} more people`);else if(a.crew&&!b.crew)L.push('a bigger crew');else if(a.two&&!b.two)L.push('two candid photographers');if(a.both&&!b.both)L.push('both families covered');
   if(a.film&&a.film!==b.film)L.push(...a.film.split(' + ').map(x=>'a '+x.replace(/^(Full|Short)/,y=>y.toLowerCase())));if(a.drone&&!b.drone)L.push(a.crane?'drone and crane shots':'drone shots');
   if(a.sheets>b.sheets&&b.sheets)L.push(`${a.sheets-b.sheets} more album sheets`);if(a.frames>b.frames)L.push(b.frames?'one more frame':'a frame');
   if(!L.length)return'';const z=L.pop();return`On top of ${esc(short(P[i-1]))}: ${esc(L.length?L.join(', ')+' and '+z:z)}.`}
+/* who comes and what they can cover. One team = one photographer and one videographer (owner, 28 Dec 2026).
+   Gold = five people, Platinum = seven (owner, 28 Dec 2026). */
+const ONE='1 photographer and 1 videographer';
+const FIVE='5 people: 2 photographers, 2 videographers and 1 assistant';
+const goldCrew=p=>/gold/i.test(p.name)&&/bigger crew/i.test(p.includes||'');
+const SEVEN='7 people: 2 photographers, 2 videographers, 1 person for the slider, 1 for the drone and 1 for behind the scenes, for more candid moments';
+const platCrew=p=>/platinum/i.test(p.name)&&/bigger crew/i.test(p.includes||'');
+const people=p=>oneTeam(p)?2:goldCrew(p)?5:platCrew(p)?7:0;
+const oneTeam=p=>/one team/i.test(p.includes||'');
+const whoText=(p,f)=>oneTeam(p)?`One crew: ${ONE}`:goldCrew(p)?FIVE:platCrew(p)?SEVEN:f.two?'A bigger crew, with 2 candid photographers':f.crew?'A bigger crew':'';
+function who(p){const f=feats(p),w=whoText(p,f),h=xp('hour');if(!w)return'';
+  return`<span class="who"><span><b>Who comes</b>${w}</span>${f.hours?`<span><b>How long</b>${f.hours} hours${h?`. Each extra hour is ${rs(h).replace(" ","&nbsp;")}`:''}</span>`:''}<span><b>What we cover</b>${f.hours&&f.hours<6?`The main events within your ${f.hours} hours`:'All the main events'}${f.both?', on the bride’s and groom’s sides':''}</span>${oneTeam(p)?'<span><b>Good to know</b>One crew cannot be in two places at the same time. We may miss something that happens elsewhere, so we plan the timing with you</span>':''}</span>`}
+/* lines the box above already says are not repeated in the list */
+const said=(p,x)=>!!whoText(p,feats(p))&&/^\s*\d+\s*hours?\s*·\s*(one team|bigger crew)\s*$|sides both covered\s*$|^\s*two candid photographers, both sides covered\s*$/i.test(x);
+/* short answers under the packages, so couples do not have to ask. Names, hours and prices come from the live packages */
+function quick(P){if(S.group!=='digital'&&S.group!=='album')return'';
+  const A=P.filter(oneTeam),B=P.filter(p=>!oneTeam(p)&&whoText(p,feats(p))),nm=L=>esc(and(L.map(short))),h=xp('hour'),t=xp('crew');if(!A.length)return'';
+  const hrs=[...new Set(P.map(p=>feats(p).hours))].filter(Boolean).map(n=>`${esc(and(P.filter(p=>feats(p).hours===n).map(short)))}: ${n} hours`);
+  const more=[B.length?`choose ${esc(B.map(short).join(' or '))}`:'',t?`add an extra team for ${rs(t)}`:''].filter(Boolean).join(', or ');
+  return`<div class="words" id="quick"><h3>Quick answers</h3>
+  ${note('q-who','How many people will come?','',`<ul><li>${nm(A)}, 2 people: ${ONE}.</li>${B.map(p=>`<li>${esc(short(p))}, ${whoText(p,feats(p)).replace(/^A/,'a')}.</li>`).join('')}</ul>`)}
+  ${note('q-two','Can one crew cover both homes?','',`<p>Yes, one after the other. Not at the same time.</p><p>While we cover one place, we may miss something that happens in another. So we plan the timing with you before the day, so that the main events are covered within your hours.</p>${more?`<p>If both homes have events at the same time, ${more}.</p>`:''}`)}
+  ${note('q-long','What if our day runs longer?','',`<p>${hrs.join('. ')}.</p>${h?`<p>Each extra hour is ${rs(h)}. Tell us your start and finish times, and we will tell you the full price before you book.</p>`:''}`)}
+  ${note('q-care','Do smaller packages get the same care?','',`<p>Yes. We handle every wedding in the same way. What changes is the size of the crew, the hours, the film and the album.</p>`)}
+  </div>`}
 function compare(P){if((S.group!=='digital'&&S.group!=='album')||P.length<2)return'';const F=P.map(feats),y=v=>v?'✓':'–';
-  const R=[['Price, Rs',P.map(p=>Number(p.price).toLocaleString('en-US'))],['Hours',F.map(f=>f.hours||'–')],['Team',F.map(f=>f.crew?'Bigger crew':'One team')],['Candid photo&shy;graphers',F.map(f=>f.two?'Two':'–'),F.some(f=>f.two)],['Both families covered',F.map(f=>y(f.both))],['Film, in 4K',F.map(f=>f.film.replace(/\s*4K\s*/i,' ').replace(/ film/ig,'').replace(/^\s*wedding/i,'Wedding').trim()||'–')],['Drone and crane',F.map(f=>y(f.drone))],['Album sheets',F.map(f=>f.sheets||'–'),F.some(f=>f.sheets)],['Frames',F.map(f=>f.frames||'–')]].filter(r=>r[2]!==false);
+  const R=[['Price, Rs',P.map(p=>Number(p.price).toLocaleString('en-US'))],['Hours',F.map(f=>f.hours||'–')],['People who come',P.map((p,i)=>people(p)||(F[i].crew?'Bigger crew':'–'))],['Both families covered',F.map(f=>y(f.both))],['Film, in 4K',F.map(f=>f.film.replace(/\s*4K\s*/i,' ').replace(/ film/ig,'').replace(/^\s*wedding/i,'Wedding').trim()||'–')],['Drone and crane',F.map(f=>y(f.drone))],['Album sheets',F.map(f=>f.sheets||'–'),F.some(f=>f.sheets)],['Frames',F.map(f=>f.frames||'–')]].filter(r=>r[2]!==false);
   return note('cmp','Compare packages side by side','',`<table class="cmp"><thead><tr><th></th>${P.map(p=>`<th>${esc(short(p))}</th>`).join('')}</tr></thead><tbody>${R.map(([t,V])=>`<tr><th>${t}</th>${V.map(v=>`<td>${esc(String(v))}</td>`).join('')}</tr>`).join('')}</tbody></table>`)}
 function words(){
   const sh=[...new Set((O.packages||[]).filter(p=>p.album&&+p.sheets).map(p=>+p.sheets))].sort((a,b)=>a-b);
@@ -601,7 +630,7 @@ const HON=[
   ['🎬','A film that flows like a story','We keep the important rituals and edit out the waiting, so you will enjoy watching it again and again. It is an edited film, not hours of raw footage.'],
   ['🙏','Aseervatham as its own clip','Guest blessings come as a separate clip, filmed calmly from a distance, so your guests are not held up.'],
   ['👥','Honest about crowds','We don’t film group videos any more; we take those as photos. When guests stand in front of the cameras we can’t promise every face will be seen, so we cover the key moments from more than one angle.']];
-/* only terms that are in GLO Studio settings or on this page already. Moving the date and crew numbers wait for the owner */
+/* only terms that are in GLO Studio settings or on this page already. Moving the date and the size of the bigger crew wait for the owner */
 function faq(){const A=O.advance||{},E=(O.web.extras||[]),pr=E.filter(e=>+e.price>0),as=E.filter(e=>!(+e.price>0));
   return[
   ['adv','How much is the advance?',`${rs(+A.amt||50000)} reserves your date. You pay it only after we confirm your booking. For a photo only package it is ${+A.pct||50}% of the price. The balance is due ${O.balanceDays||14} days before the wedding.`],
