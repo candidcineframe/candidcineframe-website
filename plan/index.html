@@ -278,6 +278,7 @@ label.f input:focus,label.f textarea:focus{border-color:var(--maroon2);box-shado
 .player .x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer}
 
 footer{background:var(--sand);color:var(--mute);padding:46px 0 130px;font-size:14.5px}
+#cnt{margin-top:22px;font-size:14px}#cnt p,.seen p{margin:0;max-width:720px}.seen{background:var(--sand);color:var(--mute);font-size:14.5px;line-height:1.5}.seen .wrap{padding-top:14px;padding-bottom:6px}.cnb{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--maroon);font:600 14.5px var(--f);text-decoration:underline;cursor:pointer}
 footer b{color:var(--ink)}footer a{color:var(--maroon)}
 .load{padding:90px 0;text-align:center;color:var(--mute)}
 @media(max-width:560px){.hero .stats{flex-wrap:nowrap;gap:16px}.hero .stats b{font-size:20px;white-space:nowrap}.hero .stats span{font-size:11.5px}}
@@ -300,6 +301,7 @@ footer b{color:var(--ink)}footer a{color:var(--maroon)}
   <span class="scrollhint" aria-hidden="true"></span>
 </section>
 
+<div class="seen" id="seen" hidden></div>
 <main id="app"><div class="load">Loading…</div></main>
 
 <section class="s craft" id="craft"><div class="wrap">
@@ -307,7 +309,7 @@ footer b{color:var(--ink)}footer a{color:var(--maroon)}
   <div id="craftBody"></div>
 </div></section>
 
-<footer><div class="wrap" id="foot"></div></footer>
+<footer><div class="wrap" id="foot"></div><div class="wrap" id="cnt" hidden></div></footer>
 
 <div class="sum" id="sum"><div class="tot"><b id="sumT">—</b><small id="sumS"></small></div><a class="cta" href="#book" id="sumGo">Ask to book</a></div>
 <nav class="sum jump" id="jump" aria-label="Shortcuts"><a class="cta" href="#plan" id="jDate">Check my date</a><a class="cta gh" href="#pk">See packages</a></nav>
@@ -324,6 +326,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const rs=n=>'Rs '+Math.round(+n||0).toLocaleString('en-LK');
 const qs=new URLSearchParams(location.search);
 let O=null;
+const KEY=/^[0-9a-f]{12}$/.test(qs.get('k')||'')?qs.get('k'):'';/* the customer's own link, made in GLO Books */
 const S={type:'Wedding',style:'',date:'',venue:'',group:null,pkg:null,qty:{},sheets:0,
   bride:'',groom:'',phone:'',email:'',note:'',fn:{},adv:0,slip:null,busy:false,err:''};
 
@@ -406,7 +409,7 @@ function secEvent(){
   <div class="card" id="dateCard" aria-live="polite">${dateBox()}</div></div></section>`}
 /* date request: the couple asks once, the studio (or after 1 hour the app) answers, and only this link shows the answer */
 let DR=null,drErr='',drBusy=false,drT=0;
-const drUrl=()=>location.href.replace(/[?#].*$/,'')+'?d='+encodeURIComponent(DR.token);
+const drUrl=()=>location.href.replace(/[?#].*$/,'')+'?d='+encodeURIComponent(DR.token)+(KEY?'&k='+KEY:'');
 const drFree=()=>!!DR&&DR.status==='free';
 /* from the request on, the page shows that order instead of the packages */
 const ordered=()=>!!DR&&/^(requested|confirmed|paid|booked)$/.test(DR.status);
@@ -821,6 +824,32 @@ async function load(){
   }
 }
 load();
+
+/* ---------- visits (owner, 29 Dec 2026) ----------
+   Counts that the page was opened and for how long, nothing else: no name, number, or what they looked at. Only while the owner has it on in
+   GLO Books (Quotations). A visit counts after 5 seconds in front of the person; the time stops when the page is hidden or nothing was
+   touched for 2 minutes (a film playing goes on). "Don't count my visits" is kept on that phone. &check=1 is for our own team: never counted. */
+(()=>{
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const no=()=>LS.get('ccfNoCount')==='1'||navigator.globalPrivacyControl===true,call=(b,last)=>fetch(CFG.supabaseUrl+'/rest/v1/rpc/ccf_plan_visit',{method:'POST',keepalive:!!last,headers:{apikey:CFG.supabaseKey,Authorization:'Bearer '+CFG.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({p:{k:KEY,...b}})}).then(r=>r.ok?r.json():null).catch(()=>null);
+if(qs.get('check')==='1')return;
+let on=false,mine=false,V=null,sent=0,touch=Date.now(),was=Date.now();
+const keep=()=>{V.t=Date.now();try{sessionStorage.setItem('ccfVisit',JSON.stringify(V))}catch(e){}};
+const uid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
+/* the same visit goes on after a reload or a short break in the same tab */
+function visit(){try{V=JSON.parse(sessionStorage.getItem('ccfVisit'))}catch(e){}if(!V||V.k!==KEY||!(Date.now()-V.t<18e5))V={id:uid(),k:KEY,s:0,first:!LS.get('ccfBeen')};sent=V.s}
+function send(last){if(!on||!V||no()||V.s<5||V.s<=sent)return;sent=V.s;LS.set('ccfBeen','1');keep();call({id:V.id,s:Math.round(V.s),first:V.first},last)}
+function tick(){const t=Date.now(),d=(t-was)/1000;was=t;if(!on||no()||document.hidden)return;
+  if(!V||t-V.t>18e5){V=null;visit()}
+  if(t-touch<12e4||$('#player').classList.contains('open')){V.s+=Math.min(d,2);V.t=t;if(!sent&&V.s>=5||V.s-sent>=20)send()}}
+function note(){const n=no(),b=`<button class="cnb" data-cnt>${n?'Count my visits again':'Don’t count my visits'}</button>`;
+  $('#cnt').hidden=!on;$('#cnt').innerHTML=`<p>${n?'Your visits to this page are not counted.':'We count visits to this page and how long they last, so that we can make it better. Nothing is used for advertising.'}</p>${navigator.globalPrivacyControl===true?'':b}`;
+  $('#seen').hidden=!on||!mine||n;$('#seen').innerHTML=`<div class="wrap"><p>We made this link for you. We can see when it is opened and for how long, so that we know it reached you.</p>${b}</div>`}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-cnt]'))return;LS.set('ccfNoCount',no()?null:'1');V=null;try{sessionStorage.removeItem('ccfVisit')}catch(x){}note()});
+for(const k of ['pointerdown','keydown','scroll','touchmove','mousemove'])addEventListener(k,()=>{touch=Date.now()},{passive:true});
+document.addEventListener('visibilitychange',()=>{was=Date.now();if(document.hidden)send(true);else touch=Date.now()});addEventListener('pagehide',()=>send(true));
+call({}).then(r=>{if(!r||!r.on)return;on=true;mine=!!r.mine;was=touch=Date.now();note();setInterval(tick,1000)});
+})();
 })();
 </script>
 </body>
