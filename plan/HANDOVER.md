@@ -16,6 +16,13 @@ One official logo everywhere, never redrawn, stretched or recoloured: the full l
 ## Important
 This repo is the *built* website (exported from the private repo candid-cineframe, site-v2). If the site is rebuilt from source, copy `plan/` (like `projects/` and `online/`) into the source's `public/` folder first or it will be lost.
 
+## Visits (owner, 29 Dec 2026; LIVE since then; way back: website branch backup-2026-12-29-before-visit-counter)
+- The last block of the script counts visits and time through `ccf_plan_visit` (glo-studio: `setup-plan-visits.sql`). `?k=` + 12 letters is one customer's own link, made in GLO Books, Quotations, "Price page visits". The switch is there too; while it is off, or before the script has run, the page shows and counts nothing.
+- Kept: when, how many seconds, first time on this phone or not, and the link. Never add names, numbers, internet addresses or what they looked at without asking the owner; the words on the page say what we count, so change them together.
+- `&check=1` is never counted: use it for our own team and for tests.
+- This file is ahead of `app/quote.html` (like the changes of 28 Dec): edit here.
+
 ## Change log
+- 2026-12-29 (LIVE, owner: "Yes, put it live"): visits and time are counted, each new customer can have an own link, a small note says so with a button to refuse. Vasanth: "I have to make sure whether ... are they using it", "Yeah, you build it, so we will send from the next customer".
 - 2026-12-28 (LIVE 28 Dec 2026, about 5:50 PM Colombo, owner: "Yes, put it live"; undo: website branch backup-2026-12-28-before-package-crew): every package with a crew shows who comes, how long, what we cover, the extra hour price, and what one crew cannot do; new "Quick answers" under the packages. Why: a customer still asked how many photographers come with Silver Digital. One team = 1 photographer + 1 videographer (owner, about Silver; Basic the same, confirmed by the owner). Gold = 5 people: 2 photographers, 2 videographers, 1 assistant (owner, 28 Dec 2026). Platinum = 7 people: 2 photographers, 2 videographers, 1 for the slider, 1 for the drone, 1 for behind the scenes (owner, 28 Dec 2026). Prices and hours come from the live settings; no database change.
 - 2026-12-20 v1: Dusty blue and linen look (owner's choice), real CCF logo, free/busy date strip, short video spots. Needs setup-availability.sql applied for the date strip.
