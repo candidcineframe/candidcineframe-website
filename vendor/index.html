@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Your details · Candid Cine Frame</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" type="image/png" href="../icons/tab-48.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Playfair+Display:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151311);--band:light-dark(#d6c9b6,#3a3128);--card:light-dark(#f5f1ea,#221e1a);--line:light-dark(#cfc4b3,#4a4238);--ink:light-dark(#33291f,#f2ede5);--mut:light-dark(#625a4f,#b9afa0);--act:light-dark(#33291f,#e6dac8);--onact:light-dark(#fff,#1c1712);--bad:light-dark(#a3261b,#ff9c8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(32px,7vw,46px)}h2{font-size:23px}p{margin:.6em 0;max-width:60ch}
+.in{max-width:680px;margin:auto;padding-inline:20px}
+header{background:var(--band);padding-block:24px 28px}
+header p{margin:0 0 20px;font-weight:700;font-size:19px}header small{display:block;font-weight:400;font-size:16px;margin-top:2px}header a{color:inherit;font-weight:700}
+#bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:22px}
+#bar i{height:6px;border-radius:3px;background:var(--bg);opacity:.55}#bar i.on{background:var(--act);opacity:1}
+main{padding-block:22px 48px}
+button,select,input{font:600 17px/1.2 Karla,system-ui,sans-serif;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+input,select{width:100%;font-weight:400}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mut);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.row small,.row label{grid-column:1/-1;color:var(--mut);font-size:15px}.row b{overflow-wrap:anywhere;font-size:18px}
+.wrong{color:var(--bad);border-color:currentColor}main a{color:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.chips button[aria-pressed=true]{background:var(--act);color:var(--onact);border-color:var(--act)}
+.chips button.mid{background:var(--band)}
+.item{background:var(--card);border-radius:16px;padding:18px;margin:0 0 16px}
+.sum{font-weight:700;font-size:19px;margin:6px 0;min-height:1.5em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{display:grid;gap:12px;margin:18px 0}.big button{min-height:62px;text-align:left;font-size:18px}
+.big button[aria-pressed=true]{background:var(--act);color:var(--onact);border-color:var(--act)}
+.go{width:100%;min-height:60px;background:var(--act);color:var(--onact);border-color:var(--act);font-size:19px;margin-top:22px}
+.go:disabled{opacity:.45;cursor:default}
+.txt{border:0;background:none;text-decoration:underline;padding:0 4px;color:var(--mut)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:10px}
+dl{margin:18px 0}dt{color:var(--mut);font-size:15px;margin-top:14px}dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+</style></head><body>
+<header><div class="in"><p>Candid Cine Frame<small>The new wedding photo and film brand of <a href="https://www.glodigitalstudio.com/">GLO Digital Studio</a>, Wellawatte. In business since 2004.</small></p><h1 id="h" tabindex="-1"></h1><div id="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></header>
+<main class="in" id="m"></main>
+<script>
+{
+// Opened with ?k=<the vendor's own code>. The two functions are in setup-vendor-list.sql.
+const DB='https://ajwmbvwpyaojattengty.supabase.co/rest/v1/rpc/',KEY='sb_publishable_Xh-OR3qS7L5ebuQOkIDHVw_vcOD1E3g';
+const code=new URLSearchParams(location.search).get('k')||'';
+const rpc=async(f,b)=>{const r=await fetch(DB+f,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+let V=[],busy=false;
+// What to ask a price for, and the amounts shown as buttons (rupees). Change amounts here.
+const P={
+'Makeup artist':[['Bride, one event',[15,25,40,60,80,100,150,200]],['Mother or family member, one person',[3,5,8,10,15,20,30]]],
+'Mehendi':[['Bride',[5,10,15,20,30,40,60]],['One guest',[.5,1,1.5,2,3,5]]],
+'Saree blouse and aari work':[['Stitching one blouse',[1.5,2.5,4,6,8,10,15]],['Aari work on one blouse',[5,10,15,25,40,60,100]]],
+'Wedding saree':[['One bridal saree',[15,25,40,60,100,150,250,400]]],
+'Wedding jewellery':[['One bridal set, to rent',[5,10,15,25,40,60,100]],['One bridal set, to buy',[25,50,100,250,500,1000,2500]]],
+"Groom's wear":[['Full outfit, to rent',[5,10,15,25,40,60]],['Full outfit, to buy',[15,25,40,60,100,150,250]]],
+'Wedding hall':[['Hall hire, one event',[50,100,150,250,400,600,1000]],['Vegetarian food, one person',[1.5,2.5,3.5,5,7.5,10,15,20]]],
+'Catering':[['One vegetarian meal, one person',[.75,1,1.5,2,3,4,6]]],
+'Priest (Iyer)':[['One wedding ceremony',[15,25,40,60,80,100,150]]],
+'Manavarai':[['One day, with setup and removal',[50,75,100,150,250,400,600]]],
+'Garlands and flowers':[['One pair of wedding garlands',[5,10,15,20,30,50,75]],['Flowers for one wedding',[25,50,100,150,250,400]]],
+'Stage decorator':[['One stage',[50,100,150,250,400,600,1000]]],
+'Invitations':[['One card',[.1,.15,.25,.4,.6,1,2]]],
+'Return gifts and sweets':[['One gift or sweet pack',[.15,.25,.5,.75,1,2,3]]],
+'Wedding vehicle':[['One day, with driver',[15,25,40,60,80,100,150]]],
+'Guest house':[['One room, one night',[5,7.5,10,15,20,30]],['Whole house, one night',[25,40,60,100,150,200]]]};
+const L={n:'Business name',phone:'Phone',address:'Address',email:'Email',website:'Website',facebook:'Facebook',instagram:'Instagram'};
+const K=Object.keys(L),$=i=>document.getElementById(i),_=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rs=n=>'Rs. '+n.toLocaleString('en-US');
+const show=s=>String(s).replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
+const fresh=v=>({v,step:0,fix:{},price:{},off:{},free:{},deal:'',ok:''});
+let S=fresh(0);
+const vend=()=>V[S.v],items=()=>P[vend().c]||[];
+const range=i=>{
+  if(S.off[i])return 'We don’t offer this';
+  const f=S.free[i];
+  if(f){const t=[f.a&&'From Rs. '+f.a,f.b&&(f.a?'to':'Up to')+' Rs. '+f.b].filter(Boolean).join(' ');return t}
+  const p=S.price[i]||[];
+  return p.length>1?`From ${rs(p[0])} to ${rs(p[1])}`:p.length?`From ${rs(p[0])}`:''};
+const titles=()=>['Are these details correct?','What is your price range?','A better price for our clients?','May we show this to our clients?','Thank you','Thank you for telling us'];
+const opts=(k,a)=>`<div class="big">${a.map(t=>`<button data-a="set" data-k="${k}" data-x="${esc(t)}" aria-pressed="${S[k]===t}">${esc(t)}</button>`).join('')}</div>`;
+const nav=(t,dis)=>`<button class="go" id="next" data-a="next" ${dis?'disabled':''}>${t}</button>`;
+const back='<div class="foot"><button class="txt" data-a="back">Back</button></div>';
+const pages=[
+()=>{const d=vend(),miss=K.filter(k=>!d[k]&&!(k in S.fix)),any=K.some(k=>k in S.fix);
+ return `<p>Our clients often ask us about vendors for Tamil Hindu weddings. We are putting that information in one simple place for them.</p><p>It is for information only. It is free, we take no commission, and we give no vendor special preference or a higher place in the list.</p><p>We found these details for you. Tap “Wrong” on anything we should change.</p>`+
+ K.filter(k=>d[k]||k in S.fix).map(k=>k in S.fix?
+ `<div class="row"><label for="f-${k}">${d[k]?'Correct '+L[k].toLowerCase():'Your '+L[k]}</label><input id="f-${k}" data-f="${k}" value="${esc(S.fix[k])}" ${k=='phone'?'inputmode="tel"':k=='email'?'inputmode="email"':''} autocomplete="off"><button data-a="undo" data-k="${k}">Undo</button></div>`:
+ `<div class="row"><small>${L[k]}</small><b>${esc(show(d[k]))}</b><button class="wrong" data-a="wrong" data-k="${k}" aria-label="${L[k]} is wrong">Wrong</button></div>`).join('')+
+ (miss.length?`<p style="margin-top:22px">Do you have any of these? Tap to add.</p><div class="chips">${miss.map(k=>`<button data-a="add" data-k="${k}">+ ${L[k]}</button>`).join('')}</div>`:'')+
+ nav(any?'Save and continue':'Yes, all correct')+`<div class="foot"><button class="txt" data-a="no">We don’t want to be listed</button></div>`},
+()=>`<p>Tap your lowest price, then your highest price. Our clients see only this range.</p>`+items().map(([t,a],i)=>{const p=S.price[i]||[],f=S.free[i],o=S.off[i];
+ return `<section class="item"><h2>${esc(t)}</h2><p class="sum" id="s${i}" aria-live="polite">${esc(range(i))}</p>`+
+ (o?'':f?`<div class="two"><label>Lowest, Rs.<input id="a${i}" data-m="${i}" data-e="a" inputmode="numeric" value="${esc(f.a)}"></label><label>Highest, Rs.<input id="b${i}" data-m="${i}" data-e="b" inputmode="numeric" value="${esc(f.b)}"></label></div>`:
+ `<div class="chips">${a.map(x=>{const n=Math.round(x*1000);return `<button data-a="amt" data-i="${i}" data-x="${n}" aria-pressed="${p.includes(n)}" class="${p.length>1&&n>p[0]&&n<p[1]?'mid':''}">${n.toLocaleString('en-US')}</button>`}).join('')}</div>`)+
+ `<div class="foot">${o?'':`<button class="txt" data-a="free" data-i="${i}">${f?'Show the buttons':'Type another amount'}</button>`}<button class="txt" data-a="off" data-i="${i}">${o?'We do offer this':'We don’t offer this'}</button></div></section>`}).join('')+nav('Continue',items().some((_,i)=>!range(i)))+back,
+()=>`<p>If our client comes to you, can you give them a better price? This is your choice.</p>`+opts('deal',['Yes, 5% less','Yes, 10% less','Yes, 15% less or more','Maybe, ask us first','No, same price'])+nav('Continue',!S.deal)+back,
+()=>`<p>We will show your business name, contact details and price range. We will not show your full packages.</p>`+opts('ok',['Yes, you may show it','No, do not show it'])+nav('Send my answers',!S.ok)+back,
+()=>`<p>We have your answers. ${S.ok.startsWith('Yes')?'We will show your details in our list as confirmed by you.':'We will not show your details.'}</p><p>You can change your answers any time with the same link.</p><button class="go" data-a="again">Change my answers</button>`,
+()=>`<p>We will not list your business.</p><button class="go" data-a="again">Change my answer</button>`];
+const draw=()=>{$('h').textContent=titles()[S.step];$('m').innerHTML=(S.step<4?`<h2>${esc(vend().n)}</h2>`:'')+pages[S.step]();
+ $('bar').hidden=S.step>3;[...$('bar').children].forEach((e,i)=>e.className=i<=S.step?'on':'')};
+const say=(h,t)=>{$('h').textContent=h;$('bar').hidden=true;$('m').innerHTML=`<p>${t}</p>`};
+// Sends the answers; the vendor sees "Thank you" only after they are saved.
+const send=async(n,p,b)=>{if(busy)return;busy=true;const was=b.textContent;b.textContent='Sending…';$('err')?.remove();
+ try{const r=await rpc('ccf_vendor_send',{k:code,p});if(!r?.ok)throw new Error(r?.error);busy=false;go(n)}
+ catch(x){busy=false;b.textContent=was;b.insertAdjacentHTML('beforebegin','<p id="err" class="wrong" role="alert"></p>');
+  $('err').textContent=x.message=='link'?'This link has stopped working. Please message us for a new one.':x.message=='limit'?'This link has been used many times. Please message us your changes.':'Your answers were not sent. Please check your internet and tap again.'}};
+const answer=()=>({fix:S.fix,deal:S.deal,ok:S.ok.startsWith('Yes')?'yes':'no',price:items().map((x,i)=>({for:x[0],...(S.off[i]?{off:true}:{range:range(i)})}))});
+const go=n=>{S.step=n;draw();scrollTo(0,0);$('h').focus({preventScroll:true})};
+$('m').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const {a,k,i,x}=b.dataset;let f;
+ if(a=='wrong'||a=='add'){S.fix[k]=k in vend()?show(vend()[k]):'';f='f-'+k}
+ if(a=='undo')delete S.fix[k];
+ if(a=='next'){if(S.step==0)for(const q in S.fix){S.fix[q]=S.fix[q].trim();if(q in vend()?S.fix[q]===show(vend()[q]):!S.fix[q])delete S.fix[q]}if(S.step==3)return void send(4,answer(),b);return go(S.step+1)}
+ if(a=='back')return go(S.step-1);if(a=='no')return void send(5,{no:true},b);if(a=='again'){S=fresh(S.v);return go(0)}
+ if(a=='amt'){const n=+x,p=S.price[i]||[];S.price[i]=p.length==1&&p[0]!=n?[p[0],n].sort((q,w)=>q-w):[n]}
+ if(a=='free'){if(S.free[i])delete S.free[i];else{S.free[i]={a:'',b:''};f='a'+i}}
+ if(a=='off')S.off[i]=!S.off[i];
+ if(a=='set')S[k]=x;
+ const sel=[...b.attributes].filter(t=>t.name.startsWith('data-')&&t.name!='data-a'||t.name=='data-a').map(t=>`[${t.name}="${CSS.escape(t.value)}"]`).join('');
+ draw();if(f){$(f).focus();$(f).select()}else $('m').querySelector(sel)?.focus({preventScroll:true})};
+$('m').oninput=e=>{const d=e.target.dataset;if(d.f)S.fix[d.f]=e.target.value.slice(0,200);
+ if(d.m){const n=e.target.value.replace(/\D/g,'').slice(0,9);S.free[d.m][d.e]=n?(+n).toLocaleString('en-US'):'';e.target.value=S.free[d.m][d.e];$('s'+d.m).textContent=range(d.m);$('next').disabled=items().some((_,i)=>!range(i))}};
+const HELP='Please message us on WhatsApp, <a href="https://wa.me/94778889768">077 888 9768</a>.';
+say('Opening your page','One moment, please.');
+if(!/^[0-9a-f]{32}$/.test(code))say('This link is not complete','Please open the full link that we sent you. '+HELP);
+else rpc('ccf_vendor_open',{k:code}).then(v=>{if(!v)return say('This link has stopped working',HELP);V=[v];draw()})
+ .catch(()=>say('We could not open your page','Please check your internet and open the link again. '+HELP));
+}
+</script></body></html>
