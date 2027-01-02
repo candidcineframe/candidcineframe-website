@@ -19,3 +19,4 @@ If the site is rebuilt from source, copy `projects/` (and the robots.txt lines) 
 
 ## Change log
 - 2026-12-12 v1: board moved from the claude.ai artifact to Supabase + this page. 18 items loaded. Old artifact kept as backup.
+- 2027-01-02: page now loads every note (was only the newest 80), in batches of 500. Previous version: git commit c19fdb0.

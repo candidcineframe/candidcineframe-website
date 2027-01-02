@@ -138,10 +138,20 @@ function card(p,c){const mine=notes.filter(n=>n.item===p.n).slice(0,3);
  <div ${open===p.n?'':'hidden'} style="margin-top:8px"><textarea id="t${p.n}" placeholder="e.g. done, or waiting on Sarath…"></textarea><button class="primary" style="margin-top:6px" data-save="${p.n}">Save</button></div>
  </article>`}
 
+// Every note, newest first. The server caps one request (1000 rows), so read page by page until none are left.
+async function allNotes(){
+ const out=new Map();let from=0;
+ for(;;){
+  const {data,error}=await SB.from('board_notes').select('*').order('at',{ascending:false}).order('id').range(from,from+499);
+  if(error)return {error};
+  if(!data.length)return {data:[...out.values()]};
+  data.forEach(n=>out.set(n.id,n));from+=data.length;
+ }
+}
 async function load(){
- const [a,b]=await Promise.all([SB.from('board_items').select('*').order('n'),SB.from('board_notes').select('*').order('at',{ascending:false}).limit(80)]);
+ const [a,b]=await Promise.all([SB.from('board_items').select('*').order('n'),allNotes()]);
  if(a.error){$('state').textContent='Could not load: '+a.error.message;return}
- items=a.data;notes=b.data||[];$('state').textContent=items.length?'':'Nothing here. This account may not be the owner account.';draw();
+ items=a.data;if(!b.error)notes=b.data;$('state').textContent=b.error?'Could not load notes: '+b.error.message:items.length?'':'Nothing here. This account may not be the owner account.';draw();
 }
 async function save(item,ta){const text=ta.value.trim();if(!text)return;let num=item;
  if(!num){const m=text.match(/^\s*(\d{1,2})\b/);if(m&&items.some(p=>p.n===+m[1]))num=+m[1]}
