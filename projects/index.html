@@ -56,6 +56,8 @@ details.ho{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
 .login button{width:100%;margin-top:14px}
 .err{color:#d70015;font-size:14px;margin-top:10px}
 .notes .reply{display:block;margin-top:4px;color:var(--green);font-weight:600}
+.more{margin-top:8px;min-height:44px;font-size:14px;width:100%;color:var(--blue)}
+.notes li{overflow-wrap:anywhere}
 .new{color:var(--amber);font-weight:700}
 .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .mic[aria-pressed=true]{background:#d70015;color:#fff;border-color:#d70015}
@@ -86,6 +88,7 @@ details.ho{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
 </section>
 
 <section class="panel wait"><h2>Waiting on you</h2><ol id="wait"></ol></section>
+<section class="panel" id="loose" hidden><h2>Notes not linked to a project</h2><div id="looseNotes"></div></section>
 <div class="chips" id="chips"></div>
 <p class="hint" id="state">Loading…</p>
 <div class="cols" id="cols"></div>
@@ -120,20 +123,29 @@ function copy(txt,b,label){const ok=()=>{b.textContent='Copied ✓';b.classList.
  try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}}
 
 function draw(){
+ const draft=open?$('t'+open)?.value:'';
  const c=k=>items.filter(p=>p.s===k).length;
  const pend=notes.filter(n=>n.status!=='done').length;
  $('sum').innerHTML=[['Projects',items.length],['In use',c('live')],['Building',c('build')],['Planned',c('plan')+c('soon')],['Notes for Claude',pend]].map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
  $('wait').innerHTML=items.filter(p=>!nothing(p.you)).map(p=>`<li><b>${p.n}</b>${esc(p.you)} <em>${esc(p.t)}</em></li>`).join('')||'<li>Nothing waiting on you.</li>';
  $('chips').innerHTML=[['all','All'],...Object.entries(CO).map(([k,v])=>[k,v.n])].map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${esc(n)}</button>`).join('');
  $('cols').innerHTML=Object.entries(CO).filter(([k])=>cur==='all'||cur===k).map(([k,v])=>`<div class="col"><h3><span class="dot" style="background:${v.c}"></span>${esc(v.n)}</h3>${items.filter(p=>p.co===k).map(p=>card(p,v.c)).join('')}</div>`).join('');
+ const loose=notes.filter(n=>!items.some(p=>p.n===n.item));
+ $('loose').hidden=!loose.length;$('looseNotes').innerHTML=noteList(loose,'loose');
+ if(draft&&$('t'+open))$('t'+open).value=draft;
 }
-function card(p,c){const mine=notes.filter(n=>n.item===p.n).slice(0,3);
+// Newest 3 notes, with a button to show them all. key = project number, or 'loose' for unlinked notes.
+const full=new Set();
+function noteList(mine,key){if(!mine.length)return '';
+ const list=full.has(key)?mine:mine.slice(0,3);
+ return `<ul class="notes">${list.map(n=>`<li>${esc(n.text)}<span class="meta">${n.status==='done'?'Handled':'<span class="new">New</span>'} · ${when(n.at)}</span>${n.reply?`<span class="reply">Claude: ${esc(n.reply)}</span>`:''}</li>`).join('')}</ul>${mine.length>3?`<button class="more" data-more="${key}" aria-expanded="${full.has(key)}">${full.has(key)?'Show newest 3 only':`Show all ${mine.length} notes`}</button>`:''}`}
+function card(p,c){
  return `<article class="card"><div class="top"><h4><span class="num">${p.n}</span>${esc(p.t)}</h4><span class="pill ${esc(p.s)}">${esc(ST[p.s]||p.s)}</span></div>
  <div class="bar"><i style="width:${+p.pct||0}%;background:${c}"></i></div>
  <p><span class="k">Done</span>${esc(p.done)}</p><p><span class="k">Next</span>${esc(p.next)}</p>
  <p><span class="k">You</span><span class="${nothing(p.you)?'':'you'}">${esc(p.you)}</span></p>
  ${p.h?`<details class="ho"><summary>Handover for any session</summary><div class="htxt">${esc(p.h)}</div><button class="copy" data-copy="${p.n}">Copy handover</button></details>`:''}
- ${mine.length?`<ul class="notes">${mine.map(n=>`<li>${esc(n.text)}<span class="meta">${n.status==='done'?'Handled':'<span class="new">New</span>'} · ${when(n.at)}</span>${n.reply?`<span class="reply">Claude: ${esc(n.reply)}</span>`:''}</li>`).join('')}</ul>`:''}
+ ${noteList(notes.filter(n=>n.item===p.n),String(p.n))}
  <button class="nb" data-open="${p.n}">Tell Claude about ${p.n}</button>
  <div ${open===p.n?'':'hidden'} style="margin-top:8px"><textarea id="t${p.n}" placeholder="e.g. done, or waiting on Sarath…"></textarea><button class="primary" style="margin-top:6px" data-save="${p.n}">Save</button></div>
  </article>`}
@@ -161,6 +173,7 @@ async function save(item,ta){const text=ta.value.trim();if(!text)return;let num=
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.classList.contains('chip')){cur=b.dataset.k;try{localStorage.setItem('pb-co',cur)}catch(x){}draw();return}
+ if(b.dataset.more){const k=b.dataset.more;full.has(k)?full.delete(k):full.add(k);draw();const m=document.querySelector(`[data-more="${k}"]`);m?.focus({preventScroll:true});if(!full.has(k))m?.scrollIntoView({block:'nearest'});return}
  if(b.dataset.copy){copy(handover(items.find(x=>x.n===+b.dataset.copy)),b,'Copy handover');return}
  if(b.dataset.open){const n=+b.dataset.open;open=open===n?null:n;draw();if(open)$('t'+n)?.focus();return}
  if(b.dataset.save){save(+b.dataset.save,$('t'+b.dataset.save));return}
